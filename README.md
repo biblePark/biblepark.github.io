@@ -9,6 +9,12 @@ https://biblepark.github.io/ — 자격증 공부를 **매일 한 문제씩** �
 
 ## 매일 하는 일
 
+0. (선택) 뼈대 자동 생성
+
+   ```bash
+   python3 scripts/new_post.py -c sqld -t "윈도우 함수의 프레임"
+   ```
+
 1. 글 파일 하나 추가
 
    ```
