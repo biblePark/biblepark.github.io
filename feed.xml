@@ -7,6 +7,30 @@
   <language>ko</language>
   <atom:link href="https://biblepark.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>-rwsr-xr-x의 s는 신분을 바꾼다 — setuid와 유효 사용자 ID</title>
+    <link>https://biblepark.github.io/posts/2026-12-16-setuid-effective-uid/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-16-setuid-effective-uid/</guid>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 +0900</pubDate>
+    <category>정보보안기사</category>
+    <description>passwd 명령은 누구나 실행하지만 /etc/shadow는 root만 고칠 수 있다. 그 모순을 메우는 것이 setuid다. 권한이 아니라 실행 중의 신분(euid)을 바꾸는 이 비트를, euid가 계단처럼 오르내리는 그림으로 보고 s·S·t의 표기와 setgid·sticky의 함정까지 정리한다.</description>
+  </item>
+  <item>
+    <title>상품명은 주문이 아니라 상품에 딸려 있다 — 제2정규형과 부분 함수 종속</title>
+    <link>https://biblepark.github.io/posts/2026-12-16-partial-dependency-2nf/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-16-partial-dependency-2nf/</guid>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 +0900</pubDate>
+    <category>SQLD</category>
+    <description>복합 식별자 (주문번호, 상품코드)를 가진 표에서 상품명은 주문번호를 필요로 하지 않는다. 키의 일부만으로 성립하는 화살표, 곧 부분 함수 종속을 눈으로 확인하고, 제2정규형이 요구하는 &#x27;완전 함수 종속&#x27;을 네 단계 판정 절차로 바꾼다. 분해한 뒤 정보가 사라지지 않는 조건까지 본다.</description>
+  </item>
+  <item>
+    <title>TB 다음이 PB, 그다음은? — 데이터 크기 단위를 3자리 눈금으로</title>
+    <link>https://biblepark.github.io/posts/2026-12-16-data-size-units/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-16-data-size-units/</guid>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 +0900</pubDate>
+    <category>ADsP</category>
+    <description>KB부터 YB까지 여덟 단위는 이름을 외우는 문제가 아니라 지수를 세는 문제다. 한 칸이 1,000배인 눈금 위에 단위를 세우면 TB·PB·EB·ZB의 순서가 저절로 정해진다. 알파벳 순서에 속는 함정과, 1,000과 1,024가 갈라지는 자리까지 정리한다.</description>
+  </item>
+  <item>
     <title>umask 027이 남기는 640 — 빼기가 아니라 지우기</title>
     <link>https://biblepark.github.io/posts/2026-12-15-umask-bits/</link>
     <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-15-umask-bits/</guid>

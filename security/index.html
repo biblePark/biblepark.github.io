@@ -47,9 +47,21 @@
     <p class="eyebrow"><span class="dot"></span>매일 1문제 · 정보보안기사</p>
     <h1>정보보안기사</h1>
     <p class="page-lede">정보보안기사 필기·실기. 네트워크, 시스템, 애플리케이션, 법규까지 — 출제 포인트를 그림과 표로 압축한다.</p>
-    <p class="cat-count-line">정리한 문제 <b>1</b>개</p>
+    <p class="cat-count-line">정리한 문제 <b>2</b>개</p>
   </header>
-  <div class="card-grid"><a class="card" href="/posts/2026-12-15-umask-bits/" style="--accent:#fc6255">
+  <div class="card-grid"><a class="card" href="/posts/2026-12-16-setuid-effective-uid/" style="--accent:#fc6255">
+  <div class="card-top">
+    <span class="chip" style="--accent:#fc6255">정보보안기사</span>
+    <time datetime="2026-12-16">2026-12-16</time>
+    <span class="chip chip-ghost">중</span>
+  </div>
+  <h3 class="card-title">-rwsr-xr-x의 s는 신분을 바꾼다 — setuid와 유효 사용자 ID</h3>
+  <p class="card-summary">passwd 명령은 누구나 실행하지만 /etc/shadow는 root만 고칠 수 있다. 그 모순을 메우는 것이 setuid다. 권한이 아니라 실행 중의 신분(euid)을 바꾸는 이 비트를, euid가 계단처럼 오르내리는 그림으로 보고 s·S·t의 표기와 setgid·sticky의 함정까지 정리한다.</p>
+  <div class="card-bottom">
+    <div class="card-tags"><span class="tag">setuid</span><span class="tag">특수 권한</span><span class="tag">euid</span></div>
+    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+  </div>
+</a><a class="card" href="/posts/2026-12-15-umask-bits/" style="--accent:#fc6255">
   <div class="card-top">
     <span class="chip" style="--accent:#fc6255">정보보안기사</span>
     <time datetime="2026-12-15">2026-12-15</time>
