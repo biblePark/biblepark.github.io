@@ -68,17 +68,14 @@ difficulty: 중
   <path d="M220,138 C330,138 440,104 554,92" fill="none" stroke="#58c4dd" stroke-width="1.8" marker-end="url(#ar-h)"/>
 
   <g class="region">
-    <rect x="560" y="196" width="150" height="40" rx="9" fill="#fc6255" fill-opacity="0.1" stroke="#fc6255" stroke-opacity="0.5" stroke-width="1.3" stroke-dasharray="5 5"/>
-    <rect x="560" y="250" width="150" height="40" rx="9" fill="#fc6255" fill-opacity="0.1" stroke="#fc6255" stroke-opacity="0.5" stroke-width="1.3" stroke-dasharray="5 5"/>
+    <rect x="560" y="196" width="150" height="40" rx="9" fill="#fc6255" fill-opacity="0.16" stroke="#fc6255" stroke-opacity="0.7" stroke-width="1.3" stroke-dasharray="5 5"/>
+    <rect x="560" y="250" width="150" height="40" rx="9" fill="#fc6255" fill-opacity="0.16" stroke="#fc6255" stroke-opacity="0.7" stroke-width="1.3" stroke-dasharray="5 5"/>
   </g>
   <text x="635" y="221" text-anchor="middle" style="fill:#ff9b91;font-size:13px">상품명</text>
   <text x="635" y="275" text-anchor="middle" style="fill:#ff9b91;font-size:13px">상품단가</text>
 
   <path d="M220,144 C330,144 450,204 554,214" fill="none" stroke="#fc6255" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#ar-r)"/>
   <path d="M220,152 C330,152 470,262 554,268" fill="none" stroke="#fc6255" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#ar-r)"/>
-
-  <line x1="356" y1="188" x2="356" y2="300" stroke="#fc6255" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="4 6"/>
-  <text x="356" y="184" text-anchor="middle" style="fill:#c98d86;font-size:10px">여기서 자른다</text>
 
   <text x="396" y="338" text-anchor="middle" style="fill:#ff9b91;font-size:11.5px">부분 함수 종속 · 상품코드 하나로 정해진다</text>
 </svg>

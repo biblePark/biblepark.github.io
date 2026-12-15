@@ -163,6 +163,39 @@ $$1\ \text{ZB} = 10^{21}\ \text{B} = 10^{9}\ \text{TB}, \qquad 1\ \text{EB} = 10
 
 그래서 500 GB짜리 SSD를 어떤 운영체제에서 보면 465 GB로 보인다. 실제 용량이 줄어든 것이 아니라, $500 \times 10^{9}$ 바이트를 $2^{30}$ 으로 나눠 표시한 것이다. $500 \times 10^{9} \div 1{,}073{,}741{,}824 \approx 465.7$ 이다.
 
+<div class="fig-grid">
+<figure class="mini">
+<svg viewBox="0 0 200 120" role="img" aria-label="bit 8개를 묶으면 1 Byte">
+  <text x="100" y="22" text-anchor="middle" style="font-size:10px;fill:#8b9ab3">1 Byte = 8 bit</text>
+  <g fill="#fc6255" fill-opacity="0.25" stroke="#fc6255" stroke-opacity="0.6" stroke-width="1.1">
+    <rect x="26" y="42" width="15" height="15" rx="3"/>
+    <rect x="44" y="42" width="15" height="15" rx="3"/>
+    <rect x="62" y="42" width="15" height="15" rx="3"/>
+    <rect x="80" y="42" width="15" height="15" rx="3"/>
+    <rect x="98" y="42" width="15" height="15" rx="3"/>
+    <rect x="116" y="42" width="15" height="15" rx="3"/>
+    <rect x="134" y="42" width="15" height="15" rx="3"/>
+    <rect x="152" y="42" width="15" height="15" rx="3"/>
+  </g>
+  <path d="M26,64 L26,72 L167,72 L167,64" fill="none" stroke="#7c8aa8" stroke-width="1.1"/>
+  <text x="100" y="90" text-anchor="middle" style="font-size:9.5px;fill:#8b9ab3">8 bit를 묶어 1 Byte</text>
+  <text x="100" y="108" text-anchor="middle" style="font-size:9.5px;fill:#ff9b91">속도는 bit, 파일은 Byte</text>
+</svg>
+<figcaption>bit와 Byte</figcaption>
+</figure>
+<figure class="mini is-active">
+<svg viewBox="0 0 200 120" role="img" aria-label="1,000배 막대와 1,024배 막대의 길이 비교">
+  <text x="100" y="22" text-anchor="middle" style="font-size:10px;fill:#8b9ab3">1,000 vs 1,024</text>
+  <rect x="24" y="40" width="150" height="17" rx="4" fill="#58c4dd" fill-opacity="0.2" stroke="#58c4dd" stroke-opacity="0.55" stroke-width="1.1"/>
+  <text x="99" y="52" text-anchor="middle" style="font-size:9.5px;fill:#9fe4f5">SI · 1,000</text>
+  <rect x="24" y="70" width="153.6" height="17" rx="4" fill="#f4d03f" fill-opacity="0.2" stroke="#f4d03f" stroke-opacity="0.55" stroke-width="1.1"/>
+  <text x="100" y="82" text-anchor="middle" style="font-size:9.5px;fill:#f7e39a">IEC · 1,024</text>
+  <text x="100" y="106" text-anchor="middle" style="font-size:9.5px;fill:#8b9ab3">칸마다 2.4%, GB까지 세 칸이면 7%</text>
+</svg>
+<figcaption>1,000과 1,024</figcaption>
+</figure>
+</div>
+
 ::: trap bit와 Byte를 바꿔 놓는다
 네트워크 속도는 **bit**, 파일 크기는 **Byte**로 말한다. 1 Byte는 8 bit다. 100 Mbps 회선은 $100 \div 8 = 12.5$ MB/s이고, 이때 대문자 B와 소문자 b의 차이가 8배다. "1 GB 파일을 받는 데 몇 초"를 묻는 문제에서 이 8을 빠뜨리는 것이 전형적인 오답이다.
 :::

@@ -77,7 +77,7 @@ $ ls -l /usr/bin/passwd
         fill="none" stroke="#fc6255" stroke-width="2.2" stroke-linejoin="round"/>
   <path d="M500,120 L660,120 L660,300 L500,300 Z" fill="#fc6255" fill-opacity="0.08" stroke="none"/>
 
-  <text x="580" y="160" text-anchor="middle" style="fill:#c98d86;font-size:10px">이 구간에서 /etc/shadow를 고친다</text>
+  <text x="582" y="148" text-anchor="middle" style="fill:#c98d86;font-size:10px">/etc/shadow를 고치는 구간</text>
   <text x="470" y="322" text-anchor="middle" style="fill:#7c8aa8;font-size:10px">실행</text>
   <text x="695" y="322" text-anchor="middle" style="fill:#7c8aa8;font-size:10px">종료</text>
 </svg>
