@@ -46,7 +46,7 @@ WHERE O.금액 > 3000 ;
 
 <figure class="fig">
 <svg viewBox="0 0 760 400" role="img" aria-labelledby="fig1-t">
-  <title id="fig1-t">회원 A 4행과 주문 B 4행의 벤다이어그램. 교집합 3행, A만 2행, B만 1행. LEFT JOIN 결과는 회원 전체 5행.</title>
+  <title id="fig1-t">회원 A 4행과 주문 B 4행의 벤다이어그램. 교집합 3행, A만 2행, B만 1행.</title>
   <defs>
     <clipPath id="lens-h"><circle cx="470" cy="210" r="125"/></clipPath>
     <mask id="onlyB-h">
@@ -54,7 +54,7 @@ WHERE O.금액 > 3000 ;
       <circle cx="290" cy="210" r="125" fill="#000"/>
     </mask>
     <radialGradient id="glow-h" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#58c4dd" stop-opacity="0.26"/>
+      <stop offset="0%" stop-color="#58c4dd" stop-opacity="0.24"/>
       <stop offset="100%" stop-color="#58c4dd" stop-opacity="0"/>
     </radialGradient>
   </defs>
@@ -67,52 +67,42 @@ WHERE O.금액 > 3000 ;
   </g>
 
   <g mask="url(#onlyB-h)" class="dropped">
-    <circle cx="470" cy="210" r="125" fill="#fc6255" fill-opacity="0.055"/>
-    <circle cx="470" cy="210" r="125" fill="none" stroke="#fc6255" stroke-opacity="0.45"
+    <circle cx="470" cy="210" r="125" fill="#fc6255" fill-opacity="0.06"/>
+    <circle cx="470" cy="210" r="125" fill="none" stroke="#fc6255" stroke-opacity="0.5"
             stroke-width="1.4" stroke-dasharray="5 7"/>
   </g>
 
   <circle cx="290" cy="210" r="125" fill="none" stroke="#58c4dd" stroke-width="2.2" class="ring"/>
   <circle cx="470" cy="210" r="125" fill="none" stroke="#7c8aa8" stroke-width="1.8" class="ring"/>
 
+  <text x="248" y="142" text-anchor="middle" style="fill:#9fe4f5;font-size:20px;font-weight:700">A</text>
+  <text x="512" y="142" text-anchor="middle" style="fill:#c3ccdf;font-size:20px;font-weight:700">B</text>
+
   <g class="rows" style="fill:#7fe0f5">
-    <circle cx="232" cy="188" r="6.5"/>
-    <circle cx="262" cy="215" r="6.5"/>
+    <circle cx="232" cy="196" r="6.5"/>
+    <circle cx="262" cy="222" r="6.5"/>
   </g>
   <g class="rows" style="fill:#f4d03f">
-    <circle cx="364" cy="193" r="6"/>
-    <circle cx="382" cy="212" r="6"/>
-    <circle cx="400" cy="193" r="6"/>
+    <circle cx="364" cy="198" r="6"/>
+    <circle cx="382" cy="217" r="6"/>
+    <circle cx="400" cy="198" r="6"/>
   </g>
   <g class="rows" style="fill:#fc6255">
     <circle cx="516" cy="205" r="6.5" fill-opacity="0.85"/>
   </g>
 
-  <text x="250" y="70" text-anchor="middle" style="fill:#9fe4f5;font-size:13px;font-weight:600">회원 A · 4행</text>
-  <text x="516" y="70" text-anchor="middle" style="fill:#c3ccdf;font-size:13px;font-weight:600">주문 B · 4행</text>
-
-  <text x="238" y="290" text-anchor="middle" style="fill:#58c4dd;font-size:26px;font-weight:700">2</text>
-  <text x="238" y="312" text-anchor="middle" style="fill:#6e7a94;font-size:11px">A에만</text>
-
-  <text x="380" y="292" text-anchor="middle" style="fill:#f4d03f;font-size:26px;font-weight:700">3</text>
-  <text x="380" y="312" text-anchor="middle" style="fill:#6e7a94;font-size:11px">조인 성립</text>
-
-  <text x="516" y="290" text-anchor="middle" style="fill:#fc6255;font-size:26px;font-weight:700">1</text>
-  <text x="516" y="312" text-anchor="middle" style="fill:#6e7a94;font-size:11px">B에만</text>
-
-  <path d="M290 335 L290 358" stroke="#58c4dd" stroke-width="1.2"/>
-  <text x="290" y="376" text-anchor="middle" style="fill:#58c4dd;font-size:12.5px">LEFT JOIN 결과 = 2 + 3 = <tspan style="font-weight:700">5행</tspan></text>
-
-  <path d="M516 335 L516 358" stroke="#fc6255" stroke-width="1.2" stroke-dasharray="3 3"/>
-  <text x="516" y="376" text-anchor="middle" style="fill:#fc6255;font-size:12.5px">오른쪽에만 있는 1행은 버려진다</text>
-
-  <text x="60" y="212" text-anchor="middle" style="fill:#4d5872;font-size:22px;font-family:monospace">A</text>
-  <text x="640" y="212" text-anchor="middle" style="fill:#4d5872;font-size:22px;font-family:monospace">B</text>
+  <text x="238" y="292" text-anchor="middle" style="fill:#58c4dd;font-size:34px;font-weight:700">2</text>
+  <text x="380" y="296" text-anchor="middle" style="fill:#f4d03f;font-size:34px;font-weight:700">3</text>
+  <text x="516" y="292" text-anchor="middle" style="fill:#fc6255;font-size:34px;font-weight:700">1</text>
 </svg>
-<figcaption>그림 1 — 조인은 집합 연산이다. LEFT JOIN은 왼쪽 원 전체를 남긴다.</figcaption>
+<figcaption>그림 1 — 조인은 집합 연산이다. 색이 칠해진 영역이 <code>LEFT JOIN</code> 의 결과다.</figcaption>
 </figure>
 
-왼쪽 원 전체(2 + 3 = 5행)가 `LEFT JOIN` 의 결과다. 오른쪽에만 있는 1행(`O-4`, 회원ID `M09`)은 왼쪽에 짝이 없으므로 **결과에 끼지 못한다**. 조인 네 가지는 이 그림에서 남길 영역만 바꾼 것이다.
+<ul class="legend">
+<li><i style="--c:#58c4dd"></i><b>A에만 · 2행</b> 왼쪽에만 있는 행. 조인이 안 되어 NULL로 채워 남는다.</li>
+<li><i style="--c:#f4d03f"></i><b>교집합 · 3행</b> 키가 맞아떨어진 짝. 조인의 뼈대다.</li>
+<li><i style="--c:#fc6255"></i><b>B에만 · 1행</b> 왼쪽에 짝이 없다. LEFT JOIN에서는 버려진다.</li>
+</ul>
 
 <div class="fig-grid">
 <figure class="mini">
@@ -191,45 +181,13 @@ $$|A \bowtie B| = \sum_{a \in A} \bigl|\{\, b \in B : a.k = b.k \,\}\bigr|$$
 
 SQL이 적힌 순서(`SELECT` → `FROM` → `WHERE`)와 **실제로 계산되는 순서**는 다르다. `WHERE` 는 언제나 조인 결과 위에서 실행된다.
 
-<figure class="fig">
-<svg viewBox="0 0 760 168" role="img" aria-label="SQL 실행 순서: FROM, JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY. WHERE가 조인 뒤에 온다.">
-  <g style="font-family:monospace">
-    <rect x="16" y="46" width="88" height="38" rx="7" fill="#172033" stroke="#33415c"/>
-    <text x="60" y="70" text-anchor="middle" style="fill:#b9c3da;font-size:12px">FROM</text>
-
-    <rect x="120" y="46" width="88" height="38" rx="7" fill="#172033" stroke="#33415c"/>
-    <text x="164" y="70" text-anchor="middle" style="fill:#b9c3da;font-size:12px">JOIN</text>
-
-    <rect x="224" y="40" width="104" height="50" rx="8" fill="#2a1417" stroke="#fc6255" stroke-width="1.6"/>
-    <text x="276" y="70" text-anchor="middle" style="fill:#fc6255;font-size:12.5px;font-weight:700">WHERE</text>
-
-    <rect x="344" y="46" width="104" height="38" rx="7" fill="#172033" stroke="#33415c"/>
-    <text x="396" y="70" text-anchor="middle" style="fill:#b9c3da;font-size:11.5px">GROUP BY</text>
-
-    <rect x="464" y="46" width="88" height="38" rx="7" fill="#172033" stroke="#33415c"/>
-    <text x="508" y="70" text-anchor="middle" style="fill:#b9c3da;font-size:11.5px">HAVING</text>
-
-    <rect x="568" y="46" width="80" height="38" rx="7" fill="#172033" stroke="#33415c"/>
-    <text x="608" y="70" text-anchor="middle" style="fill:#b9c3da;font-size:12px">SELECT</text>
-
-    <rect x="664" y="46" width="80" height="38" rx="7" fill="#172033" stroke="#33415c"/>
-    <text x="704" y="70" text-anchor="middle" style="fill:#b9c3da;font-size:11px">ORDER BY</text>
-
-    <g stroke="#3d4a66" stroke-width="1.2">
-      <path d="M104 65 L118 65"/><path d="M328 65 L342 65"/><path d="M448 65 L462 65"/>
-      <path d="M552 65 L566 65"/><path d="M648 65 L662 65"/>
-    </g>
-    <g fill="#3d4a66">
-      <polygon points="118,65 113,62 113,68"/><polygon points="342,65 337,62 337,68"/>
-      <polygon points="462,65 457,62 457,68"/><polygon points="566,65 561,62 561,68"/>
-      <polygon points="662,65 657,62 657,68"/>
-    </g>
-  </g>
-  <path d="M276 90 L276 112" stroke="#fc6255" stroke-width="1.2" stroke-dasharray="3 3"/>
-  <text x="276" y="132" text-anchor="middle" style="fill:#fc6255;font-size:11.5px">방금 만든 NULL 행이 여기서 걸러진다</text>
-</svg>
-<figcaption>그림 2 — 작성 순서와 계산 순서. <code>WHERE</code> 는 조인 뒤, <code>GROUP BY</code> 앞.</figcaption>
-</figure>
+<div class="pipeline">
+<div class="flow" role="img" aria-label="SQL 실행 순서: FROM, JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY. WHERE는 조인 뒤에 온다.">
+<span class="flow-step">FROM</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">JOIN</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step is-hot">WHERE</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">GROUP BY</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">HAVING</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">SELECT</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">ORDER BY</span>
+</div>
+<p class="pipeline-note">↑ 방금 만든 NULL 행이 여기서 걸러진다</p>
+<p class="pipeline-cap">그림 2 — 작성 순서와 계산 순서. <code>WHERE</code> 는 조인 뒤, <code>GROUP BY</code> 앞.</p>
+</div>
 
 `M02`·`M04` 행은 조인 단계에서 살아남았지만, `O.금액` 이 `NULL` 이다. `WHERE O.금액 > 3000` 은 이 두 행을 통과시키지 못한다. **결과적으로 LEFT JOIN으로 살려낸 행을 WHERE가 다시 지워버린 셈**이다.
 

@@ -1553,6 +1553,107 @@ html.js .fig svg.is-in .ring {
   color: var(--cyan);
 }
 
+/* 범례 */
+.legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 8px 16px;
+  list-style: none;
+  margin: -10px 0 24px;
+  padding: 0;
+}
+
+.legend li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-3);
+}
+
+.legend i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c, var(--cyan));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--c, var(--cyan)) 60%, transparent);
+  transform: translateY(-1px);
+}
+
+.legend b {
+  color: var(--ink-2);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 실행 순서 파이프라인 (SVG 대신 HTML — 좁은 화면에서 줄바꿈) */
+.pipeline {
+  margin: 0 0 26px;
+  padding: 16px 16px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(19, 25, 38, 0.55);
+}
+
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.flow-step {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: #172033;
+  border: 1px solid #33415c;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.flow-step.is-hot {
+  background: #2a1417;
+  border-color: var(--coral);
+  color: var(--coral);
+  font-weight: 700;
+  box-shadow: 0 0 0 1px rgba(252, 98, 85, 0.2), 0 10px 24px -16px rgba(252, 98, 85, 0.9);
+}
+
+.flow-arrow {
+  color: #3d4a66;
+  font-size: 12px;
+}
+
+.pipeline-note {
+  margin: 10px 0 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--coral);
+  letter-spacing: 0.02em;
+}
+
+.pipeline-cap {
+  margin: 6px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-4);
+  text-align: center;
+}
+
+.pipeline-cap code {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ink-3);
+}
+
 /* --- 이전/다음 ----------------------------------------------------------- */
 
 .related {
