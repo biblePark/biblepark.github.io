@@ -1735,6 +1735,10 @@ html.js .fig svg.is-in .ring {
   padding: 90px 0 60px;
 }
 
+.page-404 .hero-actions {
+  margin-top: 26px;
+}
+
 .code-404 {
   margin: 0 0 8px;
   font-family: var(--mono);
