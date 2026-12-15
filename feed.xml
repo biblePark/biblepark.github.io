@@ -7,12 +7,28 @@
   <language>ko</language>
   <atom:link href="https://biblepark.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>umask 027이 남기는 640 — 빼기가 아니라 지우기</title>
+    <link>https://biblepark.github.io/posts/2026-12-15-umask-bits/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-15-umask-bits/</guid>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
+    <category>정보보안기사</category>
+    <description>새 파일의 권한은 666에서 umask를 &#x27;빼서&#x27; 정해지지 않는다. 비트를 지워서 정해진다. 666과 027로 640이 나오는 과정을 비트 아홉 칸으로 펼치고, 파일과 디렉터리가 왜 다른 출발점을 쓰는지까지 본다.</description>
+  </item>
+  <item>
     <title>JOIN은 집합이다 — LEFT JOIN이 INNER JOIN이 되는 그 한 줄</title>
     <link>https://biblepark.github.io/posts/2026-12-15-join-as-sets/</link>
     <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-15-join-as-sets/</guid>
     <pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
     <category>SQLD</category>
     <description>LEFT OUTER JOIN에 WHERE 조건을 하나 붙였을 뿐인데 결과 행이 사라진다. 두 테이블을 집합으로 놓고 보면 그 이유가 한 번에 보인다. 조인 네 가지를 벤다이어그램으로 다시 그리고, NULL과 COUNT가 만드는 함정까지 짚는다.</description>
+  </item>
+  <item>
+    <title>평균은 아직 지식이 아니다 — DIKW 네 칸을 가르는 질문</title>
+    <link>https://biblepark.github.io/posts/2026-12-15-dikw-pyramid/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-15-dikw-pyramid/</guid>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
+    <category>ADsP</category>
+    <description>같은 센서 로그가 어떤 문장에서는 데이터가 되고 어떤 문장에서는 지식이 된다. 층을 올리는 것이 계산의 양이 아니라 &#x27;무엇이 붙는가&#x27;라는 사실을, 네 칸의 피라미드와 값 예시로 정리한다.</description>
   </item>
 </channel>
 </rss>

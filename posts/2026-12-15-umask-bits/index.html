@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>umask 027이 남기는 640 — 빼기가 아니라 지우기 · 매일 1문제</title>
+<meta name="description" content="새 파일의 권한은 666에서 umask를 &#x27;빼서&#x27; 정해지지 않는다. 비트를 지워서 정해진다. 666과 027로 640이 나오는 과정을 비트 아홉 칸으로 펼치고, 파일과 디렉터리가 왜 다른 출발점을 쓰는지까지 본다.">
+<meta name="author" content="biblePark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f19">
+<link rel="canonical" href="https://biblepark.github.io/posts/2026-12-15-umask-bits/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="umask 027이 남기는 640 — 빼기가 아니라 지우기 · 매일 1문제">
+<meta property="og:description" content="새 파일의 권한은 666에서 umask를 &#x27;빼서&#x27; 정해지지 않는다. 비트를 지워서 정해진다. 666과 027로 640이 나오는 과정을 비트 아홉 칸으로 펼치고, 파일과 디렉터리가 왜 다른 출발점을 쓰는지까지 본다.">
+<meta property="og:site_name" content="매일 1문제">
+<meta property="og:url" content="https://biblepark.github.io/posts/2026-12-15-umask-bits/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="매일 1문제" href="/feed.xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/main.css?v=9f630f08">
+<script>document.documentElement.classList.add('js');</script>
+<!-- 애드센스: site.json 의 "adsense_client" 에 ca-pub-... 를 넣고 build.py 를 다시 실행하면
+     아래 한 줄이 자동으로 살아납니다.
+     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+</head>
+<body class="page-post">
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="11.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="3.4" fill="currentColor"/><path d="M14 2.5v5M14 20.5v5M2.5 14h5M20.5 14h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text"><b>매일 1문제</b><i>SQLD · ADsP · 정보보안기사</i></span>
+    </a>
+    <nav class="nav" aria-label="주제"><a class="nav-link" href="/">전체</a><a class="nav-link" href="/sqld/">SQLD</a><a class="nav-link" href="/adsp/">ADsP</a><a class="nav-link is-active" href="/security/">정보보안기사</a></nav>
+  </div>
+</header>
+<main id="main">
+<article class="post" style="--accent:#fc6255">
+  <header class="post-head">
+    <div class="post-meta">
+      <a class="chip" href="/security/" style="--accent:#fc6255">정보보안기사</a>
+      <time datetime="2026-12-15">2026년 12월 15일</time>
+      <span class="meta-sep">·</span>
+      <span>약 6분</span>
+      <span class="chip chip-ghost">중</span>
+    </div>
+    <h1 class="post-title">umask 027이 남기는 640 — 빼기가 아니라 지우기</h1>
+    <p class="post-summary">새 파일의 권한은 666에서 umask를 &#x27;빼서&#x27; 정해지지 않는다. 비트를 지워서 정해진다. 666과 027로 640이 나오는 과정을 비트 아홉 칸으로 펼치고, 파일과 디렉터리가 왜 다른 출발점을 쓰는지까지 본다.</p>
+    <div class="post-tags"><span class="tag">umask</span><span class="tag">리눅스</span><span class="tag">파일 권한</span><span class="tag">접근 제어</span></div>
+    <nav class="sec-chips" aria-label="글 구성"><a class="sec-chip" href="#problem"><b>1</b>오늘의 문제</a><a class="sec-chip" href="#diagram"><b>2</b>핵심 원리 도해</a><a class="sec-chip" href="#explain"><b>3</b>단계별 해설 &amp; 함정 포인트</a><a class="sec-chip" href="#practice"><b>4</b>관련 연습문제</a></nav>
+  </header>
+  <div class="post-body">
+    <section class="sec sec-problem" id="problem"><header class="sec-head"><span class="sec-num">1</span><h2 class="sec-title">오늘의 문제<span class="sec-sub">기출 변형 · 1과목 시스템 보안</span></h2></header><div class="sec-body"><p>관리자가 서버의 기본 umask를 바꾸고, 그 셸에서 일반 파일과 디렉터리를 새로 만들었다.</p>
+<figure class="code"><div class="code-head"><span class="code-lang">bash</span><button class="code-copy" type="button" data-copy>복사</button></div><pre><code class="lang-bash">umask <span class="tok-n">0027</span>
+touch report.txt
+<span class="tok-k">mkdir</span> backup
+<span class="tok-k">ls</span> -ld report.txt backup</code></pre></figure>
+<p><strong>마지막 명령의 결과로 옳은 것은?</strong> (일반 파일의 기본 허용 권한은 666, 디렉터리는 777로 계산한다.)</p>
+<ol class="choices"><li><span class="choice-text">report.txt 660 · backup 770</span></li><li><span class="choice-text">report.txt 750 · backup 750</span></li><li><span class="choice-text">report.txt 640 · backup 640</span></li><li><span class="choice-text">report.txt 640 · backup 750</span></li></ol></div></section>
+<section class="sec sec-diagram" id="diagram"><header class="sec-head"><span class="sec-num">2</span><h2 class="sec-title">핵심 원리 도해<span class="sec-sub">비트 아홉 칸에 마스크를 대 본다</span></h2></header><div class="sec-body"><p>권한은 &quot;읽기·쓰기·실행&quot;을 소유자·그룹·기타 세 사람 몫으로 나눈 <strong>9비트</strong>다. umask는 그 9비트 위에 대는 <strong>구멍 뚫린 판</strong>이다. 판에 구멍이 난 자리(1)의 권한은 새로 만들어지는 순간 지워진다.</p>
+<figure class="fig">
+<svg viewBox="0 0 760 340" role="img" aria-labelledby="um-t">
+  <title id="um-t">666 비트와 umask 027 비트를 자리별로 겹쳐 지운 결과가 640이 되는 과정.</title>
+  <text x="202" y="48" text-anchor="middle" style="fill:#8b9ab3;font-size:11.5px">소유자</text>
+  <text x="340" y="48" text-anchor="middle" style="fill:#8b9ab3;font-size:11.5px">그룹</text>
+  <text x="478" y="48" text-anchor="middle" style="fill:#8b9ab3;font-size:11.5px">기타</text>
+  <text x="14" y="78" style="fill:#7c8aa8;font-size:11px">기본 권한</text>
+  <text x="14" y="96" style="fill:#8fd8ea;font-size:17px;font-weight:700">666</text>
+  <g class="region">
+    <rect x="136" y="62" width="40" height="40" rx="7" fill="#58c4dd" fill-opacity="0.16" stroke="#58c4dd" stroke-opacity="0.5" stroke-width="1.3"/>
+    <rect x="182" y="62" width="40" height="40" rx="7" fill="#58c4dd" fill-opacity="0.16" stroke="#58c4dd" stroke-opacity="0.5" stroke-width="1.3"/>
+    <rect x="228" y="62" width="40" height="40" rx="7" fill="none" stroke="#33405a" stroke-width="1.3"/>
+    <rect x="274" y="62" width="40" height="40" rx="7" fill="#58c4dd" fill-opacity="0.16" stroke="#58c4dd" stroke-opacity="0.5" stroke-width="1.3"/>
+    <rect x="320" y="62" width="40" height="40" rx="7" fill="#58c4dd" fill-opacity="0.16" stroke="#58c4dd" stroke-opacity="0.5" stroke-width="1.3"/>
+    <rect x="366" y="62" width="40" height="40" rx="7" fill="none" stroke="#33405a" stroke-width="1.3"/>
+    <rect x="412" y="62" width="40" height="40" rx="7" fill="#58c4dd" fill-opacity="0.16" stroke="#58c4dd" stroke-opacity="0.5" stroke-width="1.3"/>
+    <rect x="458" y="62" width="40" height="40" rx="7" fill="#58c4dd" fill-opacity="0.16" stroke="#58c4dd" stroke-opacity="0.5" stroke-width="1.3"/>
+    <rect x="504" y="62" width="40" height="40" rx="7" fill="none" stroke="#33405a" stroke-width="1.3"/>
+  </g>
+  <text x="156" y="87" text-anchor="middle" style="fill:#8fd8ea;font-size:12px">r</text>
+  <text x="202" y="87" text-anchor="middle" style="fill:#8fd8ea;font-size:12px">w</text>
+  <text x="248" y="87" text-anchor="middle" style="fill:#4a5872;font-size:12px">x</text>
+  <text x="294" y="87" text-anchor="middle" style="fill:#8fd8ea;font-size:12px">r</text>
+  <text x="340" y="87" text-anchor="middle" style="fill:#8fd8ea;font-size:12px">w</text>
+  <text x="386" y="87" text-anchor="middle" style="fill:#4a5872;font-size:12px">x</text>
+  <text x="432" y="87" text-anchor="middle" style="fill:#8fd8ea;font-size:12px">r</text>
+  <text x="478" y="87" text-anchor="middle" style="fill:#8fd8ea;font-size:12px">w</text>
+  <text x="524" y="87" text-anchor="middle" style="fill:#4a5872;font-size:12px">x</text>
+  <text x="14" y="148" style="fill:#7c8aa8;font-size:11px">umask</text>
+  <text x="14" y="166" style="fill:#ff9b91;font-size:17px;font-weight:700">027</text>
+  <g class="region">
+    <rect x="136" y="132" width="40" height="40" rx="7" fill="none" stroke="#33405a" stroke-width="1.3"/>
+    <rect x="182" y="132" width="40" height="40" rx="7" fill="none" stroke="#33405a" stroke-width="1.3"/>
+    <rect x="228" y="132" width="40" height="40" rx="7" fill="none" stroke="#33405a" stroke-width="1.3"/>
+    <rect x="274" y="132" width="40" height="40" rx="7" fill="none" stroke="#33405a" stroke-width="1.3"/>
+    <rect x="320" y="132" width="40" height="40" rx="7" fill="#fc6255" fill-opacity="0.2" stroke="#fc6255" stroke-opacity="0.65" stroke-width="1.3"/>
+    <rect x="366" y="132" width="40" height="40" rx="7" fill="none" stroke="#33405a" stroke-width="1.3"/>
+    <rect x="412" y="132" width="40" height="40" rx="7" fill="#fc6255" fill-opacity="0.2" stroke="#fc6255" stroke-opacity="0.65" stroke-width="1.3"/>
+    <rect x="458" y="132" width="40" height="40" rx="7" fill="#fc6255" fill-opacity="0.2" stroke="#fc6255" stroke-opacity="0.65" stroke-width="1.3"/>
+    <rect x="504" y="132" width="40" height="40" rx="7" fill="#fc6255" fill-opacity="0.2" stroke="#fc6255" stroke-opacity="0.65" stroke-width="1.3"/>
+  </g>
+  <text x="156" y="157" text-anchor="middle" style="fill:#4a5872;font-size:12px">r</text>
+  <text x="202" y="157" text-anchor="middle" style="fill:#4a5872;font-size:12px">w</text>
+  <text x="248" y="157" text-anchor="middle" style="fill:#4a5872;font-size:12px">x</text>
+  <text x="294" y="157" text-anchor="middle" style="fill:#4a5872;font-size:12px">r</text>
+  <text x="340" y="157" text-anchor="middle" style="fill:#ff9b91;font-size:12px">w</text>
+  <text x="386" y="157" text-anchor="middle" style="fill:#4a5872;font-size:12px">x</text>
+  <text x="432" y="157" text-anchor="middle" style="fill:#ff9b91;font-size:12px">r</text>
+  <text x="478" y="157" text-anchor="middle" style="fill:#ff9b91;font-size:12px">w</text>
+  <text x="524" y="157" text-anchor="middle" style="fill:#ff9b91;font-size:12px">x</text>
+  <line x1="340" y1="176" x2="340" y2="198" stroke="#fc6255" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <line x1="432" y1="176" x2="432" y2="198" stroke="#fc6255" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <line x1="478" y1="176" x2="478" y2="198" stroke="#fc6255" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <line x1="524" y1="176" x2="524" y2="198" stroke="#fc6255" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <text x="14" y="218" style="fill:#7c8aa8;font-size:11px">결과</text>
+  <text x="14" y="236" style="fill:#a9d69a;font-size:17px;font-weight:700">640</text>
+  <g class="region">
+    <rect x="136" y="202" width="40" height="40" rx="7" fill="#83c167" fill-opacity="0.18" stroke="#83c167" stroke-opacity="0.7" stroke-width="1.3"/>
+    <rect x="182" y="202" width="40" height="40" rx="7" fill="#83c167" fill-opacity="0.18" stroke="#83c167" stroke-opacity="0.7" stroke-width="1.3"/>
+    <rect x="228" y="202" width="40" height="40" rx="7" fill="none" stroke="#33405a" stroke-width="1.3"/>
+    <rect x="274" y="202" width="40" height="40" rx="7" fill="#83c167" fill-opacity="0.18" stroke="#83c167" stroke-opacity="0.7" stroke-width="1.3"/>
+    <rect x="320" y="202" width="40" height="40" rx="7" fill="none" stroke="#fc6255" stroke-opacity="0.45" stroke-dasharray="4 4" stroke-width="1.3"/>
+    <rect x="366" y="202" width="40" height="40" rx="7" fill="none" stroke="#33405a" stroke-width="1.3"/>
+    <rect x="412" y="202" width="40" height="40" rx="7" fill="none" stroke="#fc6255" stroke-opacity="0.45" stroke-dasharray="4 4" stroke-width="1.3"/>
+    <rect x="458" y="202" width="40" height="40" rx="7" fill="none" stroke="#fc6255" stroke-opacity="0.45" stroke-dasharray="4 4" stroke-width="1.3"/>
+    <rect x="504" y="202" width="40" height="40" rx="7" fill="none" stroke="#fc6255" stroke-opacity="0.45" stroke-dasharray="4 4" stroke-width="1.3"/>
+  </g>
+  <text x="156" y="227" text-anchor="middle" style="fill:#a9d69a;font-size:12px">r</text>
+  <text x="202" y="227" text-anchor="middle" style="fill:#a9d69a;font-size:12px">w</text>
+  <text x="248" y="227" text-anchor="middle" style="fill:#4a5872;font-size:12px">x</text>
+  <text x="294" y="227" text-anchor="middle" style="fill:#a9d69a;font-size:12px">r</text>
+  <text x="340" y="227" text-anchor="middle" style="fill:#c98d86;font-size:12px">w</text>
+  <text x="386" y="227" text-anchor="middle" style="fill:#4a5872;font-size:12px">x</text>
+  <text x="432" y="227" text-anchor="middle" style="fill:#c98d86;font-size:12px">r</text>
+  <text x="478" y="227" text-anchor="middle" style="fill:#c98d86;font-size:12px">w</text>
+  <text x="524" y="227" text-anchor="middle" style="fill:#c98d86;font-size:12px">x</text>
+  <text x="566" y="78" style="fill:#8b9ab3;font-size:11px">채운 칸 = 1</text>
+  <text x="566" y="94" style="fill:#8b9ab3;font-size:11px">빈 칸 = 0</text>
+  <text x="566" y="148" style="fill:#c98d86;font-size:11px">구멍 난 자리를</text>
+  <text x="566" y="164" style="fill:#c98d86;font-size:11px">지운다</text>
+  <text x="566" y="218" style="fill:#8b9ab3;font-size:11px">지운 비트는</text>
+  <text x="566" y="234" style="fill:#8b9ab3;font-size:11px">점선으로</text>
+  <text x="340" y="296" text-anchor="middle" style="fill:#a9d69a;font-size:14px">-rw-r-----</text>
+</svg>
+<figcaption>그림 1 — 같은 자리의 비트끼리만 겹친다. 결과의 8진수 세 자리는 <b>6 · 4 · 0</b>.</figcaption>
+</figure>
+<p>출발점은 하나가 아니다. 파일은 <strong>666</strong>에서, 디렉터리는 <strong>777</strong>에서 시작한다. 그래서 같은 umask라도 결과가 갈린다.</p>
+<div class="fig-grid">
+<figure class="mini is-active">
+<svg viewBox="0 0 200 130" role="img" aria-label="일반 파일: 666에서 umask 027을 지워 640">
+  <text x="100" y="18" text-anchor="middle" style="font-size:10.5px;fill:#8b9ab3">파일 · 666</text>
+  <rect x="26" y="30" width="14" height="14" rx="3" fill="#f4d03f" fill-opacity="0.22" stroke="#f4d03f" stroke-opacity="0.6" stroke-width="1.1"/>
+  <rect x="43" y="30" width="14" height="14" rx="3" fill="#f4d03f" fill-opacity="0.22" stroke="#f4d03f" stroke-opacity="0.6" stroke-width="1.1"/>
+  <rect x="60" y="30" width="14" height="14" rx="3" fill="none" stroke="#33405a" stroke-width="1.1"/>
+  <rect x="77" y="30" width="14" height="14" rx="3" fill="#f4d03f" fill-opacity="0.22" stroke="#f4d03f" stroke-opacity="0.6" stroke-width="1.1"/>
+  <rect x="94" y="30" width="14" height="14" rx="3" fill="#f4d03f" fill-opacity="0.22" stroke="#f4d03f" stroke-opacity="0.6" stroke-width="1.1"/>
+  <rect x="111" y="30" width="14" height="14" rx="3" fill="none" stroke="#33405a" stroke-width="1.1"/>
+  <rect x="128" y="30" width="14" height="14" rx="3" fill="#f4d03f" fill-opacity="0.22" stroke="#f4d03f" stroke-opacity="0.6" stroke-width="1.1"/>
+  <rect x="145" y="30" width="14" height="14" rx="3" fill="#f4d03f" fill-opacity="0.22" stroke="#f4d03f" stroke-opacity="0.6" stroke-width="1.1"/>
+  <rect x="162" y="30" width="14" height="14" rx="3" fill="none" stroke="#33405a" stroke-width="1.1"/>
+  <rect x="26" y="62" width="14" height="14" rx="3" fill="#83c167" fill-opacity="0.25" stroke="#83c167" stroke-opacity="0.7" stroke-width="1.1"/>
+  <rect x="43" y="62" width="14" height="14" rx="3" fill="#83c167" fill-opacity="0.25" stroke="#83c167" stroke-opacity="0.7" stroke-width="1.1"/>
+  <rect x="60" y="62" width="14" height="14" rx="3" fill="none" stroke="#33405a" stroke-width="1.1"/>
+  <rect x="77" y="62" width="14" height="14" rx="3" fill="#83c167" fill-opacity="0.25" stroke="#83c167" stroke-opacity="0.7" stroke-width="1.1"/>
+  <rect x="94" y="62" width="14" height="14" rx="3" fill="none" stroke="#fc6255" stroke-opacity="0.5" stroke-dasharray="3 3" stroke-width="1.1"/>
+  <rect x="111" y="62" width="14" height="14" rx="3" fill="none" stroke="#33405a" stroke-width="1.1"/>
+  <rect x="128" y="62" width="14" height="14" rx="3" fill="none" stroke="#fc6255" stroke-opacity="0.5" stroke-dasharray="3 3" stroke-width="1.1"/>
+  <rect x="145" y="62" width="14" height="14" rx="3" fill="none" stroke="#fc6255" stroke-opacity="0.5" stroke-dasharray="3 3" stroke-width="1.1"/>
+  <rect x="162" y="62" width="14" height="14" rx="3" fill="none" stroke="#33405a" stroke-width="1.1"/>
+  <text x="100" y="98" text-anchor="middle" style="font-size:17px;font-weight:700;fill:#a9d69a">640</text>
+  <text x="100" y="116" text-anchor="middle" style="font-size:10.5px;fill:#8b9ab3">-rw-r-----</text>
+</svg>
+<figcaption>파일 · 640</figcaption>
+</figure>
+<figure class="mini">
+<svg viewBox="0 0 200 130" role="img" aria-label="디렉터리: 777에서 umask 027을 지워 750">
+  <text x="100" y="18" text-anchor="middle" style="font-size:10.5px;fill:#8b9ab3">디렉터리 · 777</text>
+  <rect x="26" y="30" width="14" height="14" rx="3" fill="#f4d03f" fill-opacity="0.22" stroke="#f4d03f" stroke-opacity="0.6" stroke-width="1.1"/>
+  <rect x="43" y="30" width="14" height="14" rx="3" fill="#f4d03f" fill-opacity="0.22" stroke="#f4d03f" stroke-opacity="0.6" stroke-width="1.1"/>
+  <rect x="60" y="30" width="14" height="14" rx="3" fill="#f4d03f" fill-opacity="0.22" stroke="#f4d03f" stroke-opacity="0.6" stroke-width="1.1"/>
+  <rect x="77" y="30" width="14" height="14" rx="3" fill="#f4d03f" fill-opacity="0.22" stroke="#f4d03f" stroke-opacity="0.6" stroke-width="1.1"/>
+  <rect x="94" y="30" width="14" height="14" rx="3" fill="#f4d03f" fill-opacity="0.22" stroke="#f4d03f" stroke-opacity="0.6" stroke-width="1.1"/>
+  <rect x="111" y="30" width="14" height="14" rx="3" fill="#f4d03f" fill-opacity="0.22" stroke="#f4d03f" stroke-opacity="0.6" stroke-width="1.1"/>
+  <rect x="128" y="30" width="14" height="14" rx="3" fill="#f4d03f" fill-opacity="0.22" stroke="#f4d03f" stroke-opacity="0.6" stroke-width="1.1"/>
+  <rect x="145" y="30" width="14" height="14" rx="3" fill="#f4d03f" fill-opacity="0.22" stroke="#f4d03f" stroke-opacity="0.6" stroke-width="1.1"/>
+  <rect x="162" y="30" width="14" height="14" rx="3" fill="#f4d03f" fill-opacity="0.22" stroke="#f4d03f" stroke-opacity="0.6" stroke-width="1.1"/>
+  <rect x="26" y="62" width="14" height="14" rx="3" fill="#83c167" fill-opacity="0.25" stroke="#83c167" stroke-opacity="0.7" stroke-width="1.1"/>
+  <rect x="43" y="62" width="14" height="14" rx="3" fill="#83c167" fill-opacity="0.25" stroke="#83c167" stroke-opacity="0.7" stroke-width="1.1"/>
+  <rect x="60" y="62" width="14" height="14" rx="3" fill="#83c167" fill-opacity="0.25" stroke="#83c167" stroke-opacity="0.7" stroke-width="1.1"/>
+  <rect x="77" y="62" width="14" height="14" rx="3" fill="#83c167" fill-opacity="0.25" stroke="#83c167" stroke-opacity="0.7" stroke-width="1.1"/>
+  <rect x="94" y="62" width="14" height="14" rx="3" fill="none" stroke="#fc6255" stroke-opacity="0.5" stroke-dasharray="3 3" stroke-width="1.1"/>
+  <rect x="111" y="62" width="14" height="14" rx="3" fill="#83c167" fill-opacity="0.25" stroke="#83c167" stroke-opacity="0.7" stroke-width="1.1"/>
+  <rect x="128" y="62" width="14" height="14" rx="3" fill="none" stroke="#fc6255" stroke-opacity="0.5" stroke-dasharray="3 3" stroke-width="1.1"/>
+  <rect x="145" y="62" width="14" height="14" rx="3" fill="none" stroke="#fc6255" stroke-opacity="0.5" stroke-dasharray="3 3" stroke-width="1.1"/>
+  <rect x="162" y="62" width="14" height="14" rx="3" fill="none" stroke="#fc6255" stroke-opacity="0.5" stroke-dasharray="3 3" stroke-width="1.1"/>
+  <text x="100" y="98" text-anchor="middle" style="font-size:17px;font-weight:700;fill:#a9d69a">750</text>
+  <text x="100" y="116" text-anchor="middle" style="font-size:10.5px;fill:#8b9ab3">drwxr-x---</text>
+</svg>
+<figcaption>디렉터리 · 750</figcaption>
+</figure>
+</div></div></section>
+<section class="sec sec-explain" id="explain"><header class="sec-head"><span class="sec-num">3</span><h2 class="sec-title">단계별 해설 &amp; 함정 포인트<span class="sec-sub">세 단계로 따라가기</span></h2></header><div class="sec-body"><h3 class="md-h">1단계 — 권한은 9비트, 8진수 세 자리</h3>
+<p>권한 한 벌은 <code class="ic">r</code>, <code class="ic">w</code>, <code class="ic">x</code> 세 비트다. 이진수로 읽으면 각각 4, 2, 1의 자리이므로 세 비트를 더하면 0부터 7까지, 딱 한 자리의 8진수가 된다. 소유자·그룹·기타 세 벌을 이어 붙이면 <code class="ic">666</code>처럼 세 자리가 된다.</p>
+<div class="table-wrap"><table><thead><tr><th>8진수</th><th>기호</th><th>읽는 법</th></tr></thead><tbody><tr><td>0</td><td><code class="ic">---</code></td><td>아무것도 못 한다</td></tr><tr><td>1</td><td><code class="ic">--x</code></td><td>실행만</td></tr><tr><td>2</td><td><code class="ic">-w-</code></td><td>쓰기만</td></tr><tr><td>3</td><td><code class="ic">-wx</code></td><td>쓰기·실행</td></tr><tr><td>4</td><td><code class="ic">r--</code></td><td>읽기만</td></tr><tr><td>5</td><td><code class="ic">r-x</code></td><td>읽기·실행</td></tr><tr><td>6</td><td><code class="ic">rw-</code></td><td>읽기·쓰기</td></tr><tr><td>7</td><td><code class="ic">rwx</code></td><td>전부</td></tr></tbody></table></div>
+<p><code class="ic">666</code>은 소유자·그룹·기타 모두 <code class="ic">rw-</code>라는 뜻이고, <code class="ic">ls -l</code>에서는 <code class="ic">-rw-rw-rw-</code>로 보인다. 맨 앞의 <code class="ic">-</code>는 파일이라는 표시다.</p>
+<h3 class="md-h">2단계 — umask는 빼는 값이 아니라 지우는 마스크다</h3>
+<p>umask에서 1인 비트는 &quot;이 권한은 주지 않는다&quot;는 뜻이다. 그래서 새로 만들어지는 권한은 <strong>기본 권한과 umask의 반대값을 비트 AND</strong> 한 결과다.</p>
+<div class="formula-box"><p><span class="math-block">\[0666_{8}\ \&\ \sim 0027_{8}\ =\ 0640_{8}\]</span></p></div>
+<p>자리마다 따로 계산하면 이렇게 된다. 자리 사이에 올림이나 빌림이 오가지 않는 것이 핵심이다.</p>
+<div class="table-wrap"><table><thead><tr><th>자리</th><th>기본</th><th>umask</th><th>지워지는 비트</th><th>결과</th></tr></thead><tbody><tr><td>소유자</td><td>6 = <code class="ic">rw-</code></td><td>0 = <code class="ic">---</code></td><td>없음</td><td>6 = <code class="ic">rw-</code></td></tr><tr><td>그룹</td><td>6 = <code class="ic">rw-</code></td><td>2 = <code class="ic">-w-</code></td><td>w</td><td>4 = <code class="ic">r--</code></td></tr><tr><td>기타</td><td>6 = <code class="ic">rw-</code></td><td>7 = <code class="ic">rwx</code></td><td>r, w</td><td>0 = <code class="ic">---</code></td></tr></tbody></table></div>
+<p>결과는 <code class="ic">640</code>, 곧 <code class="ic">-rw-r-----</code>이다. 소유자만 읽고 쓸 수 있고, 그룹은 읽기만, 기타는 아무것도 못 한다.</p>
+<aside class="callout callout-trap"><div class="callout-label">666 − 027 = 637이 아니다</div><div class="callout-body"><p>빼기로 계산하면 <code class="ic">637</code>이 나온다. 8진수 뺄셈은 끝자리 <code class="ic">6 − 7</code>에서 한 자리를 빌려 <code class="ic">14 − 7 = 7</code>, 가운데 자리는 빌려준 1을 빼서 <code class="ic">6 − 1 − 2 = 3</code>이 되기 때문이다. <code class="ic">637</code>은 <code class="ic">rw-</code> <code class="ic">-wx</code> <code class="ic">rwx</code>, 즉 <strong>기타에게 실행 권한까지 주는</strong> 권한이 된다. umask가 &quot;권한을 깎는 산술&quot;이 아니라 &quot;비트를 지우는 마스크&quot;인 이유가 여기에 있다. 계산 문제에서 637이나 647 같은 보기가 보이면 뺄셈으로 푼 흔적이다.</p></div></aside>
+<h3 class="md-h">3단계 — 파일은 666, 디렉터리는 777에서 시작한다</h3>
+<p>출발점이 다른 이유는 <code class="ic">x</code> 비트의 뜻이 다르기 때문이다. 새로 만든 일반 파일에 실행 권한을 기본으로 주면, 데이터 파일이 실행 가능한 것으로 취급되어 위험하다. 그래서 파일은 <code class="ic">666</code>(<code class="ic">rw-</code>)에서 시작해 <code class="ic">x</code> 자리가 비어 있다. 반면 디렉터리의 <code class="ic">x</code>는 &quot;실행&quot;이 아니라 <strong>통과(traverse)</strong> 권한이다. 안으로 들어가고 그 안의 파일에 접근하려면 이 비트가 있어야 한다.</p>
+<div class="table-wrap"><table><thead><tr><th>대상</th><th>출발점</th><th>umask 027 적용</th><th>결과</th><th><code class="ic">ls -ld</code> 표시</th></tr></thead><tbody><tr><td>일반 파일</td><td>666</td><td>666 &amp; ~(027)</td><td><strong>640</strong></td><td><code class="ic">-rw-r-----</code></td></tr><tr><td>디렉터리</td><td>777</td><td>777 &amp; ~(027)</td><td><strong>750</strong></td><td><code class="ic">drwxr-x---</code></td></tr></tbody></table></div>
+<p>그래서 정답은 <strong>4번</strong>이다. 2번처럼 파일에 <code class="ic">750</code>이 찍히는 보기는 즉시 지울 수 있다. 출발점 <code class="ic">666</code>에는 <code class="ic">x</code> 비트가 아예 없으니, 어떤 umask를 줘도 파일 권한에 <code class="ic">x</code>가 생기지 않는다.</p>
+<aside class="callout callout-trap"><div class="callout-label">디렉터리의 x를 빼면 목록만 보이고 안은 못 연다</div><div class="callout-body"><p>디렉터리 권한을 <code class="ic">644</code>로 주면 그룹은 <code class="ic">r</code>만 갖는다. 이때 그룹 사용자는 파일 <strong>이름 목록</strong>은 읽을 수 있지만, 그 안의 파일을 열거나 정보를 확인할 수는 없다. 통과 권한이 없기 때문이다. 디렉터리에 흔히 <code class="ic">755</code>나 <code class="ic">750</code>처럼 <code class="ic">x</code>를 함께 주는 이유이고, &quot;읽기 권한이 있으니 파일도 열 수 있다&quot;는 설명이 오답인 이유다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">umask는 만드는 순간에만 작동한다</div><div class="callout-body"><p>이미 있는 파일의 권한은 umask를 바꿔도 그대로다. 기존 파일은 <code class="ic">chmod</code>로 바꾼다. umask는 <code class="ic">open()</code>이 파일을 새로 만들 때, 즉 <code class="ic">touch</code>·<code class="ic">mkdir</code>·리다이렉션처럼 새 파일이 생기는 순간에만 개입한다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">맨 앞 0은 특수 권한 자리다</div><div class="callout-body"><p><code class="ic">umask</code>를 실행하면 <code class="ic">0027</code>처럼 네 자리로 나온다. 맨 앞 한 자리는 setuid·setgid·sticky 자리이고 관례적으로 0으로 둔다. 계산에 쓰이는 것은 뒤 세 자리, 곧 9비트다. 보기에 <code class="ic">027</code>로 적혀 있어도 <code class="ic">0027</code>과 같은 값이다.</p></div></aside>
+<aside class="callout callout-note"><div class="callout-label">현장에서 흔한 값과 확인 명령</div><div class="callout-body"><p>대부분의 배포판 기본값은 <code class="ic">022</code>이고, 그러면 파일 <code class="ic">644</code>, 디렉터리 <code class="ic">755</code>가 된다. 공유 디렉터리에서 그룹끼리 쓰게 하려고 <code class="ic">002</code>(파일 <code class="ic">664</code>, 디렉터리 <code class="ic">775</code>)를 쓰기도 한다. 설정은 <code class="ic">/etc/profile</code>, <code class="ic">~/.bashrc</code> 같은 셸 시작 파일에 들어 있고 자식 프로세스로 상속된다. 확인은 <code class="ic">umask</code>(8진수), <code class="ic">umask -S</code>(<code class="ic">u=rwx,g=rx,o=</code> 처럼 기호로) 둘 다 쓴다.</p></div></aside></div></section>
+<section class="sec sec-practice" id="practice"><header class="sec-head"><span class="sec-num">4</span><h2 class="sec-title">관련 연습문제<span class="sec-sub">같은 함정, 다른 옷</span></h2></header><div class="sec-body"><p>어느 서버에서 <code class="ic">umask 037</code>로 설정한 셸에 일반 파일과 디렉터리를 새로 만들었다. 두 권한으로 옳은 것은?</p>
+<ol class="choices"><li><span class="choice-text">파일 640 · 디렉터리 750</span></li><li><span class="choice-text">파일 640 · 디렉터리 740</span></li><li><span class="choice-text">파일 630 · 디렉터리 730</span></li><li><span class="choice-text">파일 640 · 디렉터리 700</span></li></ol>
+<div class="reveal"><button class="reveal-btn" type="button" aria-expanded="false"><span class="reveal-label">정답 2번 · 풀이</span><span class="reveal-ico" aria-hidden="true"></span></button><div class="reveal-body" hidden><p><strong>파일 640 · 디렉터리 740</strong></p>
+<div class="table-wrap"><table><thead><tr><th>자리</th><th>기본(파일)</th><th>umask 037</th><th>파일 결과</th><th>기본(디렉터리)</th><th>디렉터리 결과</th></tr></thead><tbody><tr><td>소유자</td><td>6</td><td>0</td><td>6 <code class="ic">rw-</code></td><td>7</td><td>7 <code class="ic">rwx</code></td></tr><tr><td>그룹</td><td>6</td><td>3 <code class="ic">-wx</code></td><td>4 <code class="ic">r--</code></td><td>7</td><td>4 <code class="ic">r-x</code></td></tr><tr><td>기타</td><td>6</td><td>7 <code class="ic">rwx</code></td><td>0 <code class="ic">---</code></td><td>7</td><td>0 <code class="ic">---</code></td></tr></tbody></table></div>
+<p>핵심은 두 가지다. 첫째, umask <code class="ic">037</code>의 그룹 자리 <code class="ic">3</code>은 <strong>쓰기와 실행을 함께 지운다</strong>. 파일의 그룹은 원래 <code class="ic">x</code>가 없으니 <code class="ic">4</code>(<code class="ic">r--</code>)가 되고, 디렉터리는 <code class="ic">x</code>가 있으니 <code class="ic">4</code>(<code class="ic">r-x</code>)가 된다. 둘째, 기타 자리 <code class="ic">7</code>은 세 비트를 모두 지우므로 둘 다 <code class="ic">0</code>이다.</p>
+<p>1번은 기타 자리를 지우지 않은 값이라 umask <code class="ic">027</code>과 헷갈린 결과이고, 3번은 그룹에 <code class="ic">x</code>를 남긴 파일 권한이라 파일 출발점 <code class="ic">666</code>에 없는 비트를 만들어 낸 값이다. 4번은 디렉터리에서 그룹의 읽기까지 지운 경우다.</p>
+<div class="table-wrap"><table><thead><tr><th>대상</th><th>결과</th><th><code class="ic">ls -ld</code> 표시</th></tr></thead><tbody><tr><td>파일</td><td>640</td><td><code class="ic">-rw-r-----</code></td></tr><tr><td>디렉터리</td><td>740</td><td><code class="ic">drwxr-----</code></td></tr></tbody></table></div>
+<p>디렉터리가 <code class="ic">740</code>이면 그룹은 목록을 읽을 수 있지만 통과 권한이 없어 안의 파일을 열 수 없다. &quot;설정은 맞게 했는데 그룹 사용자가 파일을 못 연다&quot;는 상황의 전형적인 원인이다.</p></div></div>
+<aside class="callout callout-note"><div class="callout-label">출처</div><div class="callout-body"><p>2026년 4회 복원 기출에서 다룬 umask·파일 권한 개념을 재구성한 학습용 문제입니다. 시험 주관 기관의 공식 기출이 아니며, 문장·수치·보기는 새로 만들었습니다. 권한 계산은 리눅스에서 <code class="ic">umask 027</code>·<code class="ic">umask 002</code>·<code class="ic">umask 022</code>로 직접 파일과 디렉터리를 만들어 확인했습니다.</p></div></aside></div></section>
+    <!-- 광고 슬롯 자리(본문 하단) : adsense_client 설정 시 표시 -->
+  </div>
+  
+  <nav class="post-nav"><a class="post-nav-item" href="/posts/2026-12-15-join-as-sets/"><span class="pn-label">이전 문제</span><span class="pn-title">JOIN은 집합이다 — LEFT JOIN이 INNER JOIN이 되는 그 한 줄</span></a><a class="post-nav-item is-home" href="/posts/"><span class="pn-label">목록</span><span class="pn-title">전체 글 보기</span></a></nav>
+</article>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <b>매일 1문제</b>
+      <p>오늘의 한 문제를, 그림으로 이해한다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/posts/">전체 글</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+      <a href="https://github.com/biblePark" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="footer-note">
+    <span>© biblePark · 매일 한 문제씩.</span>
+    <span class="footer-glyph" aria-hidden="true">∫</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+<script src="/assets/js/main.js?v=ae25da14" defer></script>
+</body>
+</html>
