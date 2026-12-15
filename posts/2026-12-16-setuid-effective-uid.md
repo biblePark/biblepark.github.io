@@ -12,7 +12,7 @@ difficulty: 중
 
 ```bash
 $ ls -l /usr/bin/passwd
--rwsr-xr-x 1 root root 118168 2025-04-19 /usr/bin/passwd
+-rwsr-xr-x 1 root root 118168 Apr 19  2025 /usr/bin/passwd
 ```
 
 **이 파일에 대한 설명으로 옳은 것은?**
