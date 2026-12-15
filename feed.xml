@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>매일 1문제 · SQLD · ADsP · 정보보안기사</title>
+  <link>https://biblepark.github.io/</link>
+  <description>SQLD·ADsP·정보보안기사 자격증 공부를 매일 한 문제씩, 3Blue1Brown 스타일의 도해와 함께 정리하는 기록.</description>
+  <language>ko</language>
+  <atom:link href="https://biblepark.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>JOIN은 집합이다 — LEFT JOIN이 INNER JOIN이 되는 그 한 줄</title>
+    <link>https://biblepark.github.io/posts/2026-12-15-join-as-sets/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-15-join-as-sets/</guid>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
+    <category>SQLD</category>
+    <description>LEFT OUTER JOIN에 WHERE 조건을 하나 붙였을 뿐인데 결과 행이 사라진다. 두 테이블을 집합으로 놓고 보면 그 이유가 한 번에 보인다. 조인 네 가지를 벤다이어그램으로 다시 그리고, NULL과 COUNT가 만드는 함정까지 짚는다.</description>
+  </item>
+</channel>
+</rss>

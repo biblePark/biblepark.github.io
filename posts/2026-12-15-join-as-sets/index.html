@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JOIN은 집합이다 — LEFT JOIN이 INNER JOIN이 되는 그 한 줄 · 매일 1문제</title>
+<meta name="description" content="LEFT OUTER JOIN에 WHERE 조건을 하나 붙였을 뿐인데 결과 행이 사라진다. 두 테이블을 집합으로 놓고 보면 그 이유가 한 번에 보인다. 조인 네 가지를 벤다이어그램으로 다시 그리고, NULL과 COUNT가 만드는 함정까지 짚는다.">
+<meta name="author" content="biblePark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f19">
+<link rel="canonical" href="https://biblepark.github.io/posts/2026-12-15-join-as-sets/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="JOIN은 집합이다 — LEFT JOIN이 INNER JOIN이 되는 그 한 줄 · 매일 1문제">
+<meta property="og:description" content="LEFT OUTER JOIN에 WHERE 조건을 하나 붙였을 뿐인데 결과 행이 사라진다. 두 테이블을 집합으로 놓고 보면 그 이유가 한 번에 보인다. 조인 네 가지를 벤다이어그램으로 다시 그리고, NULL과 COUNT가 만드는 함정까지 짚는다.">
+<meta property="og:site_name" content="매일 1문제">
+<meta property="og:url" content="https://biblepark.github.io/posts/2026-12-15-join-as-sets/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="매일 1문제" href="/feed.xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/main.css?v=57df9aa6">
+<script>document.documentElement.classList.add('js');</script>
+<!-- 애드센스: site.json 의 "adsense_client" 에 ca-pub-... 를 넣고 build.py 를 다시 실행하면
+     아래 한 줄이 자동으로 살아납니다.
+     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+</head>
+<body class="page-post">
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="11.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="3.4" fill="currentColor"/><path d="M14 2.5v5M14 20.5v5M2.5 14h5M20.5 14h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text"><b>매일 1문제</b><i>SQLD · ADsP · 정보보안기사</i></span>
+    </a>
+    <nav class="nav" aria-label="주제"><a class="nav-link" href="/">전체</a><a class="nav-link is-active" href="/sqld/">SQLD</a><a class="nav-link" href="/adsp/">ADsP</a><a class="nav-link" href="/security/">정보보안기사</a></nav>
+  </div>
+</header>
+<main id="main">
+<article class="post" style="--accent:#58c4dd">
+  <header class="post-head">
+    <div class="post-meta">
+      <a class="chip" href="/sqld/" style="--accent:#58c4dd">SQLD</a>
+      <time datetime="2026-12-15">2026년 12월 15일</time>
+      <span class="meta-sep">·</span>
+      <span>약 4분</span>
+      <span class="chip chip-ghost">중</span>
+    </div>
+    <h1 class="post-title">JOIN은 집합이다 — LEFT JOIN이 INNER JOIN이 되는 그 한 줄</h1>
+    <p class="post-summary">LEFT OUTER JOIN에 WHERE 조건을 하나 붙였을 뿐인데 결과 행이 사라진다. 두 테이블을 집합으로 놓고 보면 그 이유가 한 번에 보인다. 조인 네 가지를 벤다이어그램으로 다시 그리고, NULL과 COUNT가 만드는 함정까지 짚는다.</p>
+    <div class="post-tags"><span class="tag">JOIN</span><span class="tag">집합</span><span class="tag">NULL</span><span class="tag">실행 순서</span></div>
+    <nav class="sec-chips" aria-label="글 구성"><a class="sec-chip" href="#problem"><b>1</b>오늘의 문제</a><a class="sec-chip" href="#diagram"><b>2</b>핵심 원리 도해</a><a class="sec-chip" href="#explain"><b>3</b>단계별 해설 &amp; 함정 포인트</a><a class="sec-chip" href="#practice"><b>4</b>관련 연습문제</a></nav>
+  </header>
+  <div class="post-body">
+    <section class="sec sec-problem" id="problem"><header class="sec-head"><span class="sec-num">1</span><h2 class="sec-title">오늘의 문제<span class="sec-sub">기출 변형 · 2과목 SQL 활용</span></h2></header><div class="sec-body"><p>아래 두 테이블이 있다. 회원은 4명, 주문은 4건이며, <code class="ic">M09</code> 는 회원 테이블에 없는 회원ID다.</p>
+<div class="table-wrap"><table><thead><tr><th>회원ID</th><th>이름</th><th>등급</th></tr></thead><tbody><tr><td>M01</td><td>김</td><td>A</td></tr><tr><td>M02</td><td>이</td><td>B</td></tr><tr><td>M03</td><td>박</td><td>(NULL)</td></tr><tr><td>M04</td><td>최</td><td>C</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>주문ID</th><th>회원ID</th><th>금액</th></tr></thead><tbody><tr><td>O-1</td><td>M01</td><td>12000</td></tr><tr><td>O-2</td><td>M01</td><td>8000</td></tr><tr><td>O-3</td><td>M03</td><td>(NULL)</td></tr><tr><td>O-4</td><td>M09</td><td>5000</td></tr></tbody></table></div>
+<p><strong>다음 SQL의 실행 결과로 옳은 것은?</strong></p>
+<figure class="code"><div class="code-head"><span class="code-lang">sql</span><button class="code-copy" type="button" data-copy>복사</button></div><pre><code class="lang-sql"><span class="tok-k">SELECT</span> <span class="tok-f">COUNT</span>(*) <span class="tok-k">AS</span> CNT
+<span class="tok-k">FROM</span> 회원 R <span class="tok-k">LEFT</span> <span class="tok-k">OUTER</span> <span class="tok-k">JOIN</span> 주문 O
+     <span class="tok-k">ON</span> R.회원ID = O.회원ID
+<span class="tok-k">WHERE</span> O.금액 &gt; <span class="tok-n">3000</span> ;</code></pre></figure>
+<ol class="choices"><li><span class="choice-text">1행</span></li><li><span class="choice-text">2행</span></li><li><span class="choice-text">3행</span></li><li><span class="choice-text">4행</span></li></ol></div></section>
+<section class="sec sec-diagram" id="diagram"><header class="sec-head"><span class="sec-num">2</span><h2 class="sec-title">핵심 원리 도해<span class="sec-sub">두 개의 원, 그리고 한 줄의 WHERE</span></h2></header><div class="sec-body"><p>조인은 <strong>두 집합을 키로 이어 붙이는 일</strong>이다. 회원을 왼쪽 원 <span class="math-inline">\(A\)</span>, 주문을 오른쪽 원 <span class="math-inline">\(B\)</span> 로 두면, 모든 조인은 &quot;이 두 원 중 어느 부분을 결과로 남길 것인가&quot;라는 한 가지 질문으로 바뀐다.</p>
+<figure class="fig">
+<svg viewBox="0 0 760 400" role="img" aria-labelledby="fig1-t">
+  <title id="fig1-t">회원 A 4행과 주문 B 4행의 벤다이어그램. 교집합 3행, A만 2행, B만 1행. LEFT JOIN 결과는 회원 전체 5행.</title>
+  <defs>
+    <clipPath id="lens-h"><circle cx="470" cy="210" r="125"/></clipPath>
+    <mask id="onlyB-h">
+      <rect x="0" y="0" width="760" height="400" fill="#fff"/>
+      <circle cx="290" cy="210" r="125" fill="#000"/>
+    </mask>
+    <radialGradient id="glow-h" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#58c4dd" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#58c4dd" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="760" height="400" fill="url(#glow-h)" opacity="0.5"/>
+  <g class="region">
+    <circle cx="290" cy="210" r="125" fill="#58c4dd" fill-opacity="0.10"/>
+    <circle cx="470" cy="210" r="125" fill="#58c4dd" fill-opacity="0.10" clip-path="url(#lens-h)"/>
+  </g>
+  <g mask="url(#onlyB-h)" class="dropped">
+    <circle cx="470" cy="210" r="125" fill="#fc6255" fill-opacity="0.055"/>
+    <circle cx="470" cy="210" r="125" fill="none" stroke="#fc6255" stroke-opacity="0.45"
+            stroke-width="1.4" stroke-dasharray="5 7"/>
+  </g>
+  <circle cx="290" cy="210" r="125" fill="none" stroke="#58c4dd" stroke-width="2.2" class="ring"/>
+  <circle cx="470" cy="210" r="125" fill="none" stroke="#7c8aa8" stroke-width="1.8" class="ring"/>
+  <g class="rows" style="fill:#7fe0f5">
+    <circle cx="232" cy="188" r="6.5"/>
+    <circle cx="262" cy="215" r="6.5"/>
+  </g>
+  <g class="rows" style="fill:#f4d03f">
+    <circle cx="364" cy="193" r="6"/>
+    <circle cx="382" cy="212" r="6"/>
+    <circle cx="400" cy="193" r="6"/>
+  </g>
+  <g class="rows" style="fill:#fc6255;opacity:.85">
+    <circle cx="516" cy="205" r="6.5"/>
+  </g>
+  <text x="250" y="70" text-anchor="middle" style="fill:#9fe4f5;font-size:13px;font-weight:600">회원 A · 4행</text>
+  <text x="516" y="70" text-anchor="middle" style="fill:#c3ccdf;font-size:13px;font-weight:600">주문 B · 4행</text>
+  <text x="238" y="290" text-anchor="middle" style="fill:#58c4dd;font-size:26px;font-weight:700">2</text>
+  <text x="238" y="312" text-anchor="middle" style="fill:#6e7a94;font-size:11px">A에만</text>
+  <text x="380" y="292" text-anchor="middle" style="fill:#f4d03f;font-size:26px;font-weight:700">3</text>
+  <text x="380" y="312" text-anchor="middle" style="fill:#6e7a94;font-size:11px">조인 성립</text>
+  <text x="516" y="290" text-anchor="middle" style="fill:#fc6255;font-size:26px;font-weight:700">1</text>
+  <text x="516" y="312" text-anchor="middle" style="fill:#6e7a94;font-size:11px">B에만</text>
+  <path d="M290 335 L290 358" stroke="#58c4dd" stroke-width="1.2"/>
+  <text x="290" y="376" text-anchor="middle" style="fill:#58c4dd;font-size:12.5px">LEFT JOIN 결과 = 2 + 3 = <tspan style="font-weight:700">5행</tspan></text>
+  <path d="M516 335 L516 358" stroke="#fc6255" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <text x="516" y="376" text-anchor="middle" style="fill:#fc6255;font-size:12.5px">오른쪽에만 있는 1행은 버려진다</text>
+  <text x="60" y="212" text-anchor="middle" style="fill:#4d5872;font-size:22px;font-family:monospace">A</text>
+  <text x="640" y="212" text-anchor="middle" style="fill:#4d5872;font-size:22px;font-family:monospace">B</text>
+</svg>
+<figcaption>그림 1 — 조인은 집합 연산이다. LEFT JOIN은 왼쪽 원 전체를 남긴다.</figcaption>
+</figure>
+<p>왼쪽 원 전체(2 + 3 = 5행)가 <code class="ic">LEFT JOIN</code> 의 결과다. 오른쪽에만 있는 1행(<code class="ic">O-4</code>, 회원ID <code class="ic">M09</code>)은 왼쪽에 짝이 없으므로 <strong>결과에 끼지 못한다</strong>. 조인 네 가지는 이 그림에서 남길 영역만 바꾼 것이다.</p>
+<div class="fig-grid">
+<figure class="mini">
+<svg viewBox="0 0 200 130" role="img" aria-label="INNER JOIN: 교집합만 남는다">
+<defs><clipPath id="lens-i"><circle cx="118" cy="58" r="42"/></clipPath></defs>
+<circle class="region" cx="82" cy="58" r="42" fill="#f4d03f" fill-opacity="0.3" clip-path="url(#lens-i)"/>
+<circle cx="82" cy="58" r="42" fill="none" stroke="#7c8aa8" stroke-width="1.5"/>
+<circle cx="118" cy="58" r="42" fill="none" stroke="#7c8aa8" stroke-width="1.5"/>
+<text x="82" y="14" text-anchor="middle" style="font-size:10px">A</text>
+<text x="118" y="14" text-anchor="middle" style="font-size:10px">B</text>
+</svg>
+<figcaption>INNER · 3행</figcaption>
+</figure>
+<figure class="mini is-active">
+<svg viewBox="0 0 200 130" role="img" aria-label="LEFT JOIN: 왼쪽 원 전체가 남는다">
+<circle class="region" cx="82" cy="58" r="42" fill="#58c4dd" fill-opacity="0.22"/>
+<circle cx="82" cy="58" r="42" fill="none" stroke="#58c4dd" stroke-width="1.6"/>
+<circle cx="118" cy="58" r="42" fill="none" stroke="#7c8aa8" stroke-width="1.5"/>
+<text x="82" y="14" text-anchor="middle" style="font-size:10px">A</text>
+<text x="118" y="14" text-anchor="middle" style="font-size:10px">B</text>
+</svg>
+<figcaption>LEFT · 5행</figcaption>
+</figure>
+<figure class="mini">
+<svg viewBox="0 0 200 130" role="img" aria-label="RIGHT JOIN: 오른쪽 원 전체가 남는다">
+<circle class="region" cx="118" cy="58" r="42" fill="#83c167" fill-opacity="0.22"/>
+<circle cx="82" cy="58" r="42" fill="none" stroke="#7c8aa8" stroke-width="1.5"/>
+<circle cx="118" cy="58" r="42" fill="none" stroke="#83c167" stroke-width="1.6"/>
+<text x="82" y="14" text-anchor="middle" style="font-size:10px">A</text>
+<text x="118" y="14" text-anchor="middle" style="font-size:10px">B</text>
+</svg>
+<figcaption>RIGHT · 4행</figcaption>
+</figure>
+<figure class="mini">
+<svg viewBox="0 0 200 130" role="img" aria-label="FULL OUTER JOIN: 두 원 전체가 남는다">
+<circle class="region" cx="82" cy="58" r="42" fill="#9a7bff" fill-opacity="0.2"/>
+<circle class="region" cx="118" cy="58" r="42" fill="#9a7bff" fill-opacity="0.2"/>
+<circle cx="82" cy="58" r="42" fill="none" stroke="#9a7bff" stroke-width="1.5"/>
+<circle cx="118" cy="58" r="42" fill="none" stroke="#9a7bff" stroke-width="1.5"/>
+<text x="82" y="14" text-anchor="middle" style="font-size:10px">A</text>
+<text x="118" y="14" text-anchor="middle" style="font-size:10px">B</text>
+</svg>
+<figcaption>FULL · 6행</figcaption>
+</figure>
+</div>
+<p>색이 칠해진 영역이 결과다. <code class="ic">INNER</code> 는 교집합 3행, <code class="ic">LEFT</code> 는 왼쪽 전체 5행, <code class="ic">RIGHT</code> 는 오른쪽 전체 4행, <code class="ic">FULL</code> 은 둘 다 6행. 여기까지는 누구나 맞힌다. <strong>문제는 그다음 줄, <code class="ic">WHERE</code> 다.</strong></p></div></section>
+<section class="sec sec-explain" id="explain"><header class="sec-head"><span class="sec-num">3</span><h2 class="sec-title">단계별 해설 &amp; 함정 포인트<span class="sec-sub">세 단계로 따라가기</span></h2></header><div class="sec-body"><h3 class="md-h">1단계 — 조인은 &quot;짝을 지어 늘어놓기&quot;다</h3>
+<p>조인의 결과는 키가 같은 행끼리 짝지어진 <strong>새로운 표</strong>다. 왼쪽 4행, 오른쪽 4행이라도 키가 겹치면 행 수가 늘어난다. <code class="ic">M01</code> 은 주문이 2건이므로 조인 결과에서 <strong>2행으로 복제</strong>된다.</p>
+<div class="table-wrap"><table><thead><tr><th>결과 행</th><th>회원ID</th><th>이름</th><th>주문ID</th><th>금액</th></tr></thead><tbody><tr><td>1</td><td>M01</td><td>김</td><td>O-1</td><td>12000</td></tr><tr><td>2</td><td>M01</td><td>김</td><td>O-2</td><td>8000</td></tr><tr><td>3</td><td>M03</td><td>박</td><td>O-3</td><td>(NULL)</td></tr><tr><td>4</td><td>M02</td><td>이</td><td>(NULL)</td><td>(NULL)</td></tr><tr><td>5</td><td>M04</td><td>최</td><td>(NULL)</td><td>(NULL)</td></tr></tbody></table></div>
+<p><code class="ic">LEFT JOIN</code> 은 왼쪽에 짝이 없는 행(<code class="ic">M02</code>, <code class="ic">M04</code>)을 <strong>버리지 않고 NULL로 채워서</strong> 남긴다. 그래서 4번·5번 행이 생기고, 총 5행이 된다.</p>
+<aside class="callout callout-note"><div class="callout-label">조인 결과의 행 수를 세는 식</div><div class="callout-body"><p>키가 같은 행이 <span class="math-inline">\(n\)</span> 개 있으면 <span class="math-inline">\(n\)</span> 행으로 늘어난다. 그래서 조인 결과의 크기는 &quot;행 수의 합&quot;이 아니라 <strong>짝의 개수</strong>로 정해진다.</p>
+<div class="formula-box"><p><span class="math-block">\[|A \bowtie B| = \sum_{a \in A} \bigl|\{\, b \in B : a.k = b.k \,\}\bigr|\]</span></p></div>
+<p>여기에 &quot;짝이 없는 왼쪽 행&quot;을 더한 것이 <code class="ic">LEFT JOIN</code> 이다. 이 합이 5가 되는 순간, 원본 4행짜리 표가 5행이 되는 이유가 설명된다.</p></div></aside>
+<h3 class="md-h">2단계 — WHERE는 조인이 끝난 뒤에 온다</h3>
+<p>SQL이 적힌 순서(<code class="ic">SELECT</code> → <code class="ic">FROM</code> → <code class="ic">WHERE</code>)와 <strong>실제로 계산되는 순서</strong>는 다르다. <code class="ic">WHERE</code> 는 언제나 조인 결과 위에서 실행된다.</p>
+<figure class="fig">
+<svg viewBox="0 0 760 168" role="img" aria-label="SQL 실행 순서: FROM, JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY. WHERE가 조인 뒤에 온다.">
+  <g style="font-family:monospace">
+    <rect x="16" y="46" width="88" height="38" rx="7" fill="#172033" stroke="#33415c"/>
+    <text x="60" y="70" text-anchor="middle" style="fill:#b9c3da;font-size:12px">FROM</text>
+    <rect x="120" y="46" width="88" height="38" rx="7" fill="#172033" stroke="#33415c"/>
+    <text x="164" y="70" text-anchor="middle" style="fill:#b9c3da;font-size:12px">JOIN</text>
+    <rect x="224" y="40" width="104" height="50" rx="8" fill="#2a1417" stroke="#fc6255" stroke-width="1.6"/>
+    <text x="276" y="70" text-anchor="middle" style="fill:#fc6255;font-size:12.5px;font-weight:700">WHERE</text>
+    <rect x="344" y="46" width="104" height="38" rx="7" fill="#172033" stroke="#33415c"/>
+    <text x="396" y="70" text-anchor="middle" style="fill:#b9c3da;font-size:11.5px">GROUP BY</text>
+    <rect x="464" y="46" width="88" height="38" rx="7" fill="#172033" stroke="#33415c"/>
+    <text x="508" y="70" text-anchor="middle" style="fill:#b9c3da;font-size:11.5px">HAVING</text>
+    <rect x="568" y="46" width="80" height="38" rx="7" fill="#172033" stroke="#33415c"/>
+    <text x="608" y="70" text-anchor="middle" style="fill:#b9c3da;font-size:12px">SELECT</text>
+    <rect x="664" y="46" width="80" height="38" rx="7" fill="#172033" stroke="#33415c"/>
+    <text x="704" y="70" text-anchor="middle" style="fill:#b9c3da;font-size:11px">ORDER BY</text>
+    <g stroke="#3d4a66" stroke-width="1.2">
+      <path d="M104 65 L118 65"/><path d="M328 65 L342 65"/><path d="M448 65 L462 65"/>
+      <path d="M552 65 L566 65"/><path d="M648 65 L662 65"/>
+    </g>
+    <g fill="#3d4a66">
+      <polygon points="118,65 113,62 113,68"/><polygon points="342,65 337,62 337,68"/>
+      <polygon points="462,65 457,62 457,68"/><polygon points="566,65 561,62 561,68"/>
+      <polygon points="662,65 657,62 657,68"/>
+    </g>
+  </g>
+  <path d="M276 90 L276 112" stroke="#fc6255" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <text x="276" y="132" text-anchor="middle" style="fill:#fc6255;font-size:11.5px">방금 만든 NULL 행이 여기서 걸러진다</text>
+</svg>
+<figcaption>그림 2 — 작성 순서와 계산 순서. <code>WHERE</code> 는 조인 뒤, <code>GROUP BY</code> 앞.</figcaption>
+</figure>
+<p><code class="ic">M02</code>·<code class="ic">M04</code> 행은 조인 단계에서 살아남았지만, <code class="ic">O.금액</code> 이 <code class="ic">NULL</code> 이다. <code class="ic">WHERE O.금액 &gt; 3000</code> 은 이 두 행을 통과시키지 못한다. <strong>결과적으로 LEFT JOIN으로 살려낸 행을 WHERE가 다시 지워버린 셈</strong>이다.</p>
+<h3 class="md-h">3단계 — NULL 비교는 참도 거짓도 아니다</h3>
+<p><code class="ic">NULL</code> 은 값이 아니라 &quot;모름&quot;이다. 그래서 <code class="ic">NULL &gt; 3000</code> 의 결과는 <code class="ic">FALSE</code> 가 아니라 <strong><code class="ic">UNKNOWN</code></strong> 이고, <code class="ic">WHERE</code> 는 <code class="ic">UNKNOWN</code> 을 거짓과 똑같이 취급한다. <code class="ic">M03</code>(<code class="ic">금액 NULL</code>)도 같은 이유로 빠진다.</p>
+<p>남는 행은 <code class="ic">M01</code> 의 두 건뿐이다. <code class="ic">12000 &gt; 3000</code> 참, <code class="ic">8000 &gt; 3000</code> 참. 따라서 <strong><code class="ic">COUNT(*)</code> = 2, 정답은 2행(2번)</strong>이다.</p>
+<aside class="callout callout-trap"><div class="callout-label">조건을 WHERE에 쓰면 LEFT가 INNER가 된다</div><div class="callout-body"><p>&quot;왼쪽은 무조건 살린다&quot;는 약속은 <strong><code class="ic">ON</code> 절 안에서만</strong> 유효하다. 오른쪽 테이블에 조건을 걸어야 한다면 위치를 옮겨야 한다.</p>
+<figure class="code"><div class="code-head"><span class="code-lang">sql</span><button class="code-copy" type="button" data-copy>복사</button></div><pre><code class="lang-sql"><span class="tok-c">-- 의도: 금액 3000 초과 주문이 있는 회원만, 없으면 NULL로</span>
+<span class="tok-k">SELECT</span> R.회원ID, O.주문ID, O.금액
+<span class="tok-k">FROM</span> 회원 R <span class="tok-k">LEFT</span> <span class="tok-k">OUTER</span> <span class="tok-k">JOIN</span> 주문 O
+     <span class="tok-k">ON</span> R.회원ID = O.회원ID
+    <span class="tok-k">AND</span> O.금액 &gt; <span class="tok-n">3000</span> ;   <span class="tok-c">-- 조건은 ON 절에</span></code></pre></figure>
+<p><code class="ic">ON</code> 에 쓴 조건은 <strong>짝을 고르는 기준</strong>이 되고, <code class="ic">WHERE</code> 에 쓴 조건은 <strong>결과를 거르는 기준</strong>이 된다. 같은 문장인데 결과 행 수가 달라지는 이유가 여기에 있다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">NULL을 비교 연산자로 잡으려 하지 말 것</div><div class="callout-body"><p><code class="ic">= NULL</code>, <code class="ic">&lt;&gt; NULL</code> 은 모두 <code class="ic">UNKNOWN</code> 이다. <code class="ic">NULL</code> 을 찾을 때는 <code class="ic">IS NULL</code> / <code class="ic">IS NOT NULL</code> 을 쓴다. <code class="ic">NOT IN</code> 목록에 <code class="ic">NULL</code> 이 섞이면 전체가 <code class="ic">UNKNOWN</code> 이 되어 <strong>한 행도 반환되지 않는</strong> 함정도 같은 뿌리다.</p></div></aside>
+<aside class="callout callout-note"><div class="callout-label">COUNT(*)와 COUNT(열)의 차이</div><div class="callout-body"><p><code class="ic">COUNT(*)</code> 는 행의 개수, <code class="ic">COUNT(열)</code> 은 그 열이 <code class="ic">NULL</code> 이 아닌 행의 개수다. 위 결과에 <code class="ic">COUNT(*)</code> 를 물으면 5, <code class="ic">COUNT(O.주문ID)</code> 를 물으면 3이다. 조인 문제에서 &quot;행 수&quot;와 &quot;값이 있는 행 수&quot;를 바꿔 놓는 것이 가장 흔한 오답 유도다.</p></div></aside></div></section>
+<section class="sec sec-practice" id="practice"><header class="sec-head"><span class="sec-num">4</span><h2 class="sec-title">관련 연습문제<span class="sec-sub">같은 함정, 다른 옷</span></h2></header><div class="sec-body"><p>아래 SQL의 두 결과 <code class="ic">A</code>, <code class="ic">B</code> 의 값으로 옳은 것은?</p>
+<figure class="code"><div class="code-head"><span class="code-lang">sql</span><button class="code-copy" type="button" data-copy>복사</button></div><pre><code class="lang-sql"><span class="tok-k">SELECT</span> <span class="tok-f">COUNT</span>(*)       <span class="tok-k">AS</span> A,
+       <span class="tok-f">COUNT</span>(O.금액)  <span class="tok-k">AS</span> B
+<span class="tok-k">FROM</span> 회원 R <span class="tok-k">LEFT</span> <span class="tok-k">OUTER</span> <span class="tok-k">JOIN</span> 주문 O
+     <span class="tok-k">ON</span> R.회원ID = O.회원ID ;</code></pre></figure>
+<ol class="choices"><li><span class="choice-text">A = 4, B = 4</span></li><li><span class="choice-text">A = 5, B = 2</span></li><li><span class="choice-text">A = 5, B = 3</span></li><li><span class="choice-text">A = 6, B = 3</span></li></ol>
+<div class="reveal"><button class="reveal-btn" type="button" aria-expanded="false"><span class="reveal-label">정답 2번 · 풀이</span><span class="reveal-ico" aria-hidden="true"></span></button><div class="reveal-body" hidden><p><strong>A = 5, B = 2</strong></p>
+<p><code class="ic">WHERE</code> 가 없으므로 LEFT JOIN 결과가 그대로 남는다. 1단계 표의 5행이 전부 살아 있으니 <code class="ic">COUNT(*)</code> 는 <strong>5</strong>.</p>
+<p><code class="ic">COUNT(O.금액)</code> 은 <code class="ic">O.금액</code> 이 <code class="ic">NULL</code> 이 아닌 행만 센다. 5행 중 <code class="ic">O.금액</code> 에 값이 있는 행은 <code class="ic">O-1</code>(12000), <code class="ic">O-2</code>(8000) 둘뿐이다. <code class="ic">O-3</code> 은 원래 <code class="ic">NULL</code> 이고, <code class="ic">M02</code>·<code class="ic">M04</code> 는 짝이 없어 NULL로 채워졌다. 따라서 <strong>2</strong>.</p>
+<div class="table-wrap"><table><thead><tr><th>회원ID</th><th>O.금액</th><th>COUNT(*)</th><th>COUNT(O.금액)</th></tr></thead><tbody><tr><td>M01</td><td>12000</td><td>1</td><td>1</td></tr><tr><td>M01</td><td>8000</td><td>1</td><td>1</td></tr><tr><td>M03</td><td>(NULL)</td><td>1</td><td>0</td></tr><tr><td>M02</td><td>(NULL)</td><td>1</td><td>0</td></tr><tr><td>M04</td><td>(NULL)</td><td>1</td><td>0</td></tr><tr><td><strong>합계</strong></td><td></td><td><strong>5</strong></td><td><strong>2</strong></td></tr></tbody></table></div>
+<p><code class="ic">COUNT(*)</code> 와 <code class="ic">COUNT(열)</code> 은 조인 문제에서 거의 항상 같이 나온다. 행 수를 묻는지, 값이 채워진 행 수를 묻는지 먼저 확인하는 습관이 오답을 막는다.</p></div></div></div></section>
+    <!-- 광고 슬롯 자리(본문 하단) : adsense_client 설정 시 표시 -->
+  </div>
+  
+  <nav class="post-nav"><a class="post-nav-item is-home" href="/posts/"><span class="pn-label">목록</span><span class="pn-title">전체 글 보기</span></a></nav>
+</article>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <b>매일 1문제</b>
+      <p>오늘의 한 문제를, 그림으로 이해한다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/posts/">전체 글</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+      <a href="https://github.com/biblePark" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="footer-note">
+    <span>© biblePark · 매일 한 문제씩.</span>
+    <span class="footer-glyph" aria-hidden="true">∫</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+<script src="/assets/js/main.js?v=ae25da14" defer></script>
+</body>
+</html>
