@@ -117,6 +117,7 @@ report.txt 640 · backup 750
   <text x="566" y="164" style="fill:#c98d86;font-size:11px">지운다</text>
   <text x="566" y="218" style="fill:#8b9ab3;font-size:11px">지운 비트는</text>
   <text x="566" y="234" style="fill:#8b9ab3;font-size:11px">점선으로</text>
+  <text x="566" y="250" style="fill:#8b9ab3;font-size:11px">남긴다</text>
 
   <text x="340" y="296" text-anchor="middle" style="fill:#a9d69a;font-size:14px">-rw-r-----</text>
 </svg>
