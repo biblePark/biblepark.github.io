@@ -68,6 +68,8 @@ body {
   font-size: 17px;
   line-height: 1.75;
   letter-spacing: -0.011em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;

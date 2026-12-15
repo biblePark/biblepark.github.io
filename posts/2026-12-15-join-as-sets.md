@@ -45,13 +45,13 @@ WHERE O.금액 > 3000 ;
 조인은 **두 집합을 키로 이어 붙이는 일**이다. 회원을 왼쪽 원 $A$, 주문을 오른쪽 원 $B$ 로 두면, 모든 조인은 "이 두 원 중 어느 부분을 결과로 남길 것인가"라는 한 가지 질문으로 바뀐다.
 
 <figure class="fig">
-<svg viewBox="0 0 760 400" role="img" aria-labelledby="fig1-t">
+<svg viewBox="0 0 760 350" role="img" aria-labelledby="fig1-t">
   <title id="fig1-t">회원 A 4행과 주문 B 4행의 벤다이어그램. 교집합 3행, A만 2행, B만 1행.</title>
   <defs>
-    <clipPath id="lens-h"><circle cx="470" cy="210" r="125"/></clipPath>
+    <clipPath id="lens-h"><circle cx="470" cy="185" r="125"/></clipPath>
     <mask id="onlyB-h">
-      <rect x="0" y="0" width="760" height="400" fill="#fff"/>
-      <circle cx="290" cy="210" r="125" fill="#000"/>
+      <rect x="0" y="0" width="760" height="350" fill="#fff"/>
+      <circle cx="290" cy="185" r="125" fill="#000"/>
     </mask>
     <radialGradient id="glow-h" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#58c4dd" stop-opacity="0.24"/>
@@ -59,41 +59,41 @@ WHERE O.금액 > 3000 ;
     </radialGradient>
   </defs>
 
-  <rect x="0" y="0" width="760" height="400" fill="url(#glow-h)" opacity="0.5"/>
+  <rect x="0" y="0" width="760" height="350" fill="url(#glow-h)" opacity="0.5"/>
 
   <g class="region">
-    <circle cx="290" cy="210" r="125" fill="#58c4dd" fill-opacity="0.10"/>
-    <circle cx="470" cy="210" r="125" fill="#58c4dd" fill-opacity="0.10" clip-path="url(#lens-h)"/>
+    <circle cx="290" cy="185" r="125" fill="#58c4dd" fill-opacity="0.10"/>
+    <circle cx="470" cy="185" r="125" fill="#58c4dd" fill-opacity="0.10" clip-path="url(#lens-h)"/>
   </g>
 
   <g mask="url(#onlyB-h)" class="dropped">
-    <circle cx="470" cy="210" r="125" fill="#fc6255" fill-opacity="0.06"/>
-    <circle cx="470" cy="210" r="125" fill="none" stroke="#fc6255" stroke-opacity="0.5"
+    <circle cx="470" cy="185" r="125" fill="#fc6255" fill-opacity="0.06"/>
+    <circle cx="470" cy="185" r="125" fill="none" stroke="#fc6255" stroke-opacity="0.5"
             stroke-width="1.4" stroke-dasharray="5 7"/>
   </g>
 
-  <circle cx="290" cy="210" r="125" fill="none" stroke="#58c4dd" stroke-width="2.2" class="ring"/>
-  <circle cx="470" cy="210" r="125" fill="none" stroke="#7c8aa8" stroke-width="1.8" class="ring"/>
+  <circle cx="290" cy="185" r="125" fill="none" stroke="#58c4dd" stroke-width="2.2" class="ring"/>
+  <circle cx="470" cy="185" r="125" fill="none" stroke="#7c8aa8" stroke-width="1.8" class="ring"/>
 
-  <text x="248" y="142" text-anchor="middle" style="fill:#9fe4f5;font-size:20px;font-weight:700">A</text>
-  <text x="512" y="142" text-anchor="middle" style="fill:#c3ccdf;font-size:20px;font-weight:700">B</text>
+  <text x="248" y="118" text-anchor="middle" style="fill:#9fe4f5;font-size:20px;font-weight:700">A</text>
+  <text x="512" y="118" text-anchor="middle" style="fill:#c3ccdf;font-size:20px;font-weight:700">B</text>
 
   <g class="rows" style="fill:#7fe0f5">
-    <circle cx="232" cy="196" r="6.5"/>
-    <circle cx="262" cy="222" r="6.5"/>
+    <circle cx="232" cy="170" r="6.5"/>
+    <circle cx="262" cy="196" r="6.5"/>
   </g>
   <g class="rows" style="fill:#f4d03f">
-    <circle cx="364" cy="198" r="6"/>
-    <circle cx="382" cy="217" r="6"/>
-    <circle cx="400" cy="198" r="6"/>
+    <circle cx="364" cy="172" r="6"/>
+    <circle cx="382" cy="191" r="6"/>
+    <circle cx="400" cy="172" r="6"/>
   </g>
   <g class="rows" style="fill:#fc6255">
-    <circle cx="516" cy="205" r="6.5" fill-opacity="0.85"/>
+    <circle cx="516" cy="180" r="6.5" fill-opacity="0.85"/>
   </g>
 
-  <text x="238" y="292" text-anchor="middle" style="fill:#58c4dd;font-size:34px;font-weight:700">2</text>
-  <text x="380" y="296" text-anchor="middle" style="fill:#f4d03f;font-size:34px;font-weight:700">3</text>
-  <text x="516" y="292" text-anchor="middle" style="fill:#fc6255;font-size:34px;font-weight:700">1</text>
+  <text x="238" y="266" text-anchor="middle" style="fill:#58c4dd;font-size:32px;font-weight:700">2</text>
+  <text x="380" y="266" text-anchor="middle" style="fill:#f4d03f;font-size:32px;font-weight:700">3</text>
+  <text x="516" y="266" text-anchor="middle" style="fill:#fc6255;font-size:32px;font-weight:700">1</text>
 </svg>
 <figcaption>그림 1 — 조인은 집합 연산이다. 색이 칠해진 영역이 <code>LEFT JOIN</code> 의 결과다.</figcaption>
 </figure>
