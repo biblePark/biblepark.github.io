@@ -79,21 +79,21 @@ WHERE O.금액 > 3000 ;
   <text x="512" y="118" text-anchor="middle" style="fill:#c3ccdf;font-size:20px;font-weight:700">B</text>
 
   <g class="rows" style="fill:#7fe0f5">
-    <circle cx="232" cy="170" r="6.5"/>
-    <circle cx="262" cy="196" r="6.5"/>
+    <circle cx="232" cy="158" r="6.5"/>
+    <circle cx="262" cy="182" r="6.5"/>
   </g>
   <g class="rows" style="fill:#f4d03f">
-    <circle cx="364" cy="172" r="6"/>
-    <circle cx="382" cy="191" r="6"/>
-    <circle cx="400" cy="172" r="6"/>
+    <circle cx="364" cy="160" r="6"/>
+    <circle cx="382" cy="179" r="6"/>
+    <circle cx="400" cy="160" r="6"/>
   </g>
   <g class="rows" style="fill:#fc6255">
-    <circle cx="516" cy="180" r="6.5" fill-opacity="0.85"/>
+    <circle cx="516" cy="166" r="6.5" fill-opacity="0.85"/>
   </g>
 
-  <text x="238" y="245" text-anchor="middle" style="fill:#58c4dd;font-size:32px;font-weight:700">2</text>
-  <text x="380" y="245" text-anchor="middle" style="fill:#f4d03f;font-size:32px;font-weight:700">3</text>
-  <text x="516" y="245" text-anchor="middle" style="fill:#fc6255;font-size:32px;font-weight:700">1</text>
+  <text x="238" y="232" text-anchor="middle" style="fill:#58c4dd;font-size:32px;font-weight:700">2</text>
+  <text x="380" y="232" text-anchor="middle" style="fill:#f4d03f;font-size:32px;font-weight:700">3</text>
+  <text x="516" y="232" text-anchor="middle" style="fill:#fc6255;font-size:32px;font-weight:700">1</text>
 </svg>
 <figcaption>그림 1 — 조인은 집합 연산이다. 색이 칠해진 영역이 <code>LEFT JOIN</code> 의 결과다.</figcaption>
 </figure>
