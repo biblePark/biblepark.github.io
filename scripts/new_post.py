@@ -5,14 +5,18 @@
 
     python3 scripts/new_post.py --category sqld --title "윈도우 함수의 프레임"
     python3 scripts/new_post.py -c adsp -t "정규화와 이상 현상" --date 2026-12-17
-    python3 scripts/new_post.py -c security -t "ARP 스푸핑" --slug arp-spoofing
+    python3 scripts/new_post.py -c security -t "ARP 스푸핑" --slug arp-spoofing --answer 2 --practice-answer 3
 
 만들어진 뒤에는 본문을 채우고
 
     python3 scripts/build.py
 
-를 실행하면 사이트에 반영된다. 고정 섹션 4개는 미리 채워 두었으므로
+를 실행하면 사이트에 반영된다. 고정 섹션 4개와 보기 블록은 미리 채워 두었으므로
 지우지만 않으면 빌드 검증을 통과한다.
+
+`answer`(① 오늘의 문제) · `practice_answer`(④ 관련 연습문제)는 보기 번호다. 두 섹션의
+`::: choices` 가 클릭해서 정답을 확인하는 보기 카드로 렌더링되므로, 본문을 고쳐 보기
+순서가 바뀌면 이 번호도 함께 고쳐야 한다. 비워 두면 빌드가 경고하고 정적 목록으로 나간다.
 """
 
 from __future__ import annotations
@@ -34,6 +38,8 @@ category: {category}
 tags: []
 summary: "{summary}"
 difficulty: 중
+answer: {answer}
+practice_answer: {practice_answer}
 ---
 
 ::: problem 기출 변형 · {catname}
@@ -68,8 +74,15 @@ difficulty: 중
 :::
 :::
 
-::: practice 같은 유형 한 문제 더
+::: practice 같은 함정, 다른 옷
 연습문제.
+
+::: choices
+보기 1
+보기 2
+보기 3
+보기 4
+:::
 
 ::: answer 정답 · 풀이
 풀이.
@@ -91,6 +104,8 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--date", help="YYYY-MM-DD (기본: 오늘, 한국 시간)")
     parser.add_argument("--slug", help="URL 조각 (기본: 제목의 영문/숫자)")
     parser.add_argument("--summary", default="", help="한 줄 요약")
+    parser.add_argument("--answer", type=int, default=1, help="① 오늘의 문제 정답 보기 번호 (기본 1)")
+    parser.add_argument("--practice-answer", type=int, default=1, help="④ 연습문제 정답 보기 번호 (기본 1)")
     args = parser.parse_args(argv)
 
     cfg = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
@@ -102,6 +117,10 @@ def main(argv: list[str]) -> int:
     day = args.date or datetime.now(KST).strftime("%Y-%m-%d")
     if not re.match(r"^\d{4}-\d{2}-\d{2}$", day):
         print("--date 는 YYYY-MM-DD 형식이어야 합니다.", file=sys.stderr)
+        return 1
+
+    if not 1 <= args.answer <= 9 or not 1 <= args.practice_answer <= 9:
+        print("--answer / --practice-answer 는 보기 번호(1~9)여야 합니다.", file=sys.stderr)
         return 1
 
     slug = args.slug or slugify(args.title) or "daily-problem"
@@ -118,10 +137,13 @@ def main(argv: list[str]) -> int:
             category=args.category,
             catname=cats[args.category]["name"],
             summary=args.summary or args.title,
+            answer=args.answer,
+            practice_answer=args.practice_answer,
         ),
         encoding="utf-8",
     )
     print(f"만들었습니다: {path.relative_to(ROOT)}")
+    print(f"정답 번호: ① {args.answer}번 · ④ {args.practice_answer}번 — 보기 순서를 바꾸면 front matter 도 고치세요.")
     print("본문을 채운 뒤 `python3 scripts/build.py` 를 실행하세요.")
     return 0
 

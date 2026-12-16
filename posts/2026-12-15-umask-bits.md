@@ -5,6 +5,8 @@ category: security
 tags: [umask, 리눅스, 파일 권한, 접근 제어]
 summary: "새 파일의 권한은 666에서 umask를 '빼서' 정해지지 않는다. 비트를 지워서 정해진다. 666과 027로 640이 나오는 과정을 비트 아홉 칸으로 펼치고, 파일과 디렉터리가 왜 다른 출발점을 쓰는지까지 본다."
 difficulty: 중
+answer: 4
+practice_answer: 2
 ---
 
 ::: problem 기출 변형 · 1과목 시스템 보안

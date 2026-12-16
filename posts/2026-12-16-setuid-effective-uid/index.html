@@ -19,7 +19,7 @@
 <link rel="alternate" type="application/rss+xml" title="매일 1문제" href="/feed.xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<link rel="stylesheet" href="/assets/css/main.css?v=9f630f08">
+<link rel="stylesheet" href="/assets/css/main.css?v=1c975af0">
 <script>document.documentElement.classList.add('js');</script>
 <!-- 애드센스: site.json 의 "adsense_client" 에 ca-pub-... 를 넣고 build.py 를 다시 실행하면
      아래 한 줄이 자동으로 살아납니다.
@@ -61,7 +61,7 @@
 <figure class="code"><div class="code-head"><span class="code-lang">bash</span><button class="code-copy" type="button" data-copy>복사</button></div><pre><code class="lang-bash">$ <span class="tok-k">ls</span> -l /usr/bin/passwd
 -rwsr-xr-x <span class="tok-n">1</span> root root <span class="tok-n">118168</span> Apr <span class="tok-n">19</span>  <span class="tok-n">2025</span> /usr/bin/passwd</code></pre></figure>
 <p><strong>이 파일에 대한 설명으로 옳은 것은?</strong></p>
-<ol class="choices"><li><span class="choice-text">소유자만 실행할 수 있고, 실행 중에도 euid는 실행한 사용자의 것으로 유지된다</span></li><li><span class="choice-text">실행하는 모든 사용자가 실행하는 동안 euid 0(root)으로 동작하므로, root만 쓸 수 있는 /etc/shadow를 갱신할 수 있다</span></li><li><span class="choice-text">파일 소유 그룹에 속한 사용자만 소유 그룹의 권한으로 실행할 수 있다</span></li><li><span class="choice-text">이 파일이 들어 있는 디렉터리에서는 파일 소유자만 파일을 삭제할 수 있다</span></li></ol></div></section>
+<div class="quiz" data-quiz="problem" data-answer="2" data-jump="section" data-quiz-id="1"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">소유자만 실행할 수 있고, 실행 중에도 euid는 실행한 사용자의 것으로 유지된다</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">실행하는 모든 사용자가 실행하는 동안 euid 0(root)으로 동작하므로, root만 쓸 수 있는 /etc/shadow를 갱신할 수 있다</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">파일 소유 그룹에 속한 사용자만 소유 그룹의 권한으로 실행할 수 있다</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">이 파일이 들어 있는 디렉터리에서는 파일 소유자만 파일을 삭제할 수 있다</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#explain">해설 보기 <span aria-hidden="true">→</span></a></div></div></div></section>
 <section class="sec sec-diagram" id="diagram"><header class="sec-head"><span class="sec-num">2</span><h2 class="sec-title">핵심 원리 도해<span class="sec-sub">euid가 계단처럼 오르는 순간</span></h2></header><div class="sec-body"><p><code class="ic">-rwsr-xr-x</code> 의 소유자 자리 <code class="ic">rws</code> 에는 <code class="ic">x</code> 대신 <code class="ic">s</code> 가 들어 있다. 이것이 <strong>setuid</strong> 다. setuid가 붙은 파일을 실행하면, 커널은 프로세스의 <strong>유효 사용자 ID(euid)</strong> 를 파일 소유자의 것으로 바꿔 준다. 권한을 더 주는 것이 아니라, 실행하는 동안만 <strong>다른 사람의 신분을 빌려주는</strong> 것이다.</p>
 <figure class="fig">
 <svg viewBox="0 0 760 360" role="img" aria-labelledby="su-t">
@@ -173,7 +173,7 @@ find / -perm -<span class="tok-n">2000</span> -type f <span class="tok-n">2</spa
 <figure class="code"><div class="code-head"><span class="code-lang">bash</span><button class="code-copy" type="button" data-copy>복사</button></div><pre><code class="lang-bash">chmod <span class="tok-n">6755</span> shared_tool
 <span class="tok-k">ls</span> -l shared_tool</code></pre></figure>
 <p><strong>마지막 명령의 결과로 옳은 것은?</strong></p>
-<ol class="choices"><li><span class="choice-text">-rwsr-sr-x</span></li><li><span class="choice-text">-rwsr-xr-x</span></li><li><span class="choice-text">-rwSr-Sr-x</span></li><li><span class="choice-text">-rwsrwsrwt</span></li></ol>
+<div class="quiz" data-quiz="practice" data-answer="1" data-jump="reveal" data-quiz-id="2"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">-rwsr-sr-x</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">-rwsr-xr-x</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">-rwSr-Sr-x</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">-rwsrwsrwt</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#practice">정답·풀이 보기 <span aria-hidden="true">→</span></a></div></div>
 <div class="reveal"><button class="reveal-btn" type="button" aria-expanded="false"><span class="reveal-label">정답 1번 · 풀이</span><span class="reveal-ico" aria-hidden="true"></span></button><div class="reveal-body" hidden><p><strong>-rwsr-sr-x</strong></p>
 <p><code class="ic">6755</code> 를 네 자리로 나눠 읽는다.</p>
 <div class="table-wrap"><table><thead><tr><th>자리</th><th>값</th><th>뜻</th><th>표시</th></tr></thead><tbody><tr><td>특수</td><td>6 = 4 + 2</td><td>setuid + setgid</td><td>소유자 자리 <code class="ic">s</code>, 그룹 자리 <code class="ic">s</code></td></tr><tr><td>소유자</td><td>7</td><td>rwx</td><td><code class="ic">rws</code></td></tr><tr><td>그룹</td><td>5</td><td>r-x</td><td><code class="ic">r-s</code></td></tr><tr><td>기타</td><td>5</td><td>r-x</td><td><code class="ic">r-x</code></td></tr></tbody></table></div>
@@ -207,6 +207,6 @@ find / -perm -<span class="tok-n">2000</span> -type f <span class="tok-n">2</spa
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
-<script src="/assets/js/main.js?v=ae25da14" defer></script>
+<script src="/assets/js/main.js?v=220e9828" defer></script>
 </body>
 </html>

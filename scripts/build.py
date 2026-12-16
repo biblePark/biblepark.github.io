@@ -37,6 +37,8 @@ front matter 는 `---` 사이의 `key: value` 목록.
     tags: [JOIN, 집합]
     summary: "한 줄 요약"
     difficulty: 중           # 선택
+    answer: 3               # ① 오늘의 문제 정답 (보기 번호, 1부터)
+    practice_answer: 2      # ④ 관련 연습문제 정답 (보기 번호, 1부터)
     ---
 
 본문에는 아래 네 개의 고정 섹션이 **순서대로 모두** 있어야 한다(없으면 빌드 실패).
@@ -48,11 +50,25 @@ front matter 는 `---` 사이의 `key: value` 목록.
 
 섹션 안에서 쓰는 보조 블록:
 
+    ::: choices             보기 목록 (한 줄에 보기 하나, 번호는 자동)
     ::: trap [제목]         함정 포인트 박스
     ::: note [제목]         참고 박스
     ::: tip [제목]          팁 박스
     ::: formula             수식 강조 박스
     ::: answer              접히는 정답·해설 (버튼으로 열기)
+
+보기 클릭 정답 확인
+-------------------
+front matter 의 `answer` / `practice_answer` 에 보기 번호를 적으면, 그 섹션의
+`::: choices` 가 **누를 수 있는 보기 카드**로 렌더링되고 클릭 즉시 정답/오답을 알려 준다.
+
+- 정답이면 그린(#83C167) 테두리·배경과 "✓ 정답입니다!", 오답이면 코랄(#FC6255)과
+  "✕ 오답입니다." 가 뜨고 다른 보기를 다시 눌러볼 수 있다. 맞히면 나머지 보기는 잠긴다.
+- `answer` 는 ① 오늘의 문제, `practice_answer` 는 ④ 관련 연습문제의 보기 번호다.
+  `3`, `3번`, `③` 표기를 모두 받아들인다.
+- 번호가 없으면 그 섹션은 **경고만 내고** 예전처럼 정적 목록으로 발행된다(정답 확인 꺼짐).
+  번호가 보기 개수를 벗어나거나 숫자가 아니면 빌드가 실패한다.
+- `--strict` 로 빌드하면 경고도 실패로 처리한다. 새 글 검수용.
 """
 
 from __future__ import annotations
@@ -171,6 +187,20 @@ def _scalar(value: str):
     return value
 
 
+_CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩"
+
+
+def _answer_number(text: str, where: str) -> int:
+    """`3`, `3번`, `③` 같은 표기를 보기 번호(int)로 바꾼다."""
+    raw = text.strip()
+    if raw and raw[0] in _CIRCLED:
+        return _CIRCLED.index(raw[0]) + 1
+    m = re.fullmatch(r"(\d+)\s*(?:번)?", raw)
+    if not m:
+        raise ValueError(f"{where} 는 보기 번호여야 합니다 (받은 값: {text!r}).")
+    return int(m.group(1))
+
+
 # --- 코드 하이라이팅 -------------------------------------------------------
 
 _LANGS = {
@@ -251,9 +281,13 @@ _PH = "\x00"
 class Markdown:
     """아주 작은 마크다운 렌더러. 필요한 문법만, 의존성 없이."""
 
-    def __init__(self) -> None:
+    def __init__(self, answers: dict[str, int] | None = None) -> None:
         self.sections: list[dict] = []
         self.units: str = ""  # 수식/HTML 보호용 임시 저장소
+        self.answers: dict[str, int] = answers or {}
+        self.section: str = ""        # 지금 렌더링 중인 고정 섹션 키
+        self.choice_sets: list[dict] = []  # 발견한 ::: choices 블록 (섹션·보기 수)
+        self.quiz_seq: int = 0
 
     # -- 공개 -----------------------------------------------------------
     def render(self, text: str) -> str:
@@ -311,7 +345,12 @@ class Markdown:
                 if name.lower() == "choices":
                     out.append(self._choices(inner))
                 else:
-                    out.append(self._container(name, label, self._blocks(inner)))
+                    prev = self.section
+                    if name.lower() in SECTION_TITLES:
+                        self.section = name.lower()
+                    inner_html = self._blocks(inner)
+                    self.section = prev
+                    out.append(self._container(name, label, inner_html))
                 continue
 
             # 수평선
@@ -472,7 +511,11 @@ class Markdown:
         return "".join(out), i
 
     def _choices(self, lines: list[str]) -> str:
-        """보기 목록. 번호는 CSS 카운터로 붙이므로 본문에 숫자를 쓰지 않는다."""
+        """보기 목록. 번호는 본문에 쓰지 않고 렌더러가 붙인다.
+
+        해당 섹션의 정답 번호가 front matter 에 있으면 누를 수 있는 보기 카드(quiz)로,
+        없으면 예전처럼 정적 목록으로 그린다.
+        """
         opts = []
         for raw in lines:
             text = raw.strip()
@@ -480,10 +523,43 @@ class Markdown:
                 continue
             text = re.sub(r"^(?:[-*+]|\d+[.)])\s+", "", text)
             opts.append(text)
-        items = "".join(
-            f'<li><span class="choice-text">{self.inline(o)}</span></li>' for o in opts
+
+        section = self.section
+        self.choice_sets.append({"section": section, "count": len(opts)})
+        answer = self.answers.get(section) if section else None
+
+        if not answer or not 1 <= answer <= len(opts):
+            items = "".join(
+                f'<li><span class="choice-text">{self.inline(o)}</span></li>' for o in opts
+            )
+            return f'<ol class="choices">{items}</ol>'
+
+        self.quiz_seq += 1
+        if section == "practice":
+            jump_href, jump_label, jump_mode = "#practice", "정답·풀이 보기", "reveal"
+        else:
+            jump_href, jump_label, jump_mode = "#explain", "해설 보기", "section"
+
+        rows = "".join(
+            f'<li><button class="choice" type="button" data-choice="{idx}">'
+            f'<span class="choice-num">{idx}</span>'
+            f'<span class="choice-text">{self.inline(o)}</span>'
+            f'<span class="choice-mark" aria-hidden="true"></span></button></li>'
+            for idx, o in enumerate(opts, 1)
         )
-        return f'<ol class="choices">{items}</ol>'
+        return (
+            f'<div class="quiz" data-quiz="{esc(section)}" data-answer="{answer}" '
+            f'data-jump="{jump_mode}" data-quiz-id="{self.quiz_seq}">'
+            '<p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p>'
+            f'<ol class="choices">{rows}</ol>'
+            '<div class="quiz-feedback" role="status" aria-live="polite" hidden>'
+            '<p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span>'
+            '<span class="quiz-msg-text"></span></p>'
+            '<p class="quiz-sub"></p>'
+            f'<a class="quiz-jump" href="{jump_href}">{esc(jump_label)} '
+            '<span aria-hidden="true">→</span></a>'
+            "</div></div>"
+        )
 
     def _container(self, name: str, label: str, inner: str) -> str:
         name = name.lower()
@@ -612,12 +688,26 @@ class Post:
         self.summary = str(meta.get("summary") or "").strip()
         self.difficulty = str(meta.get("difficulty") or "").strip()
 
-        self.md = Markdown()
+        self.answers = self._parse_answers(meta)
+        self.warnings: list[str] = []
+
+        self.md = Markdown(self.answers)
         self.html = self.md.render(body)
         self.sections = self.md.sections
         self._validate_sections()
+        self._validate_answers()
         self.reading = reading_time(body)
         self.url = f"/posts/{self.stem}/"
+
+    def _parse_answers(self, meta: dict) -> dict[str, int]:
+        """front matter 의 answer(① 문제) · practice_answer(④ 연습문제) 를 보기 번호로 읽는다."""
+        answers: dict[str, int] = {}
+        for key, section in (("answer", "problem"), ("practice_answer", "practice")):
+            raw = str(meta.get(key) or "").strip()
+            if not raw:
+                continue
+            answers[section] = _answer_number(raw, f"{self.path.name}: {key}")
+        return answers
 
     def _validate_sections(self) -> None:
         found = [s["key"] for s in self.sections]
@@ -629,6 +719,51 @@ class Post:
             raise ValueError(
                 f"{self.path.name}: 고정 섹션 순서가 잘못됐습니다 → {found} "
                 f"(기대: {SECTION_ORDER})"
+            )
+
+    def _validate_answers(self) -> None:
+        """보기 목록과 front matter 정답 번호를 맞춰 본다.
+
+        번호가 없으면 경고만 내고 정적 목록으로 발행한다(발행이 막히지 않게).
+        숫자가 아니거나 보기 개수를 벗어나면 빌드를 실패시킨다.
+        """
+        found: dict[str, list[int]] = {}
+        for item in self.md.choice_sets:
+            found.setdefault(item["section"], []).append(item["count"])
+
+        for section in ("problem", "practice"):
+            num = SECTION_ORDER.index(section) + 1
+            label = f"{num}. {SECTION_TITLES[section]}(:::{section})"
+            key = "answer" if section == "problem" else "practice_answer"
+            counts = found.get(section, [])
+            count = counts[0] if counts else 0
+            answer = self.answers.get(section)
+
+            if len(counts) > 1:
+                self.warnings.append(
+                    f"{label} 에 ::: choices 블록이 {len(counts)}개 있습니다 — 첫 블록에만 정답이 붙습니다."
+                )
+            if answer is None:
+                if count:
+                    self.warnings.append(
+                        f"{key} 미지정 — {label} 의 보기 {count}개가 정적 목록으로 나가고 "
+                        f"클릭 정답 확인이 꺼집니다(front matter 에 {key}: <보기 번호> 를 넣으세요)."
+                    )
+                continue
+            if not count:
+                self.warnings.append(
+                    f"{key}: {answer} 가 있지만 {label} 에 ::: choices 블록이 없습니다."
+                )
+            elif not 1 <= answer <= count:
+                raise ValueError(
+                    f"{self.path.name}: {key}={answer} 는 보기 번호를 벗어났습니다 "
+                    f"→ {label} 의 보기는 1~{count} 번입니다."
+                )
+
+        extra = found.get("", [])
+        if extra:
+            self.warnings.append(
+                "고정 섹션 밖에 ::: choices 블록이 있습니다 — 정답 번호가 붙지 않아 정적 목록으로 나갑니다."
             )
 
     @property
@@ -1163,8 +1298,17 @@ def prune_stale(posts: list[Post], verbose: bool) -> list[str]:
 
 def main(argv: list[str]) -> int:
     quiet = "--quiet" in argv
+    strict = "--strict" in argv
     cfg = load_config()
     posts = load_posts(cfg)
+
+    warnings = [(post.path.name, w) for post in posts for w in post.warnings]
+    if warnings:
+        if strict:
+            lines = "\n".join(f"  · {name}: {w}" for name, w in warnings)
+            raise ValueError(f"정답 번호 검사에서 경고 {len(warnings)}건 (--strict):\n{lines}")
+        for name, w in warnings:
+            print(f"경고: {name}: {w}", file=sys.stderr)
 
     if not quiet:
         print(f"빌드: {len(posts)}개 글 · 사이트 {cfg['base_url']}")
@@ -1194,7 +1338,13 @@ def main(argv: list[str]) -> int:
         if removed:
             print(f"  · 오래된 글 {len(removed)}개 정리")
         for post in posts:
-            print(f"  · {kstamp(post.date)}  [{post.cat['name']}]  {post.title}  → {post.url}")
+            quiz = ""
+            if post.answers:
+                got = ", ".join(
+                    f"{'①' if k == 'problem' else '④'}{v}" for k, v in post.answers.items()
+                )
+                quiz = f"  [정답 {got}]"
+            print(f"  · {kstamp(post.date)}  [{post.cat['name']}]  {post.title}  → {post.url}{quiz}")
         print("완료.")
     return 0
 

@@ -5,6 +5,8 @@ category: adsp
 tags: [DIKW, 데이터, 지식, 지혜]
 summary: "같은 센서 로그가 어떤 문장에서는 데이터가 되고 어떤 문장에서는 지식이 된다. 층을 올리는 것은 계산의 양이 아니라 '무엇이 붙는가'다. 네 칸의 피라미드와 실제 센서 기록으로 그 경계를 정리한다."
 difficulty: 하
+answer: 3
+practice_answer: 2
 ---
 
 ::: problem 기출 변형 · 1과목 데이터 이해

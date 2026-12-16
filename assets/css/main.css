@@ -1341,6 +1341,292 @@ code.ic {
   flex: 1;
 }
 
+/* --- 보기 클릭 정답 확인(quiz) --------------------------------------------- */
+
+.quiz {
+  margin: 0 0 18px;
+}
+
+.quiz-hint {
+  margin: 0 0 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-4);
+  transition: opacity 0.2s ease;
+}
+
+.quiz.is-touched .quiz-hint {
+  display: none;
+}
+
+.quiz .choices {
+  margin-bottom: 10px;
+}
+
+.quiz .choices li {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+}
+
+.quiz .choices li::before {
+  display: none;
+}
+
+.quiz .choice {
+  width: 100%;
+  height: 100%;
+  min-height: 46px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: rgba(11, 15, 25, 0.45);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 14.5px;
+  line-height: 1.6;
+  letter-spacing: inherit;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease,
+    transform 0.12s ease;
+}
+
+.quiz .choice:hover {
+  border-color: rgba(244, 208, 63, 0.4);
+  background: rgba(244, 208, 63, 0.05);
+}
+
+.quiz .choice:active {
+  transform: scale(0.995);
+}
+
+.quiz .choice:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.choice-num {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 50%;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+  border: 1px solid rgba(244, 208, 63, 0.45);
+  background: rgba(244, 208, 63, 0.1);
+  transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.choice-mark {
+  flex: none;
+  width: 18px;
+  margin-top: 1px;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.quiz .choice.is-correct {
+  border-color: var(--green);
+  background: rgba(131, 193, 103, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(131, 193, 103, 0.45),
+    0 0 24px -10px rgba(131, 193, 103, 0.65);
+  color: var(--ink);
+}
+
+.quiz .choice.is-correct .choice-num {
+  color: #0b0f19;
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.quiz .choice.is-correct .choice-mark {
+  color: var(--green);
+  opacity: 1;
+  transform: none;
+}
+
+.quiz .choice.is-correct .choice-mark::before {
+  content: "✓";
+}
+
+.quiz .choice.is-wrong {
+  border-color: var(--coral);
+  background: rgba(252, 98, 85, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(252, 98, 85, 0.35);
+  color: #ffd9d4;
+}
+
+.quiz .choice.is-wrong .choice-num {
+  color: #0b0f19;
+  border-color: var(--coral);
+  background: var(--coral);
+}
+
+.quiz .choice.is-wrong .choice-mark {
+  color: var(--coral);
+  opacity: 1;
+  transform: none;
+}
+
+.quiz .choice.is-wrong .choice-mark::before {
+  content: "✕";
+}
+
+/* 맞힌 뒤: 나머지 보기는 잠근다 */
+.quiz.is-solved .choice {
+  cursor: default;
+}
+
+.quiz.is-solved .choice:not(.is-correct) {
+  opacity: 0.55;
+}
+
+.quiz.is-solved .choice:not(.is-correct):hover {
+  border-color: var(--line-strong);
+  background: rgba(11, 15, 25, 0.45);
+}
+
+.quiz-feedback {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 2px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: rgba(19, 25, 38, 0.7);
+  animation: quiz-pop 0.22s ease both;
+}
+
+.quiz-feedback[hidden] {
+  display: none;
+}
+
+.quiz-feedback.is-correct {
+  border-color: rgba(131, 193, 103, 0.6);
+  background: rgba(131, 193, 103, 0.1);
+}
+
+.quiz-feedback.is-wrong {
+  border-color: rgba(252, 98, 85, 0.55);
+  background: rgba(252, 98, 85, 0.09);
+}
+
+.quiz-msg {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.quiz-ico {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.quiz-feedback.is-correct .quiz-msg {
+  color: #b8e5a4;
+}
+
+.quiz-feedback.is-correct .quiz-ico::before {
+  content: "✓";
+}
+
+.quiz-feedback.is-wrong .quiz-msg {
+  color: #ffb5ad;
+}
+
+.quiz-feedback.is-wrong .quiz-ico::before {
+  content: "✕";
+}
+
+.quiz-sub {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
+.quiz-sub:empty {
+  display: none;
+}
+
+.quiz-jump {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.quiz-jump:hover {
+  color: var(--cyan);
+  border-color: rgba(88, 196, 221, 0.5);
+  background: rgba(88, 196, 221, 0.08);
+  text-decoration: none;
+}
+
+@keyframes quiz-pop {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 560px) {
+  .quiz .choice {
+    font-size: 14px;
+    padding: 10px 11px;
+  }
+
+  .quiz-feedback {
+    grid-template-columns: 1fr;
+  }
+
+  .quiz-jump {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+    margin-top: 6px;
+  }
+}
+
 /* 수식 박스 */
 .formula-box {
   margin: 0 0 22px;

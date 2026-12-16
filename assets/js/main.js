@@ -1,4 +1,4 @@
-/* 매일 1문제 — 화면 동작 (수식 · 정답 토글 · 진행 바 · 코드 복사 · 아카이브 검색) */
+/* 매일 1문제 — 화면 동작 (수식 · 보기 퀴즈 · 정답 토글 · 진행 바 · 코드 복사 · 아카이브 검색) */
 (function () {
   "use strict";
 
@@ -24,18 +24,99 @@
   }
 
   /* --- 정답 토글 -------------------------------------------------------- */
+  function setReveal(box, open) {
+    var btn = box.querySelector(".reveal-btn");
+    var body = box.querySelector(".reveal-body");
+    if (!body) return;
+    box.setAttribute("data-open", open ? "true" : "false");
+    body.hidden = !open;
+    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) renderMath();
+  }
+
+  function openReveal(box) {
+    var body = box.querySelector(".reveal-body");
+    if (!body || !body.hidden) return;
+    setReveal(box, true);
+  }
+
   function initReveals() {
     document.querySelectorAll(".reveal").forEach(function (box) {
       var btn = box.querySelector(".reveal-btn");
-      var body = box.querySelector(".reveal-body");
-      if (!btn || !body) return;
+      if (!btn || !box.querySelector(".reveal-body")) return;
       btn.addEventListener("click", function () {
         var open = box.getAttribute("data-open") === "true";
-        box.setAttribute("data-open", open ? "false" : "true");
-        body.hidden = open;
-        btn.setAttribute("aria-expanded", open ? "false" : "true");
-        if (!open) renderMath();
+        setReveal(box, !open);
       });
+    });
+  }
+
+  /* --- 보기 클릭 정답 확인 ------------------------------------------------ */
+  function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function initQuizzes() {
+    document.querySelectorAll("[data-quiz]").forEach(function (quiz) {
+      var answer = parseInt(quiz.getAttribute("data-answer"), 10);
+      var buttons = Array.prototype.slice.call(quiz.querySelectorAll(".choice"));
+      var feedback = quiz.querySelector(".quiz-feedback");
+      var msg = quiz.querySelector(".quiz-msg-text");
+      var sub = quiz.querySelector(".quiz-sub");
+      var jump = quiz.querySelector(".quiz-jump");
+      if (!answer || !buttons.length || !feedback || !msg) return;
+
+      var solved = false;
+
+      function show(kind) {
+        feedback.hidden = false;
+        feedback.classList.toggle("is-correct", kind === "correct");
+        feedback.classList.toggle("is-wrong", kind === "wrong");
+        if (kind === "correct") {
+          msg.textContent = "정답입니다!";
+          if (sub) sub.textContent = "이 보기가 바로 정답입니다.";
+        } else {
+          msg.textContent = "오답입니다.";
+          if (sub) sub.textContent = "다시 골라보거나 아래 해설을 확인해 보세요.";
+        }
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (solved) return;
+          quiz.classList.add("is-touched");
+          var picked = parseInt(btn.getAttribute("data-choice"), 10);
+          if (picked === answer) {
+            solved = true;
+            btn.classList.add("is-correct");
+            btn.setAttribute("aria-pressed", "true");
+            quiz.classList.add("is-solved");
+            quiz.setAttribute("data-solved", "true");
+            show("correct");
+          } else {
+            btn.classList.add("is-wrong");
+            btn.setAttribute("aria-pressed", "false");
+            show("wrong");
+          }
+        });
+      });
+
+      /* 오답 뒤 바로 해설로: 연습문제는 접혀 있는 정답·풀이까지 펼쳐 준다. */
+      if (jump && quiz.getAttribute("data-jump") === "reveal") {
+        jump.addEventListener("click", function (event) {
+          var section = quiz.closest("section");
+          var reveal = section && section.querySelector(".reveal");
+          if (!reveal) return;
+          event.preventDefault();
+          openReveal(reveal);
+          reveal.scrollIntoView({
+            behavior: prefersReducedMotion() ? "auto" : "smooth",
+            block: "start"
+          });
+          var target = reveal.querySelector(".reveal-btn");
+          if (target) target.focus({ preventScroll: true });
+        });
+      }
     });
   }
 
@@ -126,6 +207,7 @@
 
   function boot() {
     initReveals();
+    initQuizzes();
     initCopy();
     initProgress();
     initFilter();

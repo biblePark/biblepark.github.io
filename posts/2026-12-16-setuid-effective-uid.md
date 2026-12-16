@@ -5,6 +5,8 @@ category: security
 tags: [setuid, 특수 권한, euid, 리눅스]
 summary: "passwd 명령은 누구나 실행하지만 /etc/shadow는 root만 고칠 수 있다. 그 모순을 메우는 것이 setuid다. 권한이 아니라 실행 중의 신분(euid)을 바꾸는 이 비트를, euid가 계단처럼 오르내리는 그림으로 보고 s·S·t의 표기와 setgid·sticky의 함정까지 정리한다."
 difficulty: 중
+answer: 2
+practice_answer: 1
 ---
 
 ::: problem 기출 변형 · 1과목 시스템 보안

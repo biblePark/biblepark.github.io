@@ -5,6 +5,8 @@ category: sqld
 tags: [JOIN, 집합, NULL, 실행 순서]
 summary: "LEFT OUTER JOIN에 WHERE 조건을 하나 붙였을 뿐인데 결과 행이 사라진다. 두 테이블을 집합으로 놓고 보면 그 이유가 한 번에 보인다. 조인 네 가지를 벤다이어그램으로 다시 그리고, NULL과 COUNT가 만드는 함정까지 짚는다."
 difficulty: 중
+answer: 2
+practice_answer: 2
 ---
 
 ::: problem 기출 변형 · 2과목 SQL 활용
