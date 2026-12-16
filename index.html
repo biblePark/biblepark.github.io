@@ -54,13 +54,13 @@
     <h1 class="hero-title">오늘의 한 문제를,<br><span class="grad">그림으로 이해한다.</span></h1>
     <p class="hero-lede">SQLD·ADsP·정보보안기사 자격증 공부를 매일 한 문제씩, 3Blue1Brown 스타일의 도해와 함께 정리하는 기록.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="/posts/2026-12-16-setuid-effective-uid/">최신 글 읽기 <span aria-hidden="true">→</span></a>
+      <a class="btn btn-primary" href="/posts/2026-12-17-selinux-modes-enforcing-permissive/">최신 글 읽기 <span aria-hidden="true">→</span></a>
       <a class="btn btn-ghost" href="/posts/">전체 글 보기</a>
     </div>
     <dl class="hero-stats">
-      <div><dt>정리한 문제</dt><dd>6</dd></div>
+      <div><dt>정리한 문제</dt><dd>9</dd></div>
       <div><dt>다루는 과목</dt><dd>3</dd></div>
-      <div><dt>업데이트</dt><dd>2026-12-16</dd></div>
+      <div><dt>업데이트</dt><dd>2026-12-17</dd></div>
     </dl>
   </div>
 </section>
@@ -68,9 +68,52 @@
   <section class="lane">
   <div class="lane-head">
     <h2>최신 문제</h2>
-    <a class="lane-more" href="/posts/2026-12-16-setuid-effective-uid/">2026년 12월 16일 <span aria-hidden="true">→</span></a>
+    <a class="lane-more" href="/posts/2026-12-17-selinux-modes-enforcing-permissive/">2026년 12월 17일 <span aria-hidden="true">→</span></a>
   </div>
-  <a class="card is-featured" href="/posts/2026-12-16-setuid-effective-uid/" style="--accent:#fc6255">
+  <a class="card is-featured" href="/posts/2026-12-17-selinux-modes-enforcing-permissive/" style="--accent:#fc6255">
+  <div class="card-top">
+    <span class="chip" style="--accent:#fc6255">정보보안기사</span>
+    <time datetime="2026-12-17">2026-12-17</time>
+    <span class="chip chip-ghost">중</span>
+  </div>
+  <h3 class="card-title">막느냐, 기록만 하느냐 — SELinux의 세 가지 동작 모드</h3>
+  <p class="card-summary">SELinux는 rwx 권한 위에 정책이라는 두 번째 검문소를 세운다. 그 검문소가 정책 위반을 차단하는지(Enforcing), 로그만 남기고 허용하는지(Permissive), 아예 꺼져 있는지(Disabled)를 세 갈래 통로로 비교한다. 모드가 아닌 정책 유형(Targeted)과, getenforce·setenforce·sestatus·/etc/selinux/config로 확인하고 바꾸는 법까지 정리한다.</p>
+  <div class="card-bottom">
+    <div class="card-tags"><span class="tag">SELinux</span><span class="tag">접근 통제</span><span class="tag">Permissive</span></div>
+    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+  </div>
+</a>
+</section>
+  <section class="lane">
+  <div class="lane-head">
+    <h2>지난 문제</h2>
+    <a class="lane-more" href="/posts/">전체 글 <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="card-grid"><a class="card" href="/posts/2026-12-17-identifying-vs-nonidentifying-relationship/" style="--accent:#58c4dd">
+  <div class="card-top">
+    <span class="chip" style="--accent:#58c4dd">SQLD</span>
+    <time datetime="2026-12-17">2026-12-17</time>
+    <span class="chip chip-ghost">상</span>
+  </div>
+  <h3 class="card-title">부모의 키가 자식의 키 안으로 들어가는가 — 식별자 관계와 비식별자 관계</h3>
+  <p class="card-summary">부모 엔터티의 주식별자가 자식 엔터티로 내려갈 때, 자식의 주식별자 상자 안에 들어가면 식별자 관계(실선), 일반 속성 칸에 머물면 비식별자 관계(점선)다. 두 관계가 키·조인·SQL에 어떤 차이를 만드는지 그림으로 비교하고, &#x27;필수/선택&#x27;이 관계 종류와 별개의 축이라는 함정까지 정리한다.</p>
+  <div class="card-bottom">
+    <div class="card-tags"><span class="tag">관계</span><span class="tag">식별자 관계</span><span class="tag">비식별자 관계</span></div>
+    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+  </div>
+</a><a class="card" href="/posts/2026-12-17-bigdata-crisis-factors/" style="--accent:#f4d03f">
+  <div class="card-top">
+    <span class="chip" style="--accent:#f4d03f">ADsP</span>
+    <time datetime="2026-12-17">2026-12-17</time>
+    <span class="chip chip-ghost">중</span>
+  </div>
+  <h3 class="card-title">알고리즘은 판단했는데 책임자는 없다 — 빅데이터 위기 요인 세 가지</h3>
+  <p class="card-summary">빅데이터가 편리함만큼 새로 만드는 위기는 사생활 침해, 책임 원칙 훼손, 데이터 오용 세 가지다. 자동 판단의 화살표가 &#x27;책임자&#x27; 칸에서 끊기는 그림으로 책임 원칙 훼손을 중심에 놓고, 네 보기의 사례를 세 위기에 정확히 배분하는 연습을 한다. 각 위기에 짝이 되는 통제 방안까지 한 표로 정리한다.</p>
+  <div class="card-bottom">
+    <div class="card-tags"><span class="tag">빅데이터</span><span class="tag">위기 요인</span><span class="tag">책임 원칙 훼손</span></div>
+    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+  </div>
+</a><a class="card" href="/posts/2026-12-16-setuid-effective-uid/" style="--accent:#fc6255">
   <div class="card-top">
     <span class="chip" style="--accent:#fc6255">정보보안기사</span>
     <time datetime="2026-12-16">2026-12-16</time>
@@ -82,14 +125,7 @@
     <div class="card-tags"><span class="tag">setuid</span><span class="tag">특수 권한</span><span class="tag">euid</span></div>
     <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
   </div>
-</a>
-</section>
-  <section class="lane">
-  <div class="lane-head">
-    <h2>지난 문제</h2>
-    <a class="lane-more" href="/posts/">전체 글 <span aria-hidden="true">→</span></a>
-  </div>
-  <div class="card-grid"><a class="card" href="/posts/2026-12-16-partial-dependency-2nf/" style="--accent:#58c4dd">
+</a><a class="card" href="/posts/2026-12-16-partial-dependency-2nf/" style="--accent:#58c4dd">
   <div class="card-top">
     <span class="chip" style="--accent:#58c4dd">SQLD</span>
     <time datetime="2026-12-16">2026-12-16</time>
@@ -125,30 +161,6 @@
     <div class="card-tags"><span class="tag">umask</span><span class="tag">리눅스</span><span class="tag">파일 권한</span></div>
     <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
   </div>
-</a><a class="card" href="/posts/2026-12-15-join-as-sets/" style="--accent:#58c4dd">
-  <div class="card-top">
-    <span class="chip" style="--accent:#58c4dd">SQLD</span>
-    <time datetime="2026-12-15">2026-12-15</time>
-    <span class="chip chip-ghost">중</span>
-  </div>
-  <h3 class="card-title">JOIN은 집합이다 — LEFT JOIN이 INNER JOIN이 되는 그 한 줄</h3>
-  <p class="card-summary">LEFT OUTER JOIN에 WHERE 조건을 하나 붙였을 뿐인데 결과 행이 사라진다. 두 테이블을 집합으로 놓고 보면 그 이유가 한 번에 보인다. 조인 네 가지를 벤다이어그램으로 다시 그리고, NULL과 COUNT가 만드는 함정까지 짚는다.</p>
-  <div class="card-bottom">
-    <div class="card-tags"><span class="tag">JOIN</span><span class="tag">집합</span><span class="tag">NULL</span></div>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
-  </div>
-</a><a class="card" href="/posts/2026-12-15-dikw-pyramid/" style="--accent:#f4d03f">
-  <div class="card-top">
-    <span class="chip" style="--accent:#f4d03f">ADsP</span>
-    <time datetime="2026-12-15">2026-12-15</time>
-    <span class="chip chip-ghost">하</span>
-  </div>
-  <h3 class="card-title">평균은 아직 지식이 아니다 — DIKW 네 칸을 가르는 질문</h3>
-  <p class="card-summary">같은 센서 로그가 어떤 문장에서는 데이터가 되고 어떤 문장에서는 지식이 된다. 층을 올리는 것은 계산의 양이 아니라 &#x27;무엇이 붙는가&#x27;다. 네 칸의 피라미드와 실제 센서 기록으로 그 경계를 정리한다.</p>
-  <div class="card-bottom">
-    <div class="card-tags"><span class="tag">DIKW</span><span class="tag">데이터</span><span class="tag">지식</span></div>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
-  </div>
 </a></div>
 </section>
   <section class="lane">
@@ -157,21 +169,21 @@
   <div class="cat-card-head">
     <span class="cat-dot"></span>
     <h3>SQLD</h3>
-    <span class="cat-count">2</span>
+    <span class="cat-count">3</span>
   </div>
   <p>SQL 기본·활용, 데이터 모델링의 이해. 조인, 집합 연산, 서브쿼리, 윈도우 함수, 실행 순서, 정규화와 식별자까지 — SQLD 1·2과목을 도해로 정리한다.</p>
 </a><a class="cat-card" href="/adsp/" style="--accent:#f4d03f">
   <div class="cat-card-head">
     <span class="cat-dot"></span>
     <h3>ADsP</h3>
-    <span class="cat-count">2</span>
+    <span class="cat-count">3</span>
   </div>
   <p>데이터 분석 준전문가 3과목. 데이터의 이해, 분석 기획, R 기반 분석 기법을 개념 지도와 함께 정리한다.</p>
 </a><a class="cat-card" href="/security/" style="--accent:#fc6255">
   <div class="cat-card-head">
     <span class="cat-dot"></span>
     <h3>정보보안기사</h3>
-    <span class="cat-count">2</span>
+    <span class="cat-count">3</span>
   </div>
   <p>정보보안기사 필기·실기. 네트워크, 시스템, 애플리케이션, 법규까지 — 출제 포인트를 그림과 표로 압축한다.</p>
 </a></div>

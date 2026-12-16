@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>알고리즘은 판단했는데 책임자는 없다 — 빅데이터 위기 요인 세 가지 · 매일 1문제</title>
+<meta name="description" content="빅데이터가 편리함만큼 새로 만드는 위기는 사생활 침해, 책임 원칙 훼손, 데이터 오용 세 가지다. 자동 판단의 화살표가 &#x27;책임자&#x27; 칸에서 끊기는 그림으로 책임 원칙 훼손을 중심에 놓고, 네 보기의 사례를 세 위기에 정확히 배분하는 연습을 한다. 각 위기에 짝이 되는 통제 방안까지 한 표로 정리한다.">
+<meta name="author" content="biblePark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f19">
+<link rel="canonical" href="https://biblepark.github.io/posts/2026-12-17-bigdata-crisis-factors/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="알고리즘은 판단했는데 책임자는 없다 — 빅데이터 위기 요인 세 가지 · 매일 1문제">
+<meta property="og:description" content="빅데이터가 편리함만큼 새로 만드는 위기는 사생활 침해, 책임 원칙 훼손, 데이터 오용 세 가지다. 자동 판단의 화살표가 &#x27;책임자&#x27; 칸에서 끊기는 그림으로 책임 원칙 훼손을 중심에 놓고, 네 보기의 사례를 세 위기에 정확히 배분하는 연습을 한다. 각 위기에 짝이 되는 통제 방안까지 한 표로 정리한다.">
+<meta property="og:site_name" content="매일 1문제">
+<meta property="og:url" content="https://biblepark.github.io/posts/2026-12-17-bigdata-crisis-factors/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="매일 1문제" href="/feed.xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/main.css?v=f9ea9d57">
+<script>document.documentElement.classList.add('js');</script>
+<!-- 애드센스: site.json 의 "adsense_client" 에 ca-pub-... 를 넣고 build.py 를 다시 실행하면
+     아래 한 줄이 자동으로 살아납니다.
+     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+</head>
+<body class="page-post">
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="11.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="3.4" fill="currentColor"/><path d="M14 2.5v5M14 20.5v5M2.5 14h5M20.5 14h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text"><b>매일 1문제</b><i>SQLD · ADsP · 정보보안기사</i></span>
+    </a>
+    <nav class="nav" aria-label="주제"><a class="nav-link" href="/">전체</a><a class="nav-link" href="/sqld/">SQLD</a><a class="nav-link is-active" href="/adsp/">ADsP</a><a class="nav-link" href="/security/">정보보안기사</a></nav>
+  </div>
+</header>
+<main id="main">
+<article class="post" style="--accent:#f4d03f">
+  <header class="post-head">
+    <div class="post-meta">
+      <a class="chip" href="/adsp/" style="--accent:#f4d03f">ADsP</a>
+      <time datetime="2026-12-17">2026년 12월 17일</time>
+      <span class="meta-sep">·</span>
+      <span>약 6분</span>
+      <span class="chip chip-ghost">중</span>
+    </div>
+    <h1 class="post-title">알고리즘은 판단했는데 책임자는 없다 — 빅데이터 위기 요인 세 가지</h1>
+    <p class="post-summary">빅데이터가 편리함만큼 새로 만드는 위기는 사생활 침해, 책임 원칙 훼손, 데이터 오용 세 가지다. 자동 판단의 화살표가 &#x27;책임자&#x27; 칸에서 끊기는 그림으로 책임 원칙 훼손을 중심에 놓고, 네 보기의 사례를 세 위기에 정확히 배분하는 연습을 한다. 각 위기에 짝이 되는 통제 방안까지 한 표로 정리한다.</p>
+    <div class="post-tags"><span class="tag">빅데이터</span><span class="tag">위기 요인</span><span class="tag">책임 원칙 훼손</span><span class="tag">사생활 침해</span><span class="tag">데이터 오용</span></div>
+    <nav class="sec-chips" aria-label="글 구성"><a class="sec-chip" href="#problem"><b>1</b>오늘의 문제</a><a class="sec-chip" href="#diagram"><b>2</b>핵심 원리 도해</a><a class="sec-chip" href="#explain"><b>3</b>단계별 해설 &amp; 함정 포인트</a><a class="sec-chip" href="#practice"><b>4</b>관련 연습문제</a></nav>
+  </header>
+  <div class="post-body">
+    <section class="sec sec-problem" id="problem"><header class="sec-head"><span class="sec-num">1</span><h2 class="sec-title">오늘의 문제<span class="sec-sub">기출 변형 · 1과목 데이터 이해</span></h2></header><div class="sec-body"><p>빅데이터 시대의 위기 요인 중 <strong>책임 원칙의 훼손</strong>에 해당하는 사례로 가장 적절한 것은?</p>
+<div class="quiz" data-quiz="problem" data-answer="2" data-jump="section" data-quiz-id="1"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">분석 결과로 개인의 민감한 정보가 드러나 사생활이 침해된다</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">편향된 학습 데이터로 알고리즘이 특정 집단에 불리한 판단을 내려도 책임 소재가 모호해진다</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">수집 목적과 다른 용도로 데이터가 재사용된다</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">데이터 처리 과정에서 오류와 잡음이 늘어 결과의 신뢰가 떨어진다</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#explain">해설 보기 <span aria-hidden="true">→</span></a></div></div></div></section>
+<section class="sec sec-diagram" id="diagram"><header class="sec-head"><span class="sec-num">2</span><h2 class="sec-title">핵심 원리 도해<span class="sec-sub">판단은 남고, 책임의 화살표만 끊긴다</span></h2></header><div class="sec-body"><p>빅데이터 위기 요인은 <strong>사생활 침해 · 책임 원칙 훼손 · 데이터 오용</strong> 세 가지다. 이 중 책임 원칙 훼손은 데이터가 틀렸다는 문제가 아니라, <strong>자동화된 판단의 결과를 누구에게 물어야 할지 사라지는</strong> 문제다. 데이터가 알고리즘을 거쳐 결정으로 가는 동안에는 화살표가 이어지지만, 결정에서 책임자로 가는 화살표는 끊겨 있다.</p>
+<figure class="fig">
+<svg viewBox="0 0 760 380" role="img" aria-labelledby="bd-t">
+  <title id="bd-t">수집된 데이터에서 자동 심사 알고리즘을 거쳐 대출 거절 결정까지 가는 흐름과, 그 아래 책임자 칸 앞에서 끊기는 화살표. 아래에는 사생활 침해, 책임 원칙 훼손, 데이터 오용 세 위기 요인 칩이 놓여 있다.</title>
+  <defs>
+    <marker id="bd-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7c8aa8"/>
+    </marker>
+    <radialGradient id="bd-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f4d03f" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#f4d03f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="760" height="380" fill="url(#bd-glow)" opacity="0.6"/>
+  <text x="380" y="22" text-anchor="middle" style="fill:#f7e39a;font-size:11px">빅데이터 위기 요인 중 '책임 원칙 훼손'의 구조</text>
+<p>&lt;!-- 데이터 --&gt; <rect x="20" y="48" width="180" height="76" rx="10" fill="#58c4dd" fill-opacity="0.09" stroke="#58c4dd" stroke-opacity="0.5" stroke-width="1.4"/> <text x="110" y="80" text-anchor="middle" style="fill:#9fe4f5;font-size:12.5px;font-weight:700">수집된 데이터</text> <text x="110" y="102" text-anchor="middle" style="fill:#7fa8b8;font-size:10px">지원자 정보 · 학습 데이터</text></p>
+  <line x1="202" y1="86" x2="232" y2="86" stroke="#7c8aa8" stroke-width="1.6" marker-end="url(#bd-ar)"/>
+<p>&lt;!-- 알고리즘 --&gt; <rect x="236" y="48" width="228" height="76" rx="10" fill="#fc6255" fill-opacity="0.1" stroke="#fc6255" stroke-opacity="0.55" stroke-width="1.5"/> <text x="350" y="80" text-anchor="middle" style="fill:#ff9b91;font-size:12.5px;font-weight:700">자동 심사 알고리즘</text> <text x="350" y="102" text-anchor="middle" style="fill:#c98d86;font-size:10px">편향된 학습 데이터를 그대로 따라간다</text></p>
+  <line x1="466" y1="86" x2="496" y2="86" stroke="#7c8aa8" stroke-width="1.6" marker-end="url(#bd-ar)"/>
+<p>&lt;!-- 결정 --&gt; <rect x="500" y="48" width="240" height="76" rx="10" fill="#f4d03f" fill-opacity="0.09" stroke="#f4d03f" stroke-opacity="0.5" stroke-width="1.4"/> <text x="620" y="80" text-anchor="middle" style="fill:#f7e39a;font-size:12.5px;font-weight:700">결정 · 대출 거절</text> <text x="620" y="102" text-anchor="middle" style="fill:#c9bd86;font-size:10px">서류 심사 없이 자동으로 내려졌다</text></p>
+<p>&lt;!-- 끊긴 화살표 --&gt; <line x1="620" y1="126" x2="620" y2="148" stroke="#fc6255" stroke-width="1.8" stroke-dasharray="4 4"/> <line x1="613" y1="153" x2="627" y2="167" stroke="#fc6255" stroke-width="2"/> <line x1="627" y1="153" x2="613" y2="167" stroke="#fc6255" stroke-width="2"/> <text x="636" y="163" style="fill:#ff9b91;font-size:10.5px">책임의 화살표가 끊긴다</text></p>
+<p>&lt;!-- 책임자? --&gt; <rect x="500" y="182" width="240" height="68" rx="10" fill="#fc6255" fill-opacity="0.06" stroke="#fc6255" stroke-opacity="0.7" stroke-width="1.5" stroke-dasharray="6 5"/> <text x="620" y="208" text-anchor="middle" style="fill:#ff9b91;font-size:12.5px;font-weight:700">책임은 누구에게?</text> <text x="620" y="230" text-anchor="middle" style="fill:#c98d86;font-size:10px">수집자 · 개발자 · 운영자 — 책임 소재가 모호</text></p>
+<p>&lt;!-- 세 위기 요인 --&gt; <rect x="20" y="282" width="226" height="64" rx="10" fill="#58c4dd" fill-opacity="0.07" stroke="#58c4dd" stroke-opacity="0.4" stroke-width="1.3"/> <text x="133" y="308" text-anchor="middle" style="fill:#9fe4f5;font-size:12.5px;font-weight:700">① 사생활 침해</text> <text x="133" y="329" text-anchor="middle" style="fill:#7fa8b8;font-size:10px">개인정보 노출 · 감시</text></p>
+  <rect x="267" y="282" width="226" height="64" rx="10" fill="#fc6255" fill-opacity="0.14" stroke="#fc6255" stroke-opacity="0.85" stroke-width="1.6"/>
+  <text x="380" y="308" text-anchor="middle" style="fill:#ff9b91;font-size:12.5px;font-weight:700">② 책임 원칙 훼손</text>
+  <text x="380" y="329" text-anchor="middle" style="fill:#c98d86;font-size:10px">책임 소재 · 설명의 소멸</text>
+  <rect x="514" y="282" width="226" height="64" rx="10" fill="#f4d03f" fill-opacity="0.07" stroke="#f4d03f" stroke-opacity="0.45" stroke-width="1.3"/>
+  <text x="627" y="308" text-anchor="middle" style="fill:#f7e39a;font-size:12.5px;font-weight:700">③ 데이터 오용</text>
+  <text x="627" y="329" text-anchor="middle" style="fill:#c9bd86;font-size:10px">목적 외 사용 · 품질 저하</text>
+</svg>
+<figcaption>그림 1 — 판단은 자동으로 내려지지만, 그 판단 옆의 '책임자' 칸은 비어 있다. 아래 세 칸이 빅데이터의 세 위기 요인이다.</figcaption>
+</figure>
+<ul class="legend">
+<li><i style="--c:#58c4dd"></i><b>사생활 침해</b> 개인의 정보가 수집·분석·노출되며 프라이버시가 침해된다.</li>
+<li><i style="--c:#fc6255"></i><b>책임 원칙 훼손</b> 알고리즘이 내린 판단의 결과에 대해 누가 책임지는지 사라진다.</li>
+<li><i style="--c:#f4d03f"></i><b>데이터 오용</b> 목적과 다르게 쓰이거나, 오류와 잡음이 섞인 데이터가 그대로 사용된다.</li>
+</ul>
+<p>네 보기 중 <strong>&quot;책임 소재가 모호해진다&quot;</strong> 는 문장을 가진 2번만이 그림 1의 책임자 칸을 가리킨다. 1번은 사생활 침해, 3·4번은 데이터 오용의 사례다.</p></div></section>
+<section class="sec sec-explain" id="explain"><header class="sec-head"><span class="sec-num">3</span><h2 class="sec-title">단계별 해설 &amp; 함정 포인트<span class="sec-sub">네 단계로 따라가기</span></h2></header><div class="sec-body"><h3 class="md-h">1단계 — 빅데이터의 위기 요인은 셋이고, 저마다 짝이 있다</h3>
+<div class="table-wrap"><table><thead><tr><th>위기 요인</th><th>무슨 일이 벌어지나</th><th>대응 원칙</th></tr></thead><tbody><tr><td>사생활 침해 (Privacy)</td><td>개인정보를 수집·분석하고 결과가 드러나며 사생활이 침해된다</td><td>익명화, 동의제</td></tr><tr><td>책임 원칙 훼손 (Responsibility)</td><td>자동화된 판단의 결과를 누구의 책임으로 볼 것인지 모호해진다</td><td>책임 관리, 알고리즘 접근 허용</td></tr><tr><td>데이터 오용 (Data Misuse)</td><td>수집 목적과 다르게 쓰이거나, 품질이 낮은 데이터가 판단에 쓰인다</td><td>데이터 품질 관리, 공유·활용 통제</td></tr></tbody></table></div>
+<p>셋은 &quot;데이터를 얼마나 많이 모았는가&quot;와는 다른 축의 문제다. <strong>개인의 권리</strong>(사생활), <strong>판단의 책임</strong>(책임), <strong>데이터의 쓰임새와 품질</strong>(오용)으로 나뉜다고 기억하면 사례 분류가 쉬워진다.</p>
+<div class="formula-box"><p><span class="math-block">\[\text{책임 원칙 훼손}:\quad \text{판단} \to \text{결과}\ (\text{성립}),\qquad \text{결과} \to \text{책임자}\ (\text{끊김})\]</span></p></div>
+<h3 class="md-h">2단계 — 사례를 키워드로 분류한다</h3>
+<div class="table-wrap"><table><thead><tr><th>보기</th><th>사례의 핵심 표현</th><th>어느 위기 요인인가</th></tr></thead><tbody><tr><td>1번</td><td>분석 결과로 <strong>민감한 정보가 드러나</strong> 사생활 침해</td><td>사생활 침해</td></tr><tr><td>2번</td><td>편향된 데이터로 불리한 판단 + <strong>책임 소재가 모호</strong></td><td><strong>책임 원칙 훼손</strong> (정답)</td></tr><tr><td>3번</td><td>수집 <strong>목적과 다른 용도로 재사용</strong></td><td>데이터 오용</td></tr><tr><td>4번</td><td>처리 과정의 <strong>오류와 잡음</strong>, 결과의 신뢰 저하</td><td>데이터 오용 (품질 문제)</td></tr></tbody></table></div>
+<p>2번에는 &quot;편향&quot;이라는 말도 들어 있지만, 판단의 근거가 편향됐다는 것만으로는 위기 요인이 정해지지 않는다. <strong>&quot;누구에게 책임을 물어야 하는지 모호하다&quot;</strong> 는 구절이 책임 원칙 훼손의 표지다. 반대로 4번의 오류·잡음은 알고리즘이 아니라 <strong>데이터의 품질</strong>을 문제 삼는 말이므로 데이터 오용 쪽에 놓인다.</p>
+<h3 class="md-h">3단계 — 책임의 사슬은 왜 끊기는가</h3>
+<p>판단 하나에는 여러 주체가 얽힌다. 데이터를 모은 사람, 모델을 만든 사람, 서비스를 돌리는 사람, 그 결과를 소비하는 사람이 각각 다르다. 그래서 잘못된 판단 앞에서 책임은 이렇게 흩어진다.</p>
+<div class="pipeline">
+<div class="flow" role="img" aria-label="데이터 수집, 모델 학습, 자동 판단을 거쳐 결과가 나오지만 마지막 책임자 칸은 비어 있다.">
+<span class="flow-step">데이터 수집</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">모델 학습</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step">자동 판단</span><span class="flow-arrow" aria-hidden="true">→</span><span class="flow-step is-hot">책임자?</span>
+</div>
+<p class="pipeline-cap">그림 2 — 판단은 남는데, 책임의 화살표는 끝 칸에서 끊긴다.</p>
+</div>
+<div class="table-wrap"><table><thead><tr><th>원인</th><th>무슨 일이 일어나나</th></tr></thead><tbody><tr><td>책임 주체의 분산</td><td>수집자·개발자·운영자가 서로에게 책임을 넘긴다</td></tr><tr><td>블랙박스 모델</td><td>왜 그런 판단이 나왔는지 사람이 설명하기 어렵다</td></tr><tr><td>편향된 학습 데이터</td><td>과거의 차별이 모델에 그대로 들어가 특정 집단에 불리한 결정이 나온다</td></tr><tr><td>자동화된 결정</td><td>사람의 검토 없이 결과가 통보되어 이의를 제기할 상대도 불분명하다</td></tr></tbody></table></div>
+<p>정리하면 책임 원칙 훼손은 <strong>정확도가 낮다는 문제가 아니라, 설명 가능성과 책임 소재의 문제</strong>다.</p>
+<aside class="callout callout-trap"><div class="callout-label">4번의 &#x27;오류와 잡음&#x27;을 책임 원칙 훼손으로 고르지 않는다</div><div class="callout-body"><p>4번에서 &quot;결과의 신뢰가 떨어졌다&quot;는 말이 책임과 이어져 보일 수 있다. 하지만 오류와 잡음은 <strong>데이터 품질</strong>의 문제이고, 위기 요인 표에서는 데이터 오용의 대응 원칙인 &quot;데이터 품질 관리&quot;로 다룬다. 책임 원칙 훼손을 고르는 문제에서는 <strong>&quot;책임&quot;, &quot;책임 소재&quot;, &quot;설명 불가&quot;</strong> 라는 단어가 있는 보기를 찾는다.</p></div></aside>
+<h3 class="md-h">4단계 — 대응 원칙을 위기 요인과 짝지어 둔다</h3>
+<p>시험은 위기 요인 이름만 묻지 않고, <strong>대응 원칙</strong>을 함께 바꿔 놓는다.</p>
+<div class="table-wrap"><table><thead><tr><th>위기 요인</th><th>대응 원칙</th><th>실제로 하는 일</th></tr></thead><tbody><tr><td>사생활 침해</td><td><strong>익명화</strong>, <strong>동의제</strong></td><td>개인을 식별할 수 없게 가리고, 수집 전에 동의를 받는다</td></tr><tr><td>책임 원칙 훼손</td><td><strong>책임 관리</strong>, <strong>알고리즘 접근 허용</strong></td><td>판단의 책임 주체를 정하고, 알고리즘과 근거를 외부가 검증·설명할 수 있게 연다</td></tr><tr><td>데이터 오용</td><td><strong>데이터 품질 관리</strong>, <strong>공유·활용 통제</strong></td><td>오류·잡음을 줄이고, 목적 외 사용을 막는다</td></tr></tbody></table></div>
+<aside class="callout callout-trap"><div class="callout-label">&#x27;알고리즘 접근 허용&#x27;은 사생활 침해의 대응이 아니다</div><div class="callout-body"><p>알고리즘을 열어 보게 하는 이유는 개인정보를 보호하려는 것이 아니라, <strong>자동 판단의 근거를 검증 가능하게 만들어 책임을 묻기 위해서</strong>다. 그래서 &quot;알고리즘 접근 허용&quot;은 책임 원칙 훼손의 통제 방안이다. 반대로 &quot;익명화&quot;와 &quot;동의제&quot;는 사생활 침해 쪽이다.</p></div></aside>
+<aside class="callout callout-note"><div class="callout-label">시험에서의 출제 모양</div><div class="callout-body"><p>ADsP 1과목에서는 세 위기 요인의 <strong>이름</strong>, 각각의 <strong>사례</strong>, 그리고 <strong>통제 방안</strong>을 서로 바꿔 놓은 보기가 반복해서 나온다. 위기 요인을 하나 고르는 문제라도, 보기마다 어느 요인의 사례인지 머릿속에서 배분하면서 소거하면 함정에 속지 않는다.</p></div></aside></div></section>
+<section class="sec sec-practice" id="practice"><header class="sec-head"><span class="sec-num">4</span><h2 class="sec-title">관련 연습문제<span class="sec-sub">같은 함정, 다른 옷</span></h2></header><div class="sec-body"><p>빅데이터의 위기 요인과 그 사례를 바르게 짝지은 것은?</p>
+<div class="quiz" data-quiz="practice" data-answer="3" data-jump="reveal" data-quiz-id="2"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">사생활 침해 — 편향된 학습 데이터로 특정 집단에 불리한 판단이 내려진다</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">책임 원칙 훼손 — 수집 목적과 다르게 데이터가 재사용된다</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">데이터 오용 — 수집 목적과 다른 용도로 개인정보를 활용하거나 품질이 낮은 데이터를 그대로 쓴다</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">데이터 오용 — 알고리즘이 내린 판단의 책임 소재가 모호해진다</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#practice">정답·풀이 보기 <span aria-hidden="true">→</span></a></div></div>
+<div class="reveal"><button class="reveal-btn" type="button" aria-expanded="false"><span class="reveal-label">정답 3번 · 풀이</span><span class="reveal-ico" aria-hidden="true"></span></button><div class="reveal-body" hidden><p><strong>데이터 오용 — 수집 목적과 다른 용도로 개인정보를 활용하거나 품질이 낮은 데이터를 그대로 쓴다</strong></p>
+<p>3번은 &quot;목적 외 사용&quot;과 &quot;데이터 품질 저하&quot;를 모두 담고 있어 데이터 오용의 설명으로 맞다.</p>
+<div class="table-wrap"><table><thead><tr><th>보기</th><th>짝지어진 사례</th><th>올바른 위기 요인</th></tr></thead><tbody><tr><td>1번</td><td>편향된 학습 데이터로 불리한 판단</td><td>책임 원칙 훼손</td></tr><tr><td>2번</td><td>수집 목적과 다른 재사용</td><td>데이터 오용</td></tr><tr><td>3번</td><td>목적 외 활용 · 품질이 낮은 데이터</td><td><strong>데이터 오용</strong> (정답)</td></tr><tr><td>4번</td><td>판단의 책임 소재가 모호</td><td>책임 원칙 훼손</td></tr></tbody></table></div>
+<p>1번은 편향된 데이터로 인한 불리한 판단이 책임 소재의 문제로 이어지는 사례이므로 책임 원칙 훼손과 짝지어야 한다. 2번의 목적 외 재사용은 데이터 오용이다. 4번은 책임 소재가 모호하다고 했으므로 책임 원칙 훼손인데 데이터 오용으로 적었다.</p>
+<div class="table-wrap"><table><thead><tr><th>위기 요인</th><th>한 줄 표지</th></tr></thead><tbody><tr><td>사생활 침해</td><td>개인 정보 노출·감시</td></tr><tr><td>책임 원칙 훼손</td><td>책임 소재·설명 가능성</td></tr><tr><td>데이터 오용</td><td>목적 외 사용·품질 저하</td></tr></tbody></table></div></div></div>
+<aside class="callout callout-note"><div class="callout-label">출처</div><div class="callout-body"><p>51회 ADsP 복원 기출에서 다룬 빅데이터 위기 요인 개념을 재구성한 학습용 문제입니다. 시험 주관 기관의 공식 기출이 아니며, 문장·보기·표는 새로 만들었습니다.</p></div></aside></div></section>
+    <!-- 광고 슬롯 자리(본문 하단) : adsense_client 설정 시 표시 -->
+  </div>
+  <section class="related"><h2>같은 과목 문제</h2><ul class="archive-list"><li><a href="/posts/2026-12-16-data-size-units/"><time datetime="2026-12-16">2026-12-16</time><span class="row-title">TB 다음이 PB, 그다음은? — 데이터 크기 단위를 3자리 눈금으로</span></a></li><li><a href="/posts/2026-12-15-dikw-pyramid/"><time datetime="2026-12-15">2026-12-15</time><span class="row-title">평균은 아직 지식이 아니다 — DIKW 네 칸을 가르는 질문</span></a></li></ul></section>
+  <nav class="post-nav"><a class="post-nav-item" href="/posts/2026-12-16-setuid-effective-uid/"><span class="pn-label">이전 문제</span><span class="pn-title">-rwsr-xr-x의 s는 신분을 바꾼다 — setuid와 유효 사용자 ID</span></a><a class="post-nav-item is-next" href="/posts/2026-12-17-identifying-vs-nonidentifying-relationship/"><span class="pn-label">다음 문제</span><span class="pn-title">부모의 키가 자식의 키 안으로 들어가는가 — 식별자 관계와 비식별자 관계</span></a><a class="post-nav-item is-home" href="/posts/"><span class="pn-label">목록</span><span class="pn-title">전체 글 보기</span></a></nav>
+</article>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <b>매일 1문제</b>
+      <p>오늘의 한 문제를, 그림으로 이해한다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/posts/">전체 글</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+      <a href="https://github.com/biblePark" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="footer-note">
+    <span>© biblePark · 매일 한 문제씩.</span>
+    <span class="footer-glyph" aria-hidden="true">∫</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+<script src="/assets/js/main.js?v=220e9828" defer></script>
+</body>
+</html>

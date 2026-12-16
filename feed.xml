@@ -7,6 +7,30 @@
   <language>ko</language>
   <atom:link href="https://biblepark.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>막느냐, 기록만 하느냐 — SELinux의 세 가지 동작 모드</title>
+    <link>https://biblepark.github.io/posts/2026-12-17-selinux-modes-enforcing-permissive/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-17-selinux-modes-enforcing-permissive/</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 +0900</pubDate>
+    <category>정보보안기사</category>
+    <description>SELinux는 rwx 권한 위에 정책이라는 두 번째 검문소를 세운다. 그 검문소가 정책 위반을 차단하는지(Enforcing), 로그만 남기고 허용하는지(Permissive), 아예 꺼져 있는지(Disabled)를 세 갈래 통로로 비교한다. 모드가 아닌 정책 유형(Targeted)과, getenforce·setenforce·sestatus·/etc/selinux/config로 확인하고 바꾸는 법까지 정리한다.</description>
+  </item>
+  <item>
+    <title>부모의 키가 자식의 키 안으로 들어가는가 — 식별자 관계와 비식별자 관계</title>
+    <link>https://biblepark.github.io/posts/2026-12-17-identifying-vs-nonidentifying-relationship/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-17-identifying-vs-nonidentifying-relationship/</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 +0900</pubDate>
+    <category>SQLD</category>
+    <description>부모 엔터티의 주식별자가 자식 엔터티로 내려갈 때, 자식의 주식별자 상자 안에 들어가면 식별자 관계(실선), 일반 속성 칸에 머물면 비식별자 관계(점선)다. 두 관계가 키·조인·SQL에 어떤 차이를 만드는지 그림으로 비교하고, &#x27;필수/선택&#x27;이 관계 종류와 별개의 축이라는 함정까지 정리한다.</description>
+  </item>
+  <item>
+    <title>알고리즘은 판단했는데 책임자는 없다 — 빅데이터 위기 요인 세 가지</title>
+    <link>https://biblepark.github.io/posts/2026-12-17-bigdata-crisis-factors/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-17-bigdata-crisis-factors/</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 +0900</pubDate>
+    <category>ADsP</category>
+    <description>빅데이터가 편리함만큼 새로 만드는 위기는 사생활 침해, 책임 원칙 훼손, 데이터 오용 세 가지다. 자동 판단의 화살표가 &#x27;책임자&#x27; 칸에서 끊기는 그림으로 책임 원칙 훼손을 중심에 놓고, 네 보기의 사례를 세 위기에 정확히 배분하는 연습을 한다. 각 위기에 짝이 되는 통제 방안까지 한 표로 정리한다.</description>
+  </item>
+  <item>
     <title>-rwsr-xr-x의 s는 신분을 바꾼다 — setuid와 유효 사용자 ID</title>
     <link>https://biblepark.github.io/posts/2026-12-16-setuid-effective-uid/</link>
     <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-16-setuid-effective-uid/</guid>
