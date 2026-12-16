@@ -1361,6 +1361,7 @@ code.ic {
 }
 
 .quiz .choices {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 258px), 1fr));
   margin-bottom: 10px;
 }
 
