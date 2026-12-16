@@ -38,57 +38,36 @@ practice_answer: 1
       <stop offset="100%" stop-color="#58c4dd" stop-opacity="0"/>
     </radialGradient>
   </defs>
-
   <rect x="0" y="0" width="760" height="400" fill="url(#idr-glow)" opacity="0.6"/>
-
   <text x="380" y="16" text-anchor="middle" style="fill:#8fd8ea;font-size:11px">같은 부모 키, 도착하는 자리가 다르다</text>
-
-  <!-- 부모 엔터티 -->
   <rect x="20" y="140" width="180" height="150" rx="10" fill="#58c4dd" fill-opacity="0.07" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.4"/>
   <line x1="20" y1="170" x2="200" y2="170" stroke="#58c4dd" stroke-opacity="0.3" stroke-width="1"/>
   <text x="110" y="160" text-anchor="middle" style="fill:#9fe4f5;font-size:12.5px">부모 엔터티 · 고객</text>
-
   <rect x="34" y="182" width="152" height="36" rx="6" fill="#58c4dd" fill-opacity="0.2" stroke="#58c4dd" stroke-opacity="0.75" stroke-width="1.3"/>
   <text x="110" y="205" text-anchor="middle" style="fill:#d7f4fb;font-size:13px;font-weight:700">고객번호  PK</text>
-
   <rect x="34" y="226" width="152" height="32" rx="6" fill="#7c8aa8" fill-opacity="0.12" stroke="#7c8aa8" stroke-opacity="0.4" stroke-width="1.1"/>
   <text x="110" y="247" text-anchor="middle" style="fill:#c3ccdf;font-size:12px">고객명</text>
-
   <text x="110" y="278" text-anchor="middle" style="fill:#7c8aa8;font-size:10px">주식별자 = 고객번호</text>
-
-  <!-- 자식: 식별자 관계 -->
   <rect x="450" y="20" width="290" height="170" rx="10" fill="#fc6255" fill-opacity="0.07" stroke="#fc6255" stroke-opacity="0.5" stroke-width="1.4"/>
   <text x="595" y="42" text-anchor="middle" style="fill:#ff9b91;font-size:12.5px">자식 · 주문 — 식별자 관계 (실선)</text>
-
   <rect x="464" y="54" width="262" height="62" rx="6" fill="#fc6255" fill-opacity="0.17" stroke="#fc6255" stroke-opacity="0.8" stroke-width="1.4"/>
   <text x="472" y="68" style="fill:#c98d86;font-size:9px">PK 상자</text>
   <text x="595" y="80" text-anchor="middle" style="fill:#ffd2cd;font-size:13px;font-weight:700">고객번호  PK · FK</text>
   <text x="595" y="102" text-anchor="middle" style="fill:#ffd2cd;font-size:13px;font-weight:700">주문일련번호  PK</text>
-
   <rect x="464" y="126" width="262" height="32" rx="6" fill="#7c8aa8" fill-opacity="0.12" stroke="#7c8aa8" stroke-opacity="0.4" stroke-width="1.1"/>
   <text x="595" y="147" text-anchor="middle" style="fill:#c3ccdf;font-size:12px">주문일자</text>
-
   <text x="595" y="178" text-anchor="middle" style="fill:#c98d86;font-size:10.5px">부모 키가 자식의 주식별자 안으로 들어간다</text>
-
-  <!-- 자식: 비식별자 관계 -->
   <rect x="450" y="218" width="290" height="166" rx="10" fill="#f4d03f" fill-opacity="0.05" stroke="#f4d03f" stroke-opacity="0.45" stroke-width="1.4"/>
   <text x="595" y="240" text-anchor="middle" style="fill:#f7e39a;font-size:12.5px">자식 · 주문 — 비식별자 관계 (점선)</text>
-
   <rect x="464" y="252" width="262" height="34" rx="6" fill="#83c167" fill-opacity="0.17" stroke="#83c167" stroke-opacity="0.7" stroke-width="1.3"/>
   <text x="595" y="274" text-anchor="middle" style="fill:#b9dcab;font-size:13px;font-weight:700">주문ID  PK</text>
-
   <rect x="464" y="294" width="262" height="34" rx="6" fill="#f4d03f" fill-opacity="0.2" stroke="#f4d03f" stroke-opacity="0.8" stroke-width="1.3"/>
   <text x="595" y="316" text-anchor="middle" style="fill:#f7e39a;font-size:12.5px;font-weight:700">고객번호  FK (일반 속성)</text>
-
   <rect x="464" y="334" width="262" height="30" rx="6" fill="#7c8aa8" fill-opacity="0.12" stroke="#7c8aa8" stroke-opacity="0.4" stroke-width="1.1"/>
   <text x="595" y="354" text-anchor="middle" style="fill:#c3ccdf;font-size:12px">주문일자</text>
-
   <text x="595" y="378" text-anchor="middle" style="fill:#c9bd86;font-size:10.5px">부모 키는 키 상자 밖, 일반 속성 칸에 머문다</text>
-
-  <!-- 화살표 -->
   <path d="M186,200 C300,200 310,85 462,85" fill="none" stroke="#fc6255" stroke-width="2" marker-end="url(#idr-ar)"/>
   <path d="M186,200 C300,200 310,311 462,311" fill="none" stroke="#f4d03f" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#idr-ay)"/>
-
   <text x="316" y="126" text-anchor="middle" style="fill:#ff9b91;font-size:10.5px">키로 상속</text>
   <text x="316" y="242" text-anchor="middle" style="fill:#f7e39a;font-size:10.5px">일반 속성으로 상속</text>
 </svg>

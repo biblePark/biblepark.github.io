@@ -35,12 +35,8 @@ SELinux의 동작 모드는 정책 위반 요청을 받았을 때 **무엇을 �
       <stop offset="100%" stop-color="#f4d03f" stop-opacity="0"/>
     </radialGradient>
   </defs>
-
   <rect x="0" y="0" width="760" height="360" fill="url(#se-glow)" opacity="0.6"/>
-
   <text x="380" y="24" text-anchor="middle" style="fill:#8fd8ea;font-size:11px">정책을 위반하는 접근 하나가 모드에 따라 이렇게 갈린다</text>
-
-  <!-- Enforcing -->
   <rect x="20" y="40" width="720" height="84" rx="12" fill="#fc6255" fill-opacity="0.07" stroke="#fc6255" stroke-opacity="0.55" stroke-width="1.4"/>
   <text x="40" y="72" style="fill:#ff9b91;font-size:16px;font-weight:700">Enforcing</text>
   <text x="40" y="96" style="fill:#c98d86;font-size:10px">setenforce 1 · 기본 운영 모드</text>
@@ -51,8 +47,6 @@ SELinux의 동작 모드는 정책 위반 요청을 받았을 때 **무엇을 �
   <path d="M392,76 L404,88 M404,76 L392,88" fill="none" stroke="#fc6255" stroke-width="2"/>
   <text x="426" y="78" style="fill:#ff9b91;font-size:13px;font-weight:700">차단</text>
   <text x="426" y="98" style="fill:#c98d86;font-size:10px">감사 로그(AVC)에 기록</text>
-
-  <!-- Permissive -->
   <rect x="20" y="136" width="720" height="88" rx="12" fill="#f4d03f" fill-opacity="0.13" stroke="#f4d03f" stroke-opacity="0.9" stroke-width="1.8"/>
   <text x="40" y="170" style="fill:#f7e39a;font-size:16px;font-weight:700">Permissive</text>
   <text x="40" y="194" style="fill:#c9bd86;font-size:10px">setenforce 0 · 정책 테스트</text>
@@ -63,8 +57,6 @@ SELinux의 동작 모드는 정책 위반 요청을 받았을 때 **무엇을 �
   <path d="M390,180 L396,186 L407,173" fill="none" stroke="#83c167" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="426" y="176" style="fill:#b9dcab;font-size:13px;font-weight:700">허용 (통과)</text>
   <text x="426" y="196" style="fill:#c9bd86;font-size:10px">감사 로그(AVC)에 기록만</text>
-
-  <!-- Disabled -->
   <rect x="20" y="236" width="720" height="86" rx="12" fill="#7c8aa8" fill-opacity="0.06" stroke="#7c8aa8" stroke-opacity="0.4" stroke-width="1.3"/>
   <text x="40" y="268" style="fill:#c3ccdf;font-size:16px;font-weight:700">Disabled</text>
   <text x="40" y="292" style="fill:#7c8aa8;font-size:10px">SELINUX=disabled · 재부팅 필요</text>
@@ -75,7 +67,6 @@ SELinux의 동작 모드는 정책 위반 요청을 받았을 때 **무엇을 �
   <path d="M391,279 L405,279" fill="none" stroke="#7c8aa8" stroke-width="2" stroke-linecap="round"/>
   <text x="426" y="275" style="fill:#c3ccdf;font-size:13px;font-weight:700">검사하지 않음</text>
   <text x="426" y="295" style="fill:#7c8aa8;font-size:10px">기록도 남지 않는다</text>
-
   <text x="380" y="344" text-anchor="middle" style="fill:#7c8aa8;font-size:10.5px">현재 모드는 getenforce · sestatus 로 확인한다</text>
 </svg>
 <figcaption>그림 1 — 가운데 노란 줄(Permissive)만 "막지 않고, 기록은 남긴다". 문제가 묻는 모드가 바로 이것이다.</figcaption>
