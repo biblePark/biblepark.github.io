@@ -73,7 +73,7 @@ practice_answer: 2
   <text x="450" y="302" text-anchor="middle" style="fill:#f7e39a;font-size:10px">고객 테이블</text>
   <rect x="512" y="284" width="100" height="28" rx="6" fill="#f4d03f" fill-opacity="0.07" stroke="#f4d03f" stroke-opacity="0.55" stroke-width="1.2"/>
   <text x="562" y="302" text-anchor="middle" style="fill:#f7e39a;font-size:10px">IDX_고객명</text>
-  <text x="392" y="354" text-anchor="end" style="fill:#7c8aa8;font-size:9px">저장 단위</text>
+  <text x="400" y="328" style="fill:#7c8aa8;font-size:9px">연도별 파티션</text>
   <rect x="400" y="334" width="78" height="30" rx="4" fill="none" stroke="#7c8aa8" stroke-opacity="0.7" stroke-width="1.1" stroke-dasharray="5 3"/>
   <text x="439" y="353" text-anchor="middle" style="fill:#c3ccdf;font-size:9.5px">P1 2025</text>
   <rect x="486" y="334" width="78" height="30" rx="4" fill="none" stroke="#7c8aa8" stroke-opacity="0.7" stroke-width="1.1" stroke-dasharray="5 3"/>

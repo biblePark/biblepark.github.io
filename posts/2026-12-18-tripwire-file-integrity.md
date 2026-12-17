@@ -66,8 +66,8 @@ netstat
   <text x="296" y="258" text-anchor="middle" style="fill:#9fb0c8;font-size:9.5px">현재 지문 재계산</text>
   <line x1="358" y1="247" x2="428" y2="247" stroke="#7c8aa8" stroke-width="1.5" marker-end="url(#tw-ar)"/>
   <circle cx="470" cy="247" r="38" fill="#f4d03f" fill-opacity="0.1" stroke="#f4d03f" stroke-opacity="0.8" stroke-width="1.5"/>
-  <text x="470" y="243" text-anchor="middle" style="fill:#f7e39a;font-size:10px">대조</text>
-  <text x="470" y="266" text-anchor="middle" style="fill:#ff9b91;font-size:19px;font-weight:700">≠</text>
+  <text x="470" y="236" text-anchor="middle" style="fill:#f7e39a;font-size:10px">대조</text>
+  <text x="470" y="274" text-anchor="middle" style="fill:#ff9b91;font-size:19px;font-weight:700">≠</text>
   <line x1="510" y1="247" x2="556" y2="247" stroke="#fc6255" stroke-width="1.6" marker-end="url(#tw-ar)"/>
   <rect x="560" y="204" width="170" height="86" rx="10" fill="#fc6255" fill-opacity="0.09" stroke="#fc6255" stroke-opacity="0.75" stroke-width="1.5"/>
   <text x="578" y="228" style="fill:#ff9b91;font-size:11.5px;font-weight:700">변경 보고서</text>
