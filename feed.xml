@@ -7,6 +7,30 @@
   <language>ko</language>
   <atom:link href="https://biblepark.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>파일의 지문을 금고에 넣어 둔다 — tripwire와 무결성 점검</title>
+    <link>https://biblepark.github.io/posts/2026-12-18-tripwire-file-integrity/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-18-tripwire-file-integrity/</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 +0900</pubDate>
+    <category>정보보안기사</category>
+    <description>tripwire는 감시할 파일의 해시·권한·크기를 &#x27;기준 데이터베이스&#x27;로 떠 두고, 주기적으로 다시 계산해 달라진 파일만 보고한다. 지문을 채집해 금고에 넣어 두는 이 구조를 그림으로 세우고, top·lsof·netstat처럼 이름만 비슷한 도구들과 무엇을 보는지로 구분한다.</description>
+  </item>
+  <item>
+    <title>동그라미에서 인덱스까지 — 개념·논리·물리 3단계 모델링</title>
+    <link>https://biblepark.github.io/posts/2026-12-18-three-level-data-modeling/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-18-three-level-data-modeling/</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 +0900</pubDate>
+    <category>SQLD</category>
+    <description>모델링은 한 번에 그리는 그림이 아니라 위층에서 아래층으로 내려가는 세 단계다. 업무 요건에서 엔터티를 처음 뽑는 3층(개념), 식별자·정규화로 구조를 확정하는 2층(논리), DBMS의 타입·인덱스·저장 구조를 정하는 1층(물리)을 한 장으로 세워 두고, &#x27;반정규화는 어느 층인가&#x27;처럼 층을 헷갈리게 만드는 함정을 정리한다.</description>
+  </item>
+  <item>
+    <title>측정되는 손, 측정하기 어려운 머리 — 하드 스킬과 소프트 스킬</title>
+    <link>https://biblepark.github.io/posts/2026-12-18-hard-skill-soft-skill/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-18-hard-skill-soft-skill/</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 +0900</pubDate>
+    <category>ADsP</category>
+    <description>데이터 사이언티스트에게 요구되는 역량은 기계적으로 검증되는 하드 스킬(통계·수학·프로그래밍·데이터 처리)과, 사람과 맥락을 다루는 소프트 스킬(문제 정의·통찰력·커뮤니케이션·스토리텔링)로 나뉜다. 두 축을 손과 머리에 빗대어 구분하고, 분석·IT·비즈니스 세 영역이 교차하는 지점을 정리한다.</description>
+  </item>
+  <item>
     <title>막느냐, 기록만 하느냐 — SELinux의 세 가지 동작 모드</title>
     <link>https://biblepark.github.io/posts/2026-12-17-selinux-modes-enforcing-permissive/</link>
     <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-17-selinux-modes-enforcing-permissive/</guid>

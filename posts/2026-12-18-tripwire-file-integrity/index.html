@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파일의 지문을 금고에 넣어 둔다 — tripwire와 무결성 점검 · 매일 1문제</title>
+<meta name="description" content="tripwire는 감시할 파일의 해시·권한·크기를 &#x27;기준 데이터베이스&#x27;로 떠 두고, 주기적으로 다시 계산해 달라진 파일만 보고한다. 지문을 채집해 금고에 넣어 두는 이 구조를 그림으로 세우고, top·lsof·netstat처럼 이름만 비슷한 도구들과 무엇을 보는지로 구분한다.">
+<meta name="author" content="biblePark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f19">
+<link rel="canonical" href="https://biblepark.github.io/posts/2026-12-18-tripwire-file-integrity/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="파일의 지문을 금고에 넣어 둔다 — tripwire와 무결성 점검 · 매일 1문제">
+<meta property="og:description" content="tripwire는 감시할 파일의 해시·권한·크기를 &#x27;기준 데이터베이스&#x27;로 떠 두고, 주기적으로 다시 계산해 달라진 파일만 보고한다. 지문을 채집해 금고에 넣어 두는 이 구조를 그림으로 세우고, top·lsof·netstat처럼 이름만 비슷한 도구들과 무엇을 보는지로 구분한다.">
+<meta property="og:site_name" content="매일 1문제">
+<meta property="og:url" content="https://biblepark.github.io/posts/2026-12-18-tripwire-file-integrity/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="매일 1문제" href="/feed.xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/main.css?v=f9ea9d57">
+<script>document.documentElement.classList.add('js');</script>
+<!-- 애드센스: site.json 의 "adsense_client" 에 ca-pub-... 를 넣고 build.py 를 다시 실행하면
+     아래 한 줄이 자동으로 살아납니다.
+     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+</head>
+<body class="page-post">
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="11.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="3.4" fill="currentColor"/><path d="M14 2.5v5M14 20.5v5M2.5 14h5M20.5 14h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text"><b>매일 1문제</b><i>SQLD · ADsP · 정보보안기사</i></span>
+    </a>
+    <nav class="nav" aria-label="주제"><a class="nav-link" href="/">전체</a><a class="nav-link" href="/sqld/">SQLD</a><a class="nav-link" href="/adsp/">ADsP</a><a class="nav-link is-active" href="/security/">정보보안기사</a></nav>
+  </div>
+</header>
+<main id="main">
+<article class="post" style="--accent:#fc6255">
+  <header class="post-head">
+    <div class="post-meta">
+      <a class="chip" href="/security/" style="--accent:#fc6255">정보보안기사</a>
+      <time datetime="2026-12-18">2026년 12월 18일</time>
+      <span class="meta-sep">·</span>
+      <span>약 6분</span>
+      <span class="chip chip-ghost">하</span>
+    </div>
+    <h1 class="post-title">파일의 지문을 금고에 넣어 둔다 — tripwire와 무결성 점검</h1>
+    <p class="post-summary">tripwire는 감시할 파일의 해시·권한·크기를 &#x27;기준 데이터베이스&#x27;로 떠 두고, 주기적으로 다시 계산해 달라진 파일만 보고한다. 지문을 채집해 금고에 넣어 두는 이 구조를 그림으로 세우고, top·lsof·netstat처럼 이름만 비슷한 도구들과 무엇을 보는지로 구분한다.</p>
+    <div class="post-tags"><span class="tag">무결성</span><span class="tag">tripwire</span><span class="tag">AIDE</span><span class="tag">해시</span><span class="tag">리눅스 보안</span></div>
+    <nav class="sec-chips" aria-label="글 구성"><a class="sec-chip" href="#problem"><b>1</b>오늘의 문제</a><a class="sec-chip" href="#diagram"><b>2</b>핵심 원리 도해</a><a class="sec-chip" href="#explain"><b>3</b>단계별 해설 &amp; 함정 포인트</a><a class="sec-chip" href="#practice"><b>4</b>관련 연습문제</a></nav>
+  </header>
+  <div class="post-body">
+    <section class="sec sec-problem" id="problem"><header class="sec-head"><span class="sec-num">1</span><h2 class="sec-title">오늘의 문제<span class="sec-sub">기출 변형 · 1과목 시스템 보안</span></h2></header><div class="sec-body"><p>리눅스에서 주요 파일의 해시 값을 데이터베이스로 만들어 두고 <strong>주기적으로 비교해 무결성을 검사</strong>하는 도구는?</p>
+<div class="quiz" data-quiz="problem" data-answer="1" data-jump="section" data-quiz-id="1"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">tripwire</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">top</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">lsof</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">netstat</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#explain">해설 보기 <span aria-hidden="true">→</span></a></div></div></div></section>
+<section class="sec sec-diagram" id="diagram"><header class="sec-head"><span class="sec-num">2</span><h2 class="sec-title">핵심 원리 도해<span class="sec-sub">지문을 떠서 금고에 넣고, 다음 날 다시 대조한다</span></h2></header><div class="sec-body"><p>파일은 내용이 한 글자만 달라져도 해시 값이 완전히 바뀐다. 그래서 <strong>정상 상태의 해시를 미리 저장해 두면</strong>, 나중에 다시 계산해 비교하는 것만으로 변조 여부를 알 수 있다. tripwire는 이 &quot;기준선(baseline)&quot;을 데이터베이스로 만들고, 점검 때마다 현재 값과 대조해 다른 파일만 골라 보고한다.</p>
+<figure class="fig">
+<svg viewBox="0 0 760 380" role="img" aria-labelledby="tw-t">
+  <title id="tw-t">tripwire의 동작 구조. 감시 대상 파일의 해시·권한·크기를 계산해 기준 데이터베이스에 저장하고, 이후 같은 계산을 반복해 기준 값과 다르면 변경 보고서에 경고를 남긴다.</title>
+  <defs>
+    <marker id="tw-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7c8aa8"/>
+    </marker>
+    <radialGradient id="tw-glow" cx="50%" cy="10%" r="75%">
+      <stop offset="0%" stop-color="#fc6255" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#fc6255" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="760" height="380" fill="url(#tw-glow)"/>
+  <text x="380" y="26" text-anchor="middle" style="fill:#ff9b91;font-size:11px">① 기준선을 만든다 (tripwire --init)</text>
+  <rect x="30" y="50" width="170" height="86" rx="10" fill="#58c4dd" fill-opacity="0.08" stroke="#58c4dd" stroke-opacity="0.55" stroke-width="1.3"/>
+  <text x="48" y="72" style="fill:#8fd8ea;font-size:11.5px;font-weight:700">감시 대상 파일</text>
+  <text x="48" y="94" style="fill:#c3ccdf;font-size:9.5px">/etc/passwd</text>
+  <text x="48" y="110" style="fill:#c3ccdf;font-size:9.5px">/bin/ls</text>
+  <text x="48" y="126" style="fill:#c3ccdf;font-size:9.5px">/etc/ssh/sshd_config</text>
+  <line x1="202" y1="93" x2="230" y2="93" stroke="#7c8aa8" stroke-width="1.5" marker-end="url(#tw-ar)"/>
+  <rect x="236" y="50" width="120" height="86" rx="10" fill="#7c8aa8" fill-opacity="0.1" stroke="#7c8aa8" stroke-opacity="0.5" stroke-width="1.3"/>
+  <text x="296" y="84" text-anchor="middle" style="fill:#c3ccdf;font-size:11px;font-weight:700">SHA-256</text>
+  <text x="296" y="104" text-anchor="middle" style="fill:#9fb0c8;font-size:9.5px">해시 계산</text>
+  <text x="296" y="120" text-anchor="middle" style="fill:#9fb0c8;font-size:9.5px">권한·크기·mtime</text>
+  <line x1="358" y1="93" x2="386" y2="93" stroke="#7c8aa8" stroke-width="1.5" marker-end="url(#tw-ar)"/>
+  <rect x="392" y="50" width="150" height="86" rx="10" fill="#83c167" fill-opacity="0.1" stroke="#83c167" stroke-opacity="0.7" stroke-width="1.5"/>
+  <text x="467" y="74" text-anchor="middle" style="fill:#b9dcab;font-size:12px;font-weight:700">기준 DB</text>
+  <text x="467" y="94" text-anchor="middle" style="fill:#9fb0c8;font-size:9.5px">tripwire --init</text>
+  <text x="467" y="112" text-anchor="middle" style="fill:#9fb0c8;font-size:9.5px">정상 상태의 지문 보관</text>
+  <text x="467" y="128" text-anchor="middle" style="fill:#7c8aa8;font-size:9px">(읽기 전용 매체 권장)</text>
+  <text x="380" y="180" text-anchor="middle" style="fill:#ff9b91;font-size:11px">② 주기적으로 다시 계산해 대조한다 (tripwire --check)</text>
+  <line x1="467" y1="138" x2="467" y2="205" stroke="#83c167" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#tw-ar)"/>
+  <rect x="30" y="204" width="170" height="86" rx="10" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.4" stroke-width="1.3"/>
+  <text x="48" y="226" style="fill:#8fd8ea;font-size:11.5px;font-weight:700">현재 파일</text>
+  <text x="48" y="248" style="fill:#c3ccdf;font-size:9.5px">/etc/passwd</text>
+  <text x="48" y="264" style="fill:#fc6255;font-size:9.5px">/bin/ls — 변조됨</text>
+  <text x="48" y="280" style="fill:#c3ccdf;font-size:9.5px">/etc/ssh/sshd_config</text>
+  <line x1="202" y1="247" x2="230" y2="247" stroke="#7c8aa8" stroke-width="1.5" marker-end="url(#tw-ar)"/>
+  <rect x="236" y="204" width="120" height="86" rx="10" fill="#7c8aa8" fill-opacity="0.1" stroke="#7c8aa8" stroke-opacity="0.5" stroke-width="1.3"/>
+  <text x="296" y="238" text-anchor="middle" style="fill:#c3ccdf;font-size:11px;font-weight:700">같은 함수</text>
+  <text x="296" y="258" text-anchor="middle" style="fill:#9fb0c8;font-size:9.5px">현재 지문 재계산</text>
+  <line x1="358" y1="247" x2="428" y2="247" stroke="#7c8aa8" stroke-width="1.5" marker-end="url(#tw-ar)"/>
+  <circle cx="470" cy="247" r="38" fill="#f4d03f" fill-opacity="0.1" stroke="#f4d03f" stroke-opacity="0.8" stroke-width="1.5"/>
+  <text x="470" y="243" text-anchor="middle" style="fill:#f7e39a;font-size:10px">대조</text>
+  <text x="470" y="266" text-anchor="middle" style="fill:#ff9b91;font-size:19px;font-weight:700">≠</text>
+  <line x1="510" y1="247" x2="556" y2="247" stroke="#fc6255" stroke-width="1.6" marker-end="url(#tw-ar)"/>
+  <rect x="560" y="204" width="170" height="86" rx="10" fill="#fc6255" fill-opacity="0.09" stroke="#fc6255" stroke-opacity="0.75" stroke-width="1.5"/>
+  <text x="578" y="228" style="fill:#ff9b91;font-size:11.5px;font-weight:700">변경 보고서</text>
+  <text x="578" y="250" style="fill:#9fb0c8;font-size:9.5px">tripwire --check</text>
+  <text x="578" y="268" style="fill:#c98d86;font-size:9.5px">달라진 파일만 경고</text>
+  <text x="380" y="330" text-anchor="middle" style="fill:#7c8aa8;font-size:10.5px">바뀌지 않은 두 파일은 조용히 지나가고, 변조된 /bin/ls 하나만 보고서에 오른다</text>
+  <text x="380" y="352" text-anchor="middle" style="fill:#7c8aa8;font-size:9.5px">이 그림에서 무결성을 판단하는 근거는 '해시 값의 불일치' 하나다</text>
+</svg>
+<figcaption>그림 1 — tripwire는 차단 장치가 아니라 <b>대조 장치</b>다. 기준선과 현재 값이 다른 파일을 찾아 알려 준다.</figcaption>
+</figure>
+<ul class="legend">
+<li><i style="--c:#58c4dd"></i><b>대상 파일</b> 감시 목록에 올린 주요 시스템 파일.</li>
+<li><i style="--c:#83c167"></i><b>기준 DB</b> 정상 상태의 해시·권한·크기를 저장한 데이터베이스.</li>
+<li><i style="--c:#fc6255"></i><b>보고서</b> 기준선과 달라진 파일 목록. 변조 탐지의 결과물.</li>
+</ul>
+<p>그림 1에서 top·lsof·netstat이 들어갈 자리는 없다. 이 도구들은 <strong>지금 이 순간의 프로세스·파일 핸들·네트워크 연결</strong>을 보여 줄 뿐, 과거의 정상 상태를 저장해 두지 않는다.</p></div></section>
+<section class="sec sec-explain" id="explain"><header class="sec-head"><span class="sec-num">3</span><h2 class="sec-title">단계별 해설 &amp; 함정 포인트<span class="sec-sub">네 단계로 따라가기</span></h2></header><div class="sec-body"><h3 class="md-h">1단계 — 무결성이란 &quot;변하지 않았음&quot;이다</h3>
+<p>정보 보안의 세 축은 기밀성(Confidentiality) · 무결성(Integrity) · 가용성(Availability)이다. 이 중 <strong>무결성</strong>은 데이터가 인가되지 않은 방식으로 <strong>변경·삭제되지 않은 상태</strong>를 말한다.</p>
+<p>무결성을 확인하는 가장 값싼 방법이 <strong>해시(hash)</strong> 다. 파일 전체를 저장하지 않고도 고정 길이의 지문만 남겨 두면 된다.</p>
+<figure class="code"><div class="code-head"><span class="code-lang">bash</span><button class="code-copy" type="button" data-copy>복사</button></div><pre><code class="lang-bash">$ sha256sum /etc/passwd
+9f2c0a4b1d7e...5c8a  /etc/passwd</code></pre></figure>
+<p>해시의 성질은 세 가지다.</p>
+<div class="table-wrap"><table><thead><tr><th>성질</th><th>의미</th></tr></thead><tbody><tr><td>단방향</td><td>해시에서 원문을 되돌릴 수 없다</td></tr><tr><td>결정적</td><td>같은 입력은 언제나 같은 해시를 낸다</td></tr><tr><td>눈사태 효과</td><td>1비트만 달라져도 결과가 완전히 달라진다</td></tr></tbody></table></div>
+<aside class="callout callout-note"><div class="callout-label">MD5 대신 SHA-256을 쓰는 이유</div><div class="callout-body"><p>MD5·SHA-1은 <strong>충돌(collision)</strong> 이 발견되어, 서로 다른 파일에 같은 해시를 만들어 낼 수 있다. 지문이 위조되면 무결성 검사 자체가 무의미해지므로 최근에는 SHA-256 이상을 쓴다. 시험에서 &quot;MD5를 쓰면 안 된다&quot;까지 묻지는 않지만, 원리를 이해할 때는 충돌 가능성이 기준이 된다.</p></div></aside>
+<h3 class="md-h">2단계 — tripwire의 네 가지 부품</h3>
+<p>tripwire는 다음 순서로 움직인다.</p>
+<div class="table-wrap"><table><thead><tr><th>단계</th><th>명령</th><th>하는 일</th></tr></thead><tbody><tr><td>정책 설정</td><td><code class="ic">tw.pol</code> 편집</td><td>무엇을 감시하고 무엇을 무시할지 정한다</td></tr><tr><td>기준선 생성</td><td><code class="ic">tripwire --init</code></td><td>감시 대상의 해시·권한·소유자·크기·mtime을 <strong>기준 DB</strong>에 저장</td></tr><tr><td>점검</td><td><code class="ic">tripwire --check</code></td><td>현재 값을 다시 계산해 기준 DB와 비교, 보고서 생성</td></tr><tr><td>보고서 확인</td><td><code class="ic">twprint --print-report</code></td><td>달라진 파일과 변경 항목을 사람이 읽는다</td></tr></tbody></table></div>
+<figure class="code"><div class="code-head"><span class="code-lang">bash</span><button class="code-copy" type="button" data-copy>복사</button></div><pre><code class="lang-bash">$ <span class="tok-k">sudo</span> tripwire <span class="tok-c">--init</span>
+$ <span class="tok-k">sudo</span> tripwire <span class="tok-c">--check</span>
+$ <span class="tok-k">sudo</span> twprint <span class="tok-c">--print-report -r /var/lib/tripwire/report/$(hostname)-latest.twr</span></code></pre></figure>
+<p>같은 일을 하는 대표적인 오픈소스 도구가 <strong>AIDE</strong>(Advanced Intrusion Detection Environment)다.</p>
+<figure class="code"><div class="code-head"><span class="code-lang">bash</span><button class="code-copy" type="button" data-copy>복사</button></div><pre><code class="lang-bash">$ <span class="tok-k">sudo</span> aide <span class="tok-c">--init</span>
+$ <span class="tok-k">sudo</span> <span class="tok-k">cp</span> /var/lib/aide/aide.db.new.gz /var/lib/aide/aide.db.gz
+$ <span class="tok-k">sudo</span> aide <span class="tok-c">--check</span></code></pre></figure>
+<p>AIDE는 초기화 결과를 <code class="ic">aide.db.new</code>로 만들고, 사람이 복사해 <code class="ic">aide.db</code>로 확정해야 점검 기준이 된다. 이 두 파일의 이름 차이가 실무에서 자주 나오는 실수 지점이다.</p>
+<h3 class="md-h">3단계 — 이름이 비슷한 도구들과 무엇을 보는지로 구분</h3>
+<div class="table-wrap"><table><thead><tr><th>도구</th><th>보는 대상</th><th>성격</th></tr></thead><tbody><tr><td><strong>tripwire · AIDE</strong></td><td>파일의 <strong>해시·권한·크기</strong>, 기준선 대비 변화</td><td><strong>무결성 점검</strong></td></tr><tr><td><code class="ic">top</code></td><td>프로세스별 CPU·메모리 사용량 (실시간)</td><td>자원 모니터링</td></tr><tr><td><code class="ic">lsof</code></td><td>프로세스가 열고 있는 <strong>파일·소켓</strong> 목록</td><td>열린 파일 조회</td></tr><tr><td><code class="ic">netstat</code> · <code class="ic">ss</code></td><td><strong>네트워크 연결</strong>·라우팅·포트 상태</td><td>네트워크 상태</td></tr><tr><td><code class="ic">vmstat</code> · <code class="ic">iostat</code></td><td>CPU·메모리·디스크 I/O 통계</td><td>성능 측정</td></tr><tr><td><code class="ic">rpm -Va</code></td><td>RPM 패키지에 속한 파일의 변조 여부</td><td>패키지 무결성 검증</td></tr><tr><td><code class="ic">md5sum</code> · <code class="ic">sha256sum</code></td><td>파일 하나의 해시 값 계산</td><td>수동 대조</td></tr><tr><td><code class="ic">chkrootkit</code> · <code class="ic">rkhunter</code></td><td>루트킷 흔적</td><td>침해 흔적 탐지</td></tr></tbody></table></div>
+<p>문제의 네 보기는 이 표에서 정확히 갈린다. top은 프로세스, lsof는 열린 파일, netstat은 네트워크다. <strong>&quot;과거의 정상 상태를 저장해 두고 비교한다&quot;</strong> 는 조건을 만족하는 것은 tripwire뿐이다.</p>
+<aside class="callout callout-trap"><div class="callout-label">rpm -Va도 무결성 검증이지만 기준이 다르다</div><div class="callout-body"><p><code class="ic">rpm -Va</code>는 설치된 패키지 파일을 <strong>RPM 데이터베이스</strong>와 비교하므로 넓게 보면 무결성 검증이다. 그러나 기준이 &quot;패키지를 설치했을 때의 기록&quot;이라, 패키지에 속하지 않는 파일이나 관리자가 새로 만든 설정 파일은 감시하지 못한다. <strong>감시 대상을 관리자가 직접 정하는</strong> 도구가 tripwire·AIDE다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">기준 DB를 같은 디스크에 두면 감시가 무력해진다</div><div class="callout-body"><p>침입자가 root를 얻으면 파일뿐 아니라 <strong>기준 DB까지 바꿀 수 있다</strong>. 지문을 위조하면 &quot;변경 없음&quot;이라는 보고서가 나온다. 그래서 기준 DB는 읽기 전용 매체나 원격 서버에 보관하고, 보고서도 외부로 내보내는 구성이 권장된다. tripwire가 기준 DB에 서명을 붙이는 것도 이 때문이다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">tripwire는 막지 않는다, 알린다</div><div class="callout-body"><p>tripwire는 <code class="ic">--check</code>를 돌린 시점에 달라진 파일을 보고한다. <strong>실시간으로 접근을 차단하는 도구가 아니다.</strong> 실시간 감시가 필요하면 <code class="ic">auditd</code>(감사 규칙)나 <code class="ic">inotify</code>를 함께 쓴다. &quot;변조를 사전에 차단한다&quot;는 표현이 나오면 틀린 설명으로 보면 된다.</p></div></aside>
+<h3 class="md-h">4단계 — 보기를 하나씩 검산</h3>
+<div class="table-wrap"><table><thead><tr><th>보기</th><th>무엇을 보는가</th><th>판정</th></tr></thead><tbody><tr><td>① <strong>tripwire</strong></td><td>파일 해시의 <strong>기준선 대비 변화</strong></td><td><strong>정답</strong></td></tr><tr><td>② top</td><td>프로세스의 CPU·메모리 사용</td><td>X</td></tr><tr><td>③ lsof</td><td>프로세스가 연 파일·소켓</td><td>X</td></tr><tr><td>④ netstat</td><td>네트워크 연결·포트</td><td>X</td></tr></tbody></table></div>
+<p>세 오답은 모두 &quot;지금 이 순간&quot;을 보여 주는 도구다. 무결성 점검은 <strong>과거와 현재를 비교</strong>해야 성립하므로, 기준선을 저장하는 ①만 조건에 맞는다.</p>
+<aside class="callout callout-note"><div class="callout-label">한 줄 정리</div><div class="callout-body"><p><strong>해시 = 지문, 기준 DB = 금고, 주기 점검 = 대조, 보고서 = 경고등.</strong> 네 단어만 기억하면 tripwire 문제는 보기 이름을 외우지 않아도 풀린다.</p></div></aside></div></section>
+<section class="sec sec-practice" id="practice"><header class="sec-head"><span class="sec-num">4</span><h2 class="sec-title">관련 연습문제<span class="sec-sub">같은 함정, 다른 옷</span></h2></header><div class="sec-body"><p>서버 관리자가 <code class="ic">/etc</code>, <code class="ic">/bin</code>, <code class="ic">/usr/sbin</code>의 파일이 몰래 바뀌는지 확인하려 한다. <strong>기준선을 만들어 두고 매일 밤 자동으로 대조해 변경된 파일 목록을 받고 싶을 때</strong> 가장 적절한 조치는?</p>
+<div class="quiz" data-quiz="practice" data-answer="2" data-jump="reveal" data-quiz-id="2"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text"><code class="ic">netstat -antp</code> 결과를 cron으로 매일 저장한다</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">tripwire(또는 AIDE)로 기준 DB를 만들고 <code class="ic">--check</code>를 cron에 등록한다</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text"><code class="ic">lsof</code>로 열린 파일 목록을 주기적으로 덤프한다</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text"><code class="ic">top</code> 출력을 로그 파일로 남긴다</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#practice">정답·풀이 보기 <span aria-hidden="true">→</span></a></div></div>
+<div class="reveal"><button class="reveal-btn" type="button" aria-expanded="false"><span class="reveal-label">정답 2번 · 풀이</span><span class="reveal-ico" aria-hidden="true"></span></button><div class="reveal-body" hidden><p><strong>tripwire(또는 AIDE)로 기준 DB를 만들고 <code class="ic">--check</code>를 cron에 등록한다</strong></p>
+<p>요구 사항을 세 조각으로 나누면 도구가 저절로 정해진다.</p>
+<div class="table-wrap"><table><thead><tr><th>요구</th><th>필요한 기능</th><th>맞는 도구</th></tr></thead><tbody><tr><td>몰래 바뀌었는지 확인</td><td>해시 기반 <strong>무결성</strong> 비교</td><td>tripwire, AIDE</td></tr><tr><td>기준선을 만들어 둠</td><td><code class="ic">--init</code>으로 <strong>기준 DB</strong> 생성</td><td>tripwire, AIDE</td></tr><tr><td>매일 밤 자동 대조</td><td><code class="ic">--check</code>를 <strong>cron</strong>에 등록</td><td>tripwire, AIDE</td></tr></tbody></table></div>
+<p>1번 <code class="ic">netstat</code>은 네트워크 연결을 보여 줄 뿐 파일 내용과 무관하다. 3번 <code class="ic">lsof</code>는 지금 열려 있는 파일 목록이라, 아무도 열지 않은 파일의 변조는 보이지 않는다. 4번 <code class="ic">top</code>은 프로세스 자원 사용량이므로 파일 변경과 연결되지 않는다.</p>
+<p><code class="ic">--init</code> → 기준 DB → <code class="ic">--check</code> → 보고서, 이 순서가 곧 무결성 점검의 전부다. cron 등록은 그 순서를 자동화하는 수단일 뿐이다.</p>
+<div class="table-wrap"><table><thead><tr><th>도구</th><th>한 줄 정체</th></tr></thead><tbody><tr><td>tripwire / AIDE</td><td>파일 지문의 <strong>기준선 대비 변화</strong> 감시</td></tr><tr><td>lsof</td><td>지금 열린 파일·소켓</td></tr><tr><td>netstat / ss</td><td>네트워크 연결</td></tr><tr><td>top</td><td>프로세스 자원 사용량</td></tr></tbody></table></div></div></div>
+<aside class="callout callout-note"><div class="callout-label">출처</div><div class="callout-body"><p>2026년 4회 정보보안기사 복원 기출에서 다룬 파일 무결성 점검 도구 개념을 재구성한 학습용 문제입니다. 시험 주관 기관의 공식 기출이 아니며, 문장·보기·명령 예시는 새로 만들었습니다. <code class="ic">tripwire</code>·<code class="ic">aide</code> 명령 표기는 각 도구의 표준 사용법을 바탕으로 정리했습니다.</p></div></aside></div></section>
+    <!-- 광고 슬롯 자리(본문 하단) : adsense_client 설정 시 표시 -->
+  </div>
+  <section class="related"><h2>같은 과목 문제</h2><ul class="archive-list"><li><a href="/posts/2026-12-17-selinux-modes-enforcing-permissive/"><time datetime="2026-12-17">2026-12-17</time><span class="row-title">막느냐, 기록만 하느냐 — SELinux의 세 가지 동작 모드</span></a></li><li><a href="/posts/2026-12-16-setuid-effective-uid/"><time datetime="2026-12-16">2026-12-16</time><span class="row-title">-rwsr-xr-x의 s는 신분을 바꾼다 — setuid와 유효 사용자 ID</span></a></li><li><a href="/posts/2026-12-15-umask-bits/"><time datetime="2026-12-15">2026-12-15</time><span class="row-title">umask 027이 남기는 640 — 빼기가 아니라 지우기</span></a></li></ul></section>
+  <nav class="post-nav"><a class="post-nav-item" href="/posts/2026-12-18-three-level-data-modeling/"><span class="pn-label">이전 문제</span><span class="pn-title">동그라미에서 인덱스까지 — 개념·논리·물리 3단계 모델링</span></a><a class="post-nav-item is-home" href="/posts/"><span class="pn-label">목록</span><span class="pn-title">전체 글 보기</span></a></nav>
+</article>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <b>매일 1문제</b>
+      <p>오늘의 한 문제를, 그림으로 이해한다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/posts/">전체 글</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+      <a href="https://github.com/biblePark" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="footer-note">
+    <span>© biblePark · 매일 한 문제씩.</span>
+    <span class="footer-glyph" aria-hidden="true">∫</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+<script src="/assets/js/main.js?v=220e9828" defer></script>
+</body>
+</html>

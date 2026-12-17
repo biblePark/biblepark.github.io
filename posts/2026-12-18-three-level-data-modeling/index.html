@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>동그라미에서 인덱스까지 — 개념·논리·물리 3단계 모델링 · 매일 1문제</title>
+<meta name="description" content="모델링은 한 번에 그리는 그림이 아니라 위층에서 아래층으로 내려가는 세 단계다. 업무 요건에서 엔터티를 처음 뽑는 3층(개념), 식별자·정규화로 구조를 확정하는 2층(논리), DBMS의 타입·인덱스·저장 구조를 정하는 1층(물리)을 한 장으로 세워 두고, &#x27;반정규화는 어느 층인가&#x27;처럼 층을 헷갈리게 만드는 함정을 정리한다.">
+<meta name="author" content="biblePark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f19">
+<link rel="canonical" href="https://biblepark.github.io/posts/2026-12-18-three-level-data-modeling/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="동그라미에서 인덱스까지 — 개념·논리·물리 3단계 모델링 · 매일 1문제">
+<meta property="og:description" content="모델링은 한 번에 그리는 그림이 아니라 위층에서 아래층으로 내려가는 세 단계다. 업무 요건에서 엔터티를 처음 뽑는 3층(개념), 식별자·정규화로 구조를 확정하는 2층(논리), DBMS의 타입·인덱스·저장 구조를 정하는 1층(물리)을 한 장으로 세워 두고, &#x27;반정규화는 어느 층인가&#x27;처럼 층을 헷갈리게 만드는 함정을 정리한다.">
+<meta property="og:site_name" content="매일 1문제">
+<meta property="og:url" content="https://biblepark.github.io/posts/2026-12-18-three-level-data-modeling/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="매일 1문제" href="/feed.xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/main.css?v=f9ea9d57">
+<script>document.documentElement.classList.add('js');</script>
+<!-- 애드센스: site.json 의 "adsense_client" 에 ca-pub-... 를 넣고 build.py 를 다시 실행하면
+     아래 한 줄이 자동으로 살아납니다.
+     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+</head>
+<body class="page-post">
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="11.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="3.4" fill="currentColor"/><path d="M14 2.5v5M14 20.5v5M2.5 14h5M20.5 14h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text"><b>매일 1문제</b><i>SQLD · ADsP · 정보보안기사</i></span>
+    </a>
+    <nav class="nav" aria-label="주제"><a class="nav-link" href="/">전체</a><a class="nav-link is-active" href="/sqld/">SQLD</a><a class="nav-link" href="/adsp/">ADsP</a><a class="nav-link" href="/security/">정보보안기사</a></nav>
+  </div>
+</header>
+<main id="main">
+<article class="post" style="--accent:#58c4dd">
+  <header class="post-head">
+    <div class="post-meta">
+      <a class="chip" href="/sqld/" style="--accent:#58c4dd">SQLD</a>
+      <time datetime="2026-12-18">2026년 12월 18일</time>
+      <span class="meta-sep">·</span>
+      <span>약 5분</span>
+      <span class="chip chip-ghost">중</span>
+    </div>
+    <h1 class="post-title">동그라미에서 인덱스까지 — 개념·논리·물리 3단계 모델링</h1>
+    <p class="post-summary">모델링은 한 번에 그리는 그림이 아니라 위층에서 아래층으로 내려가는 세 단계다. 업무 요건에서 엔터티를 처음 뽑는 3층(개념), 식별자·정규화로 구조를 확정하는 2층(논리), DBMS의 타입·인덱스·저장 구조를 정하는 1층(물리)을 한 장으로 세워 두고, &#x27;반정규화는 어느 층인가&#x27;처럼 층을 헷갈리게 만드는 함정을 정리한다.</p>
+    <div class="post-tags"><span class="tag">데이터 모델링</span><span class="tag">개념적 모델링</span><span class="tag">논리적 모델링</span><span class="tag">물리적 모델링</span><span class="tag">반정규화</span></div>
+    <nav class="sec-chips" aria-label="글 구성"><a class="sec-chip" href="#problem"><b>1</b>오늘의 문제</a><a class="sec-chip" href="#diagram"><b>2</b>핵심 원리 도해</a><a class="sec-chip" href="#explain"><b>3</b>단계별 해설 &amp; 함정 포인트</a><a class="sec-chip" href="#practice"><b>4</b>관련 연습문제</a></nav>
+  </header>
+  <div class="post-body">
+    <section class="sec sec-problem" id="problem"><header class="sec-head"><span class="sec-num">1</span><h2 class="sec-title">오늘의 문제<span class="sec-sub">기출 변형 · 1과목 데이터 모델링의 이해</span></h2></header><div class="sec-body"><p><strong>물리적 데이터 모델링</strong>에 대한 설명으로 <strong>옳지 않은 것은?</strong></p>
+<div class="quiz" data-quiz="problem" data-answer="4" data-jump="section" data-quiz-id="1"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">논리적 데이터 모델을 특정 DBMS가 처리할 수 있는 형태로 변환하는 단계다</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">데이터 타입과 길이, 제약조건, 인덱스, 저장 구조를 결정한다</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">성능과 저장 공간을 고려해 파티셔닝이나 반정규화를 검토한다</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">업무 요건을 분석해 후보 엔터티와 관계를 처음 도출하는 단계다</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#explain">해설 보기 <span aria-hidden="true">→</span></a></div></div></div></section>
+<section class="sec sec-diagram" id="diagram"><header class="sec-head"><span class="sec-num">2</span><h2 class="sec-title">핵심 원리 도해<span class="sec-sub">세 층짜리 건물 — 위층은 동그라미, 아래층은 인덱스</span></h2></header><div class="sec-body"><p>모델링 단계는 <strong>무엇을 보느냐</strong>로 갈린다. 3층은 업무를 보며 동그라미(엔터티)와 선(관계)을 그리고, 2층은 그 동그라미 안을 열어 키와 속성을 확정하며, 1층은 그것을 DBMS가 실제로 저장할 수 있는 격자와 나무로 바꾼다. 아래로 내려갈수록 <strong>추상화 수준이 낮아지고</strong>, DBMS라는 특정 제품에 가까워진다.</p>
+<figure class="fig">
+<svg viewBox="0 0 760 430" role="img" aria-labelledby="mdl-t">
+  <title id="mdl-t">데이터 모델링의 세 단계를 3층 건물로 나타낸 도해. 3층 개념 모델링은 업무 요건에서 엔터티와 관계를 도출하고, 2층 논리 모델링은 식별자·속성·정규화로 표 구조를 확정하며, 1층 물리 모델링은 DBMS의 테이블·인덱스·파티션으로 구현한다.</title>
+  <defs>
+    <marker id="mdl-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7c8aa8"/>
+    </marker>
+    <radialGradient id="mdl-glow" cx="50%" cy="18%" r="70%">
+      <stop offset="0%" stop-color="#58c4dd" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#58c4dd" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="760" height="430" fill="url(#mdl-glow)"/>
+  <text x="330" y="24" text-anchor="middle" style="fill:#8fd8ea;font-size:11px">위층에서 아래층으로 내려가며 구체화된다</text>
+  <rect x="30" y="44" width="620" height="104" rx="12" fill="#58c4dd" fill-opacity="0.07" stroke="#58c4dd" stroke-opacity="0.5" stroke-width="1.4"/>
+  <text x="50" y="74" style="fill:#8fd8ea;font-size:15px;font-weight:700">3층 · 개념 모델링</text>
+  <text x="50" y="97" style="fill:#9fb0c8;font-size:11px">무엇이 업무에 존재하는가</text>
+  <text x="50" y="120" style="fill:#c3ccdf;font-size:11px">업무 요건 → 엔터티와 관계 도출</text>
+  <circle cx="430" cy="96" r="25" fill="#58c4dd" fill-opacity="0.12" stroke="#58c4dd" stroke-opacity="0.85" stroke-width="1.5"/>
+  <text x="430" y="100" text-anchor="middle" style="fill:#cfe9f3;font-size:11px">고객</text>
+  <text x="485" y="76" text-anchor="middle" style="fill:#7c8aa8;font-size:9.5px">관계</text>
+  <line x1="456" y1="96" x2="513" y2="96" stroke="#58c4dd" stroke-width="1.5"/>
+  <circle cx="540" cy="96" r="25" fill="#58c4dd" fill-opacity="0.12" stroke="#58c4dd" stroke-opacity="0.85" stroke-width="1.5"/>
+  <text x="540" y="100" text-anchor="middle" style="fill:#cfe9f3;font-size:11px">주문</text>
+  <text x="485" y="124" text-anchor="middle" style="fill:#7c8aa8;font-size:9px">동그라미와 선</text>
+  <line x1="330" y1="148" x2="330" y2="158" stroke="#7c8aa8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#mdl-ar)"/>
+  <rect x="30" y="158" width="620" height="104" rx="12" fill="#83c167" fill-opacity="0.07" stroke="#83c167" stroke-opacity="0.5" stroke-width="1.4"/>
+  <text x="50" y="188" style="fill:#b9dcab;font-size:15px;font-weight:700">2층 · 논리 모델링</text>
+  <text x="50" y="211" style="fill:#9fb0c8;font-size:11px">그것이 어떤 구조로 얽히는가</text>
+  <text x="50" y="234" style="fill:#c3ccdf;font-size:11px">식별자·속성·정규화 → PK/FK 확정</text>
+  <rect x="400" y="172" width="210" height="74" rx="6" fill="#0e1116" fill-opacity="0.55" stroke="#83c167" stroke-opacity="0.55" stroke-width="1.2"/>
+  <line x1="400" y1="196" x2="610" y2="196" stroke="#83c167" stroke-opacity="0.45" stroke-width="1"/>
+  <line x1="500" y1="172" x2="500" y2="246" stroke="#83c167" stroke-opacity="0.35" stroke-width="1"/>
+  <line x1="400" y1="221" x2="610" y2="221" stroke="#83c167" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="450" y="190" text-anchor="middle" style="fill:#b9dcab;font-size:10px;font-weight:700">PK 고객번호</text>
+  <text x="555" y="190" text-anchor="middle" style="fill:#b9dcab;font-size:10px">고객명</text>
+  <text x="450" y="214" text-anchor="middle" style="fill:#c3ccdf;font-size:10px">C001</text>
+  <text x="555" y="214" text-anchor="middle" style="fill:#c3ccdf;font-size:10px">한서준</text>
+  <text x="450" y="239" text-anchor="middle" style="fill:#c3ccdf;font-size:10px">C002</text>
+  <text x="555" y="239" text-anchor="middle" style="fill:#c3ccdf;font-size:10px">오세린</text>
+  <text x="400" y="258" style="fill:#7c8aa8;font-size:9px">아직 DBMS를 정하지 않은 표</text>
+  <line x1="330" y1="262" x2="330" y2="272" stroke="#7c8aa8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#mdl-ar)"/>
+  <rect x="30" y="272" width="620" height="104" rx="12" fill="#f4d03f" fill-opacity="0.08" stroke="#f4d03f" stroke-opacity="0.5" stroke-width="1.4"/>
+  <text x="50" y="302" style="fill:#f7e39a;font-size:15px;font-weight:700">1층 · 물리 모델링</text>
+  <text x="50" y="325" style="fill:#9fb0c8;font-size:11px">DBMS가 실제로 어떻게 저장하는가</text>
+  <text x="50" y="348" style="fill:#c3ccdf;font-size:11px">타입·길이·제약·인덱스·파티셔닝·반정규화</text>
+  <rect x="400" y="284" width="100" height="28" rx="6" fill="#f4d03f" fill-opacity="0.14" stroke="#f4d03f" stroke-opacity="0.8" stroke-width="1.2"/>
+  <text x="450" y="302" text-anchor="middle" style="fill:#f7e39a;font-size:10px">고객 테이블</text>
+  <rect x="512" y="284" width="100" height="28" rx="6" fill="#f4d03f" fill-opacity="0.07" stroke="#f4d03f" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="562" y="302" text-anchor="middle" style="fill:#f7e39a;font-size:10px">IDX_고객명</text>
+  <text x="392" y="354" text-anchor="end" style="fill:#7c8aa8;font-size:9px">저장 단위</text>
+  <rect x="400" y="334" width="78" height="30" rx="4" fill="none" stroke="#7c8aa8" stroke-opacity="0.7" stroke-width="1.1" stroke-dasharray="5 3"/>
+  <text x="439" y="353" text-anchor="middle" style="fill:#c3ccdf;font-size:9.5px">P1 2025</text>
+  <rect x="486" y="334" width="78" height="30" rx="4" fill="none" stroke="#7c8aa8" stroke-opacity="0.7" stroke-width="1.1" stroke-dasharray="5 3"/>
+  <text x="525" y="353" text-anchor="middle" style="fill:#c3ccdf;font-size:9.5px">P2 2026</text>
+  <rect x="572" y="334" width="78" height="30" rx="4" fill="none" stroke="#7c8aa8" stroke-opacity="0.7" stroke-width="1.1" stroke-dasharray="5 3"/>
+  <text x="611" y="353" text-anchor="middle" style="fill:#c3ccdf;font-size:9.5px">P3 2027</text>
+  <line x1="690" y1="56" x2="690" y2="368" stroke="#7c8aa8" stroke-width="1.4" marker-end="url(#mdl-ar)"/>
+  <text x="716" y="212" transform="rotate(90 716 212)" text-anchor="middle" style="fill:#7c8aa8;font-size:10px">구체화 · DBMS 종속</text>
+  <text x="380" y="404" text-anchor="middle" style="fill:#7c8aa8;font-size:10.5px">④ "후보 엔터티와 관계를 처음 도출"은 3층(개념)의 일이다 — 1층의 설명이 아니다</text>
+</svg>
+<figcaption>그림 1 — ④가 가리키는 일은 맨 위층에 있다. 1층은 이미 정해진 구조를 DBMS의 저장 문법으로 옮기는 단계다.</figcaption>
+</figure>
+<ul class="legend">
+<li><i style="--c:#58c4dd"></i><b>개념</b> 업무 용어로 엔터티·관계를 도출한다. 추상화 수준이 가장 높다.</li>
+<li><i style="--c:#83c167"></i><b>논리</b> 식별자·속성·관계를 확정하고 정규화한다. 아직 DBMS에 종속되지 않는다.</li>
+<li><i style="--c:#f4d03f"></i><b>물리</b> 타입·길이·제약·인덱스·파티션까지 정해 실제 저장 구조를 만든다.</li>
+</ul>
+<p>그림 1의 1층에는 &quot;성능&quot;과 &quot;저장 공간&quot;이라는 단어가 붙어 있다. ④는 층을 하나 올라가 3층의 일을 1층 설명에 끼워 넣은 보기다.</p></div></section>
+<section class="sec sec-explain" id="explain"><header class="sec-head"><span class="sec-num">3</span><h2 class="sec-title">단계별 해설 &amp; 함정 포인트<span class="sec-sub">네 단계로 따라가기</span></h2></header><div class="sec-body"><h3 class="md-h">1단계 — 세 단계를 한 문장씩</h3>
+<div class="table-wrap"><table><thead><tr><th>단계</th><th>관점</th><th>하는 일</th><th>산출물</th></tr></thead><tbody><tr><td><strong>개념적 모델링</strong></td><td>사용자·업무</td><td>업무 요건에서 <strong>엔터티와 관계를 처음 도출</strong>, 핵심만 추린다</td><td>개념 ERD (동그라미·선)</td></tr><tr><td><strong>논리적 모델링</strong></td><td>데이터</td><td><strong>식별자·속성·관계를 확정</strong>, 정규화, M:N 해소, PK/FK 결정</td><td>논리 ERD (속성까지 채운 표)</td></tr><tr><td><strong>물리적 모델링</strong></td><td>DBMS</td><td><strong>타입·길이·제약·인덱스·저장 구조</strong> 결정, 성능·공간 고려</td><td>물리 ERD · DDL · 인덱스·파티션 설계</td></tr></tbody></table></div>
+<p>세 단계는 순서가 고정이다. 업무를 모르는 채 테이블부터 만들면 없는 컬럼이 생기고, 논리가 틀린 채 물리 튜닝을 하면 성능 문제를 구조 문제로 착각하게 된다.</p>
+<h3 class="md-h">2단계 — 추상화 수준이라는 축</h3>
+<p>같은 &quot;고객이 상품을 주문한다&quot;가 층마다 다른 언어로 적힌다.</p>
+<div class="table-wrap"><table><thead><tr><th>층</th><th>적히는 모습</th></tr></thead><tbody><tr><td>개념</td><td>고객 —(주문한다)— 상품</td></tr><tr><td>논리</td><td>고객(<strong>고객번호</strong>, 이름, 등급) · 주문(<strong>주문번호</strong>, <em>고객번호</em>, 주문일자) · 주문상세(<strong>주문번호</strong>, <strong>상품번호</strong>, 수량)</td></tr><tr><td>물리</td><td><code class="ic">VARCHAR2(20)</code>, <code class="ic">NUMBER(10)</code>, <code class="ic">NOT NULL</code>, 외래키 제약, 인덱스, 파티션</td></tr></tbody></table></div>
+<p>개념과 논리의 차이는 &quot;속성과 키를 채웠느냐&quot;, 논리와 물리의 차이는 <strong>&quot;DBMS라는 제품을 정했느냐&quot;</strong> 로 요약된다. 아래는 1층에서 만들 수 있는 산출물의 예시다.</p>
+<figure class="code"><div class="code-head"><span class="code-lang">sql</span><button class="code-copy" type="button" data-copy>복사</button></div><pre><code class="lang-sql"><span class="tok-k">CREATE</span> <span class="tok-k">TABLE</span> 주문 (
+  주문번호   NUMBER(<span class="tok-n">12</span>)    <span class="tok-k">NOT</span> <span class="tok-k">NULL</span>,
+  고객번호   VARCHAR2(<span class="tok-n">10</span>)  <span class="tok-k">NOT</span> <span class="tok-k">NULL</span>,
+  주문일자   DATE          <span class="tok-k">DEFAULT</span> <span class="tok-f">SYSDATE</span> <span class="tok-k">NOT</span> <span class="tok-k">NULL</span>,
+  <span class="tok-k">CONSTRAINT</span> PK_주문 <span class="tok-k">PRIMARY</span> <span class="tok-k">KEY</span> (주문번호),
+  <span class="tok-k">CONSTRAINT</span> FK_주문_고객 <span class="tok-k">FOREIGN</span> <span class="tok-k">KEY</span> (고객번호) <span class="tok-k">REFERENCES</span> 고객 (고객번호)
+);
+<span class="tok-k">CREATE</span> <span class="tok-k">INDEX</span> IDX_주문_고객 <span class="tok-k">ON</span> 주문 (고객번호);</code></pre></figure>
+<p><code class="ic">NUMBER(12)</code>라는 길이, <code class="ic">DEFAULT SYSDATE</code>, 외래키 제약, 인덱스 이름까지 — 이 줄들은 모두 물리적 모델링에서 정해진 결과다. 논리 모델에는 &quot;주문번호가 키다&quot;까지만 있고 &quot;숫자 12자리다&quot;는 없다.</p>
+<h3 class="md-h">3단계 — 경계에 놓인 일들</h3>
+<p>단계별로 자주 헷갈리는 작업을 정리하면 다음과 같다.</p>
+<div class="table-wrap"><table><thead><tr><th>작업</th><th>단계</th><th>이유</th></tr></thead><tbody><tr><td>엔터티·관계 최초 도출</td><td><strong>개념</strong></td><td>업무 요건에서 뽑는 첫 그림</td></tr><tr><td>M:N 관계 해소, 교차 엔터티 도출</td><td><strong>논리</strong></td><td>관계를 데이터 구조로 확정하는 일</td></tr><tr><td>식별자 확정, 정규화</td><td><strong>논리</strong></td><td>키와 속성을 다듬는 일</td></tr><tr><td><strong>반정규화(성능을 위한 의도적 중복)</strong></td><td><strong>물리</strong></td><td>조회 성능·저장 구조를 고려해야 판단할 수 있다</td></tr><tr><td>파티셔닝, 인덱스, 테이블스페이스</td><td><strong>물리</strong></td><td>DBMS의 저장 방식에 직접 붙는다</td></tr></tbody></table></div>
+<aside class="callout callout-trap"><div class="callout-label">반정규화는 논리 단계의 일이 아니다</div><div class="callout-body"><p>반정규화는 &quot;정규화를 거꾸로 한다&quot;는 말 때문에 논리 단계로 오해하기 쉽다. 그러나 반정규화는 <strong>성능과 저장 공간을 근거로</strong> 중복을 일부러 허용하는 결정이다. 성능·저장 구조를 다루는 <strong>물리적 모델링</strong>에서 검토한다. 문제에 &quot;성능과 저장 공간을 고려해 반정규화를 검토한다&quot;가 나오면 그것은 물리 단계의 설명이 맞다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">논리 모델도 아직 DBMS에 종속되지 않는다</div><div class="callout-body"><p>&quot;논리니까 DBMS를 정했겠지&quot;라고 넘기면 안 된다. DBMS 종속은 <strong>물리 단계에서 시작</strong>된다. 논리 모델은 정규화와 키 확정까지만 하고, 어떤 제품을 쓰든 같은 모습이어야 한다. Oracle이든 PostgreSQL이든 논리 ERD는 같고, DDL에서만 타입과 문법이 갈린다.</p></div></aside>
+<h3 class="md-h">4단계 — 보기를 하나씩 검산</h3>
+<div class="table-wrap"><table><thead><tr><th>보기</th><th>판정</th><th>근거</th></tr></thead><tbody><tr><td>① 논리 모델을 DBMS가 처리할 수 있는 형태로 변환</td><td>O</td><td>물리적 모델링의 정의 그 자체</td></tr><tr><td>② 타입·길이·제약조건·인덱스·저장 구조 결정</td><td>O</td><td>물리 단계에서 확정하는 항목</td></tr><tr><td>③ 성능·저장 공간을 고려한 파티셔닝·반정규화 검토</td><td>O</td><td>1층의 대표 작업</td></tr><tr><td>④ 업무 요건에서 후보 엔터티와 관계를 처음 도출</td><td><strong>X</strong></td><td>3층(개념)의 일 → <strong>정답</strong></td></tr></tbody></table></div>
+<p>①~③은 모두 &quot;이미 정해진 논리 구조를 DBMS의 저장 문법으로 옮기는&quot; 일이다. ④만 방향이 반대다. 구조를 <strong>처음 만드는</strong> 일이므로 물리 단계가 아니라 개념 단계다.</p>
+<aside class="callout callout-note"><div class="callout-label">순서를 기억하는 한 줄</div><div class="callout-body"><p><strong>&quot;업무는 동그라미, 데이터는 표, DBMS는 격자.&quot;</strong> 동그라미를 그리는 층이 개념, 표를 채우는 층이 논리, 격자와 나무(인덱스)를 세우는 층이 물리다.</p></div></aside></div></section>
+<section class="sec sec-practice" id="practice"><header class="sec-head"><span class="sec-num">4</span><h2 class="sec-title">관련 연습문제<span class="sec-sub">같은 함정, 다른 옷</span></h2></header><div class="sec-body"><p>아래 설명에 해당하는 데이터 모델링 단계는?</p>
+<figure class="code"><div class="code-head"><span class="code-lang">code</span><button class="code-copy" type="button" data-copy>복사</button></div><pre><code class="lang-text">· 식별자를 확정하고 M:N 관계를 해소한다.
+· 정규화를 통해 속성을 상세화한다.
+· 특정 DBMS의 물리적 저장 구조와 성능은 아직 고려하지 않는다.</code></pre></figure>
+<div class="quiz" data-quiz="practice" data-answer="2" data-jump="reveal" data-quiz-id="2"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">개념적 모델링</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">논리적 모델링</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">물리적 모델링</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">반정규화 모델링</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#practice">정답·풀이 보기 <span aria-hidden="true">→</span></a></div></div>
+<div class="reveal"><button class="reveal-btn" type="button" aria-expanded="false"><span class="reveal-label">정답 2번 · 풀이</span><span class="reveal-ico" aria-hidden="true"></span></button><div class="reveal-body" hidden><p><strong>논리적 모델링</strong></p>
+<p>세 문장이 층을 정확히 가리킨다.</p>
+<div class="table-wrap"><table><thead><tr><th>문장</th><th>가리키는 층</th></tr></thead><tbody><tr><td>식별자 확정, M:N 해소</td><td>개념 다음, 물리 이전 → <strong>논리</strong></td></tr><tr><td>정규화로 속성 상세화</td><td><strong>논리</strong></td></tr><tr><td>DBMS 저장 구조·성능은 고려하지 않음</td><td>물리가 아직 아님 → <strong>논리</strong></td></tr></tbody></table></div>
+<p>1번 개념적 모델링은 엔터티와 관계를 도출하는 단계로, 아직 식별자와 속성을 확정하지 않는다. 3번 물리적 모델링이라면 타입·길이·인덱스·파티션이 설명에 반드시 등장해야 한다. 4번 반정규화는 단계 이름이 아니라 물리 단계에서 검토하는 <strong>작업</strong>이다. 보기에 단계처럼 끼어든 이물질이므로 고르면 안 된다.</p>
+<div class="table-wrap"><table><thead><tr><th>단계</th><th>키·정규화</th><th>DBMS 저장 구조</th></tr></thead><tbody><tr><td>개념</td><td>하지 않음</td><td>고려하지 않음</td></tr><tr><td>논리</td><td><strong>확정</strong></td><td>고려하지 않음</td></tr><tr><td>물리</td><td>확정된 것을 전제</td><td><strong>결정</strong></td></tr></tbody></table></div></div></div>
+<aside class="callout callout-note"><div class="callout-label">출처</div><div class="callout-body"><p>63회 SQLD 복원 기출에서 다룬 3단계 데이터 모델링 개념을 재구성한 학습용 문제입니다. 시험 주관 기관의 공식 기출이 아니며, 문장·보기·DDL 예시는 새로 만들었습니다. <code class="ic">CREATE TABLE</code> 문법은 Oracle 기준으로 작성했습니다.</p></div></aside></div></section>
+    <!-- 광고 슬롯 자리(본문 하단) : adsense_client 설정 시 표시 -->
+  </div>
+  <section class="related"><h2>같은 과목 문제</h2><ul class="archive-list"><li><a href="/posts/2026-12-17-identifying-vs-nonidentifying-relationship/"><time datetime="2026-12-17">2026-12-17</time><span class="row-title">부모의 키가 자식의 키 안으로 들어가는가 — 식별자 관계와 비식별자 관계</span></a></li><li><a href="/posts/2026-12-16-partial-dependency-2nf/"><time datetime="2026-12-16">2026-12-16</time><span class="row-title">상품명은 주문이 아니라 상품에 딸려 있다 — 제2정규형과 부분 함수 종속</span></a></li><li><a href="/posts/2026-12-15-join-as-sets/"><time datetime="2026-12-15">2026-12-15</time><span class="row-title">JOIN은 집합이다 — LEFT JOIN이 INNER JOIN이 되는 그 한 줄</span></a></li></ul></section>
+  <nav class="post-nav"><a class="post-nav-item" href="/posts/2026-12-18-hard-skill-soft-skill/"><span class="pn-label">이전 문제</span><span class="pn-title">측정되는 손, 측정하기 어려운 머리 — 하드 스킬과 소프트 스킬</span></a><a class="post-nav-item is-next" href="/posts/2026-12-18-tripwire-file-integrity/"><span class="pn-label">다음 문제</span><span class="pn-title">파일의 지문을 금고에 넣어 둔다 — tripwire와 무결성 점검</span></a><a class="post-nav-item is-home" href="/posts/"><span class="pn-label">목록</span><span class="pn-title">전체 글 보기</span></a></nav>
+</article>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <b>매일 1문제</b>
+      <p>오늘의 한 문제를, 그림으로 이해한다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/posts/">전체 글</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+      <a href="https://github.com/biblePark" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="footer-note">
+    <span>© biblePark · 매일 한 문제씩.</span>
+    <span class="footer-glyph" aria-hidden="true">∫</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+<script src="/assets/js/main.js?v=220e9828" defer></script>
+</body>
+</html>
