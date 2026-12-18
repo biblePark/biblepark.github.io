@@ -149,6 +149,11 @@ void copy_name(const char *src) {
 
 `buf`에 64바이트를 넘겨 쓰면 쓰기는 **낮은 주소에서 높은 주소 방향**으로 이어진다. 고전적인 공격은 RET 자리에 공격자가 고른 주소를 넣어, 함수가 끝나는 순간 그 주소로 점프하게 만든다.
 
+::: formula
+$$\text{RET까지의 거리} = \underbrace{64}_{\text{buf}} + \underbrace{8}_{\text{카나리}} + \underbrace{8}_{\text{저장된 RBP}} = 80\ \text{바이트}$$
+패딩이 없는 x86-64 프레임 기준 — 80바이트를 넘겨 쓰려면 카나리를 지나쳐야 한다.
+:::
+
 ## 2단계 — 카나리의 일생: 프롤로그에서 복사, 에필로그에서 대조
 
 스택 카나리(Stack Canary, Stack Cookie, SSP)는 컴파일러가 함수에 넣어 주는 보호 코드다.

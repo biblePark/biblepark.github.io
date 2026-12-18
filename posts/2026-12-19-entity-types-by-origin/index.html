@@ -151,6 +151,7 @@
   <span class="tok-k">FOREIGN</span> <span class="tok-k">KEY</span> (상품번호) <span class="tok-k">REFERENCES</span> 상품 (상품번호)
 );</code></pre></figure>
 <ul class="md-list"><li><code class="ic">PRIMARY KEY (주문번호, 상품번호)</code> — 두 부모의 키를 합친 것만이 <code class="ic">주문상세</code>의 한 행을 유일하게 가리킨다. 행위 엔터티의 전형이다.</li><li><code class="ic">FOREIGN KEY</code> 두 줄 — 부모가 없으면 자식 행을 넣을 수 없다. SQLite에서 실행해 존재하지 않는 주문번호로 <code class="ic">INSERT</code>하면 <code class="ic">FOREIGN KEY constraint failed</code>로 막히는 것을 확인했다.</li><li>반면 <code class="ic">고객</code>은 <code class="ic">고객번호</code> 하나로 자기 행을 구분하고, 다른 테이블을 참조하지 않는다. 기본 엔터티의 모습이다.</li></ul>
+<div class="formula-box"><p><span class="math-block">\[\text{PK}(\text{주문상세}) \;=\; \text{PK}(\text{주문}) \;\cup\; \text{PK}(\text{상품}) \;=\; \{\text{주문번호},\ \text{상품번호}\}\]</span> 행위 엔터티의 기본키는 부모들의 주식별자를 합친 것이다 — 부모가 둘이라는 말이 키 모양으로 드러난다.</p></div>
 <p>관계의 방향도 함께 본다.</p>
 <div class="table-wrap"><table><thead><tr><th>관계</th><th>예</th><th>누가 부모인가</th></tr></thead><tbody><tr><td>고객 1 : N 주문</td><td>한 고객이 여러 주문</td><td>고객(기본) → 주문(중심)</td></tr><tr><td>주문 1 : N 주문상세</td><td>한 주문에 여러 상품</td><td>주문(중심) → 주문상세(행위)</td></tr><tr><td>상품 1 : N 주문상세</td><td>한 상품이 여러 주문에 등장</td><td>상품(기본) → 주문상세(행위)</td></tr></tbody></table></div>
 <h3 class="md-h">3단계 — 헷갈리는 경계 세 곳</h3>
