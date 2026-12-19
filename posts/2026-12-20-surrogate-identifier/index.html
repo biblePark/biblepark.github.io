@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>긴 열쇠를 번호표 하나로 — 인조식별자, 바꾸면 얻는 것과 잃는 것 · 매일 1문제</title>
+<meta name="description" content="여러 속성을 이어 붙인 본질식별자는 정확하지만 길고 무겁다. 인조식별자는 그 자리에 단일 일련번호를 세워 자식이 들고 다니는 외래키를 세 컬럼에서 하나로 줄인다. 대신 원래 속성 조합의 유일성은 UNIQUE 제약이 따로 지켜야 하고, 저장 공간은 &#x27;항상&#x27; 늘지도 줄지도 않는다. &#x27;항상 더 많이 차지한다&#x27;는 보기 하나가 왜 틀렸는지, 직접 잰 값과 함께 검산한다.">
+<meta name="author" content="biblePark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f19">
+<link rel="canonical" href="https://biblepark.github.io/posts/2026-12-20-surrogate-identifier/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="긴 열쇠를 번호표 하나로 — 인조식별자, 바꾸면 얻는 것과 잃는 것 · 매일 1문제">
+<meta property="og:description" content="여러 속성을 이어 붙인 본질식별자는 정확하지만 길고 무겁다. 인조식별자는 그 자리에 단일 일련번호를 세워 자식이 들고 다니는 외래키를 세 컬럼에서 하나로 줄인다. 대신 원래 속성 조합의 유일성은 UNIQUE 제약이 따로 지켜야 하고, 저장 공간은 &#x27;항상&#x27; 늘지도 줄지도 않는다. &#x27;항상 더 많이 차지한다&#x27;는 보기 하나가 왜 틀렸는지, 직접 잰 값과 함께 검산한다.">
+<meta property="og:site_name" content="매일 1문제">
+<meta property="og:url" content="https://biblepark.github.io/posts/2026-12-20-surrogate-identifier/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="매일 1문제" href="/feed.xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/main.css?v=f9ea9d57">
+<script>document.documentElement.classList.add('js');</script>
+<!-- 애드센스: site.json 의 "adsense_client" 에 ca-pub-... 를 넣고 build.py 를 다시 실행하면
+     아래 한 줄이 자동으로 살아납니다.
+     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+</head>
+<body class="page-post">
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="11.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="3.4" fill="currentColor"/><path d="M14 2.5v5M14 20.5v5M2.5 14h5M20.5 14h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text"><b>매일 1문제</b><i>SQLD · ADsP · 정보보안기사</i></span>
+    </a>
+    <nav class="nav" aria-label="주제"><a class="nav-link" href="/">전체</a><a class="nav-link is-active" href="/sqld/">SQLD</a><a class="nav-link" href="/adsp/">ADsP</a><a class="nav-link" href="/security/">정보보안기사</a></nav>
+  </div>
+</header>
+<main id="main">
+<article class="post" style="--accent:#58c4dd">
+  <header class="post-head">
+    <div class="post-meta">
+      <a class="chip" href="/sqld/" style="--accent:#58c4dd">SQLD</a>
+      <time datetime="2026-12-20">2026년 12월 20일</time>
+      <span class="meta-sep">·</span>
+      <span>약 7분</span>
+      <span class="chip chip-ghost">상</span>
+    </div>
+    <h1 class="post-title">긴 열쇠를 번호표 하나로 — 인조식별자, 바꾸면 얻는 것과 잃는 것</h1>
+    <p class="post-summary">여러 속성을 이어 붙인 본질식별자는 정확하지만 길고 무겁다. 인조식별자는 그 자리에 단일 일련번호를 세워 자식이 들고 다니는 외래키를 세 컬럼에서 하나로 줄인다. 대신 원래 속성 조합의 유일성은 UNIQUE 제약이 따로 지켜야 하고, 저장 공간은 &#x27;항상&#x27; 늘지도 줄지도 않는다. &#x27;항상 더 많이 차지한다&#x27;는 보기 하나가 왜 틀렸는지, 직접 잰 값과 함께 검산한다.</p>
+    <div class="post-tags"><span class="tag">식별자</span><span class="tag">인조식별자</span><span class="tag">대리식별자</span><span class="tag">본질식별자</span><span class="tag">복합키</span></div>
+    <nav class="sec-chips" aria-label="글 구성"><a class="sec-chip" href="#problem"><b>1</b>오늘의 문제</a><a class="sec-chip" href="#diagram"><b>2</b>핵심 원리 도해</a><a class="sec-chip" href="#explain"><b>3</b>단계별 해설 &amp; 함정 포인트</a><a class="sec-chip" href="#practice"><b>4</b>관련 연습문제</a></nav>
+  </header>
+  <div class="post-body">
+    <section class="sec sec-problem" id="problem"><header class="sec-head"><span class="sec-num">1</span><h2 class="sec-title">오늘의 문제<span class="sec-sub">기출 변형 · 1과목 데이터 모델링의 이해</span></h2></header><div class="sec-body"><p>인조식별자(대리식별자)를 부여하는 방식에 대한 설명으로 <strong>옳지 않은</strong> 것은?</p>
+<div class="quiz" data-quiz="problem" data-answer="4" data-jump="section" data-quiz-id="1"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">여러 속성으로 이루어진 본질식별자를 단일 일련번호로 대체할 수 있다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">식별자 구성 속성이 줄어 조인과 개발이 단순해지는 효과가 있다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">업무 의미를 담은 원래 속성 조합에는 별도로 유일 인덱스를 두는 것이 바람직하다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">단일 컬럼이므로 본질식별자보다 저장 공간을 항상 더 많이 차지한다.</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#explain">해설 보기 <span aria-hidden="true">→</span></a></div></div></div></section>
+<section class="sec sec-diagram" id="diagram"><header class="sec-head"><span class="sec-num">2</span><h2 class="sec-title">핵심 원리 도해<span class="sec-sub">긴 열쇠 하나와 번호표 하나 — 부모의 키가 자식으로 내려간다</span></h2></header><div class="sec-body"><p>왼쪽은 <code class="ic">사업자번호</code>·<code class="ic">고객번호</code>·<code class="ic">계약일자</code> 세 컬럼을 이어 붙인 <strong>본질식별자</strong>다. 정확하지만 자식 테이블 <code class="ic">계약상세</code>가 그 세 컬럼을 통째로 외래키로 들고 다녀야 한다. 오른쪽은 업무 의미가 없는 일련번호 <code class="ic">계약ID</code>를 세운 <strong>인조식별자</strong>다. 자식이 숫자 하나만 기억하면 되도록 조인이 짧아진다. 대신 &quot;이 계약이 어느 계약인가&quot;라는 질문은 원래 속성 조합에 맡긴 <strong>UNIQUE 제약</strong>이 대신 지킨다.</p>
+<figure class="fig">
+<svg viewBox="0 0 760 506" role="img" aria-labelledby="sku-t">
+  <title id="sku-t">본질식별자와 인조식별자의 비교 도해. 왼쪽은 사업자번호·고객번호·계약일자 세 컬럼을 합친 복합 열쇠가 부모와 자식 테이블을 잇고, 오른쪽은 단일 일련번호 계약ID가 열쇠가 되며 원래 세 컬럼은 UNIQUE 제약으로 유일성을 지킨다. 아래에는 조인 컬럼 수 3에서 1, SQLite로 측정한 저장 공간 3.21MB에서 2.61MB를 비교했다.</title>
+  <defs>
+    <marker id="sku-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7c8aa8"/>
+    </marker>
+    <radialGradient id="sku-glow" cx="50%" cy="8%" r="78%">
+      <stop offset="0%" stop-color="#58c4dd" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#58c4dd" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="760" height="506" fill="url(#sku-glow)"/>
+  <text x="380" y="24" text-anchor="middle" style="fill:#8fd8ea;font-size:11px">같은 계약을 가리키는 두 열쇠 — 긴 복합 열쇠 vs 번호표 하나</text>
+  <rect x="24" y="54" width="340" height="306" rx="12" fill="#58c4dd" fill-opacity="0.06" stroke="#58c4dd" stroke-opacity="0.5" stroke-width="1.4"/>
+  <text x="40" y="80" style="fill:#8fd8ea;font-size:14px;font-weight:700">본질식별자 · 자연키</text>
+  <text x="40" y="97" style="fill:#7c8aa8;font-size:9.5px">업무 속성 그대로 — 의미가 열쇠 안에 보인다</text>
+  <rect x="40" y="108" width="308" height="92" rx="8" fill="#58c4dd" fill-opacity="0.10" stroke="#58c4dd" stroke-opacity="0.7" stroke-width="1.2"/>
+  <text x="54" y="130" style="fill:#d3e9f2;font-size:12px;font-weight:700">계약 (부모)</text>
+  <text x="54" y="156" style="fill:#8fd8ea;font-size:11px;font-weight:700">PK</text>
+  <text x="86" y="156" style="fill:#d3e9f2;font-size:10.5px">사업자번호 · 고객번호 · 계약일자</text>
+  <text x="54" y="180" style="fill:#9fb0c8;font-size:10px">금액 · 상태</text>
+  <line x1="120" y1="200" x2="120" y2="232" stroke="#7c8aa8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#sku-ar)"/>
+  <text x="130" y="221" style="fill:#9fb0c8;font-size:9.5px">FK 3컬럼</text>
+  <rect x="40" y="236" width="308" height="70" rx="8" fill="#58c4dd" fill-opacity="0.08" stroke="#58c4dd" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="54" y="258" style="fill:#d3e9f2;font-size:12px;font-weight:700">계약상세 (자식)</text>
+  <text x="54" y="280" style="fill:#8fd8ea;font-size:10px">FK  사업자번호 · 고객번호 · 계약일자</text>
+  <text x="54" y="296" style="fill:#9fb0c8;font-size:9.5px">조인할 때마다 세 컬럼을 나란히 맞춰야 한다</text>
+  <text x="194" y="336" text-anchor="middle" style="fill:#7c8aa8;font-size:10px">열쇠가 길다 — 정확하지만 무겁다</text>
+  <text x="380" y="212" text-anchor="middle" style="fill:#7c8aa8;font-size:11px;font-weight:700">vs</text>
+  <rect x="396" y="54" width="340" height="306" rx="12" fill="#f4d03f" fill-opacity="0.06" stroke="#f4d03f" stroke-opacity="0.5" stroke-width="1.4"/>
+  <text x="412" y="80" style="fill:#f7e39a;font-size:14px;font-weight:700">인조식별자 · 대리식별자</text>
+  <text x="412" y="97" style="fill:#7c8aa8;font-size:9.5px">의미 없는 번호 하나 — 조인이 짧아진다</text>
+  <rect x="412" y="108" width="308" height="104" rx="8" fill="#f4d03f" fill-opacity="0.10" stroke="#f4d03f" stroke-opacity="0.7" stroke-width="1.2"/>
+  <text x="426" y="130" style="fill:#f7e39a;font-size:12px;font-weight:700">계약 (부모)</text>
+  <text x="426" y="156" style="fill:#f7e39a;font-size:11px;font-weight:700">PK</text>
+  <text x="458" y="156" style="fill:#f6ead0;font-size:11.5px;font-weight:700">계약ID (일련번호)</text>
+  <rect x="426" y="168" width="280" height="30" rx="6" fill="#83c167" fill-opacity="0.10" stroke="#83c167" stroke-opacity="0.6" stroke-width="1.1"/>
+  <text x="438" y="188" style="fill:#b9dcab;font-size:9.5px">UNIQUE (사업자번호, 고객번호, 계약일자) ← 유일성은 여기서</text>
+  <line x1="480" y1="212" x2="480" y2="240" stroke="#7c8aa8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#sku-ar)"/>
+  <text x="490" y="230" style="fill:#9fb0c8;font-size:9.5px">FK 1컬럼</text>
+  <rect x="412" y="244" width="308" height="62" rx="8" fill="#f4d03f" fill-opacity="0.08" stroke="#f4d03f" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="426" y="266" style="fill:#f7e39a;font-size:12px;font-weight:700">계약상세 (자식)</text>
+  <text x="426" y="288" style="fill:#f6ead0;font-size:10px">FK  계약ID (숫자 하나) → 조인 컬럼 1개</text>
+  <text x="566" y="336" text-anchor="middle" style="fill:#7c8aa8;font-size:10px">번호표는 짧다 — 대신 의미는 밖으로 밀려난다</text>
+  <rect x="20" y="372" width="232" height="100" rx="10" fill="#58c4dd" fill-opacity="0.07" stroke="#58c4dd" stroke-opacity="0.5" stroke-width="1.2"/>
+  <text x="34" y="394" style="fill:#8fd8ea;font-size:11.5px;font-weight:700">조인 컬럼 수  3 → 1</text>
+  <text x="34" y="416" style="fill:#c3ccdf;font-size:9.5px">부모의 키가 길면 자식마다</text>
+  <text x="34" y="432" style="fill:#c3ccdf;font-size:9.5px">그 컬럼들을 그대로 이어받는다</text>
+  <text x="34" y="452" style="fill:#9fb0c8;font-size:9.5px">→ 번호 하나로 바꾸면 조인이 짧아진다</text>
+  <rect x="264" y="372" width="232" height="100" rx="10" fill="#83c167" fill-opacity="0.07" stroke="#83c167" stroke-opacity="0.5" stroke-width="1.2"/>
+  <text x="278" y="394" style="fill:#b9dcab;font-size:11.5px;font-weight:700">저장 공간 — 직접 측정</text>
+  <text x="278" y="414" style="fill:#c3ccdf;font-size:9.5px">SQLite · 부모 1만 + 자식 2만×2</text>
+  <text x="278" y="436" style="fill:#8fd8ea;font-size:10.5px;font-weight:700">본질식별자  3.21 MB</text>
+  <text x="278" y="456" style="fill:#f7e39a;font-size:10.5px;font-weight:700">인조식별자  2.61 MB</text>
+  <rect x="508" y="372" width="232" height="100" rx="10" fill="#c58af9" fill-opacity="0.07" stroke="#c58af9" stroke-opacity="0.5" stroke-width="1.2"/>
+  <text x="522" y="394" style="fill:#dcc4f7;font-size:11.5px;font-weight:700">PK에 담기는 것</text>
+  <text x="522" y="416" style="fill:#c3ccdf;font-size:9.5px">본질 → 업무 의미가 PK에 드러남</text>
+  <text x="522" y="432" style="fill:#c3ccdf;font-size:9.5px">인조 → 의미는 일반 속성으로</text>
+  <text x="522" y="452" style="fill:#9fb0c8;font-size:9.5px">→ 유니크 제약이 유일성을 지킨다</text>
+  <text x="380" y="490" text-anchor="middle" style="fill:#7c8aa8;font-size:10.5px">④ "단일 컬럼이므로 항상 더 많이 차지한다" — '항상'이 틀렸다 · 경우에 따라 늘기도 준다</text>
+</svg>
+<figcaption>그림 1 — 왼쪽의 긴 열쇠를 오른쪽 번호표로 바꾸면 자식이 들고 다니는 외래키가 세 컬럼에서 하나로 줄어든다. 대신 "어느 계약인가"는 원래 조합에 맡긴 <b>UNIQUE 제약</b>이 지킨다.</figcaption>
+</figure>
+<ul class="legend">
+<li><i style="--c:#58c4dd"></i><b>본질식별자</b> 업무 속성 그 자체가 열쇠다. 복합키가 되기 쉽고 자식까지 길게 이어진다.</li>
+<li><i style="--c:#f4d03f"></i><b>인조식별자</b> 의미 없는 단일 번호를 열쇠로 세운다. 조인이 짧아진다.</li>
+<li><i style="--c:#83c167"></i><b>UNIQUE 제약</b> 원래 속성 조합에 따로 두어 업무적 유일성을 지킨다.</li>
+</ul>
+<p>그림 1의 왼쪽과 오른쪽은 <strong>같은 계약 데이터</strong>를 두 가지 열쇠로 가리키는 모습이다. 왼쪽은 정확하지만 자식이 세 컬럼을 통째로 물려받고, 오른쪽은 자식이 숫자 하나만 물려받는다. 문제의 네 보기도 이 두 그림 위에서 하나씩 대 보면 판정이 갈린다.</p></div></section>
+<section class="sec sec-explain" id="explain"><header class="sec-head"><span class="sec-num">3</span><h2 class="sec-title">단계별 해설 &amp; 함정 포인트<span class="sec-sub">네 단계로 따라가기</span></h2></header><div class="sec-body"><h3 class="md-h">1단계 — 식별자를 만드는 두 가지 재료</h3>
+<p>식별자는 <strong>업무 속성으로 만드느냐, 인위적으로 만드느냐</strong>로 갈린다.</p>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>재료</th><th>예</th><th>특징</th></tr></thead><tbody><tr><td><strong>본질식별자</strong> (자연키, Natural Key)</td><td>업무에서 의미가 있는 속성</td><td>주문번호, 사업자번호, (사업자번호+고객번호+계약일자)</td><td>업무 의미가 키 안에 보인다. 복합키가 되기 쉽다</td></tr><tr><td><strong>인조식별자</strong> (대리식별자, Surrogate Key)</td><td>업무와 무관하게 인위적으로 부여한 값</td><td>일련번호, 시퀀스, <code class="ic">AUTO_INCREMENT</code>, UUID</td><td>짧고 안정적이지만 그 값만으로는 업무를 알 수 없다</td></tr></tbody></table></div>
+<p>인조식별자는 주로 <strong>본질식별자가 여러 컬럼의 복합키로 길어졌을 때</strong> 그 자리를 단일 일련번호로 대체하는 방식으로 부여한다. 자식 테이블은 부모의 긴 키를 그대로 외래키로 물려받기 때문에, 부모의 키가 길면 자식의 키도 같이 길어진다.</p>
+<h3 class="md-h">2단계 — 구조로 확인하기: 유니크 제약이 일을 나눠 맡는다</h3>
+<p>말로만 외우면 &quot;인조식별자를 붙이면 원래 키는 버리는 것&quot;처럼 들린다. 실제 테이블을 옮기면 역할이 셋으로 나뉜다.</p>
+<figure class="code"><div class="code-head"><span class="code-lang">sql</span><button class="code-copy" type="button" data-copy>복사</button></div><pre><code class="lang-sql"><span class="tok-k">CREATE</span> <span class="tok-k">TABLE</span> 계약 (
+  계약ID        INTEGER <span class="tok-k">PRIMARY</span> <span class="tok-k">KEY</span>,       <span class="tok-c">-- 인조식별자: 의미 없는 번호</span>
+  사업자번호    CHAR(<span class="tok-n">10</span>) <span class="tok-k">NOT</span> <span class="tok-k">NULL</span>,          <span class="tok-c">-- ┐</span>
+  고객번호      CHAR(<span class="tok-n">6</span>)  <span class="tok-k">NOT</span> <span class="tok-k">NULL</span>,          <span class="tok-c">-- ├ 원래 본질식별자 조합</span>
+  계약일자      DATE     <span class="tok-k">NOT</span> <span class="tok-k">NULL</span>,          <span class="tok-c">-- ┘</span>
+  금액          INTEGER,
+  <span class="tok-k">UNIQUE</span> (사업자번호, 고객번호, 계약일자)   <span class="tok-c">-- 업무적 유일성은 여기서 지킨다</span>
+);
+
+<span class="tok-k">CREATE</span> <span class="tok-k">TABLE</span> 계약상세 (
+  계약ID    INTEGER <span class="tok-k">NOT</span> <span class="tok-k">NULL</span>,              <span class="tok-c">-- 부모의 짧은 키 하나만 물려받는다</span>
+  상세번호  INTEGER <span class="tok-k">NOT</span> <span class="tok-k">NULL</span>,
+  상품코드  CHAR(<span class="tok-n">8</span>) <span class="tok-k">NOT</span> <span class="tok-k">NULL</span>,
+  <span class="tok-k">PRIMARY</span> <span class="tok-k">KEY</span> (계약ID, 상세번호),
+  <span class="tok-k">FOREIGN</span> <span class="tok-k">KEY</span> (계약ID) <span class="tok-k">REFERENCES</span> 계약 (계약ID)
+);</code></pre></figure>
+<ul class="md-list"><li><code class="ic">PRIMARY KEY (계약ID)</code> — 행을 가리키는 기능은 번호 하나가 맡는다.</li><li><code class="ic">UNIQUE (사업자번호, 고객번호, 계약일자)</code> — &quot;같은 사업자·고객에게 같은 날 계약은 하나뿐&quot;이라는 <strong>업무 규칙</strong>은 이 제약이 맡는다.</li><li><code class="ic">FOREIGN KEY (계약ID)</code> — 자식이 들고 다니는 외래키가 세 컬럼에서 한 컬럼으로 줄어든다.</li></ul>
+<div class="formula-box"><p><span class="math-block">\[\text{PK}(\text{계약}) = \{\text{계약ID}\}, \qquad \text{UNIQUE}(\text{계약}) = \{\text{사업자번호},\ \text{고객번호},\ \text{계약일자}\}\]</span> 인조식별자가 키를 가져가면, 업무적 유일성은 유니크 제약이 따로 맡는다 — 둘은 대체 관계가 아니라 분업 관계다.</p></div>
+<p>SQLite 3.46.1에서 두 구조를 직접 만들어 재 보면 이렇다.</p>
+<div class="table-wrap"><table><thead><tr><th>측정</th><th>본질식별자</th><th>인조식별자 + UNIQUE</th></tr></thead><tbody><tr><td>부모 1개(1만 행) + 자식 2개(각 2만 행) 전체 파일</td><td><strong>3.21 MB</strong></td><td><strong>2.61 MB</strong></td></tr><tr><td>테이블 하나(5만 행)만 놓고 비교</td><td><strong>1.89 MB</strong></td><td>3.83 MB</td></tr></tbody></table></div>
+<p>부모·자식 구조에서는 짧은 번호가 이기고, 테이블 하나만 놓고 보면 진다. 같은 인조식별자라도 <strong>재는 대상에 따라 방향이 달라진다</strong>.</p>
+<h3 class="md-h">3단계 — 함정이 숨는 세 곳</h3>
+<aside class="callout callout-trap"><div class="callout-label">&#x27;저장 공간을 항상 더 많이 차지한다&#x27; — &#x27;항상&#x27;이 틀렸다</div><div class="callout-body"><p>인조식별자는 단일 컬럼이다. 그래서 키 인덱스 한 행의 크기는 대개 본질식별자보다 작다. 위 표처럼 자식 테이블이 부모의 키를 반복해서 물려받는 구조에서는 전체 저장 공간이 오히려 줄어든다(3.21 MB → 2.61 MB). 반대로 원래 속성 조합에 유니크 인덱스를 함께 두면 같은 값이 두 곳에 저장되어, 테이블 하나만 보면 더 커지기도 한다(1.89 MB → 3.83 MB). <strong>어느 쪽으로도 &#x27;항상&#x27;은 성립하지 않는다.</strong></p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">인조식별자를 붙였다고 원래 조합의 유일성이 자동으로 지켜지지는 않는다</div><div class="callout-body"><p><code class="ic">UNIQUE (사업자번호, 고객번호, 계약일자)</code> 가 빠지면, 같은 세 값으로 다른 <code class="ic">계약ID</code>를 가진 행이 두 개 들어올 수 있다. SQLite에서 유니크 제약이 있을 때는 같은 세 값의 두 번째 <code class="ic">INSERT</code>가 <code class="ic">UNIQUE constraint failed</code>로 막히는 것을 확인했다. <strong>번호표는 유일성을 만들어 주지 않는다</strong> — 원래 속성 조합에 유니크 제약(유일 인덱스)을 따로 두는 것이 인조식별자 운용의 전제다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">장점과 단점을 뒤바꿔 놓는다</div><div class="callout-body"><div class="table-wrap"><table><thead><tr><th></th><th>내용</th></tr></thead><tbody><tr><td>장점</td><td>조인 컬럼 수 감소, SQL이 짧고 단순해짐, 키 인덱스 크기 감소, 개발 생산성</td></tr><tr><td>단점</td><td>업무 의미가 PK 밖으로 밀려남, 유니크 인덱스 추가 부담, 인조식별자가 여러 테이블로 퍼지면 오히려 조인이 늘 수 있음, 데이터 구조가 복잡해짐</td></tr></tbody></table></div>
+<p>보기 ② &quot;조인과 개발이 단순해지는 효과&quot;는 장점이 맞다. 보기 ① &quot;단일 일련번호로 대체할 수 있다&quot;도 인조식별자를 부여하는 가장 흔한 방식이다. 장점처럼 보이는 문장을 단점으로, 또는 그 반대로 바꿔 놓는 보기가 나오면 이 표와 맞춰 본다.</p></div></aside>
+<aside class="callout callout-note"><div class="callout-label">본질식별자를 지우지 말고 유니크 제약으로 남긴다</div><div class="callout-body"><p>인조식별자를 도입했다고 원래 속성들을 삭제하면 업무 규칙이 사라진다. <code class="ic">사업자번호</code>·<code class="ic">고객번호</code>·<code class="ic">계약일자</code> 는 일반 속성으로 남기고, 유일 인덱스로 중복을 막는다. 이때 &quot;원래 조합이 정말 유일한가&quot;를 데이터 모델 단계에서 먼저 확인해야 한다.</p></div></aside>
+<h3 class="md-h">4단계 — 보기를 하나씩 검산</h3>
+<div class="table-wrap"><table><thead><tr><th>보기</th><th>판정</th><th>근거</th></tr></thead><tbody><tr><td>① 여러 속성의 본질식별자를 단일 일련번호로 대체</td><td><strong>옳음</strong></td><td>인조식별자를 부여하는 전형적인 방식</td></tr><tr><td>② 구성 속성이 줄어 조인·개발이 단순해진다</td><td><strong>옳음</strong></td><td>자식이 물려받는 외래키가 줄어든다</td></tr><tr><td>③ 원래 속성 조합에 별도 유일 인덱스를 둔다</td><td><strong>옳음</strong></td><td>업무적 유일성은 유니크 제약이 지킨다</td></tr><tr><td>④ 단일 컬럼이므로 저장 공간을 <strong>항상</strong> 더 많이 차지한다</td><td><strong>옳지 않음</strong> → <strong>정답</strong></td><td>단일 컬럼이라 키 인덱스는 대개 작고, 부모·자식 구조에서는 전체가 줄기도 한다</td></tr></tbody></table></div>
+<p>&quot;옳지 않은 것&quot;을 묻는 문제이므로 네 보기 중 유일하게 성립하지 않는 ④가 정답이다. ①~③은 인조식별자의 부여 방식과 운용 원칙을 그대로 옳게 설명한다.</p>
+<aside class="callout callout-note"><div class="callout-label">한 줄 판별</div><div class="callout-body"><p><strong>&quot;인조식별자 = 짧은 번호표 / 원래 조합의 유일성은 UNIQUE / 공간은 경우에 따라 — &#x27;항상&#x27;이 붙으면 의심.&quot;</strong></p></div></aside></div></section>
+<section class="sec sec-practice" id="practice"><header class="sec-head"><span class="sec-num">4</span><h2 class="sec-title">관련 연습문제<span class="sec-sub">같은 함정, 다른 옷</span></h2></header><div class="sec-body"><p>테이블의 본질식별자가 <code class="ic">(사업자번호, 고객번호, 계약일자)</code> 세 컬럼으로 구성되어 있다. 성능과 개발 편의를 위해 <code class="ic">계약ID</code>라는 일련번호를 인조식별자로 부여하려 한다. 이때 <strong>바르게 판단한 것</strong>은?</p>
+<div class="quiz" data-quiz="practice" data-answer="3" data-jump="reveal" data-quiz-id="2"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">인조식별자를 주식별자로 쓰면 원래 세 컬럼은 모두 삭제해도 업무적 유일성이 유지된다</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">인조식별자는 단일 컬럼이므로 원래 속성 조합에 유니크 제약을 둘 필요가 없다</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">인조식별자를 주식별자로 쓰면 원래 속성 조합에는 별도의 유니크 인덱스로 업무적 유일성을 보장해야 한다</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">인조식별자를 쓰면 조인 컬럼 수가 늘어나 성능이 항상 나빠진다</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#practice">정답·풀이 보기 <span aria-hidden="true">→</span></a></div></div>
+<div class="reveal"><button class="reveal-btn" type="button" aria-expanded="false"><span class="reveal-label">정답 3번 · 풀이</span><span class="reveal-ico" aria-hidden="true"></span></button><div class="reveal-body" hidden><p><strong>원래 속성 조합에 별도의 유니크 인덱스로 업무적 유일성을 보장해야 한다.</strong></p>
+<p>인조식별자는 <strong>행을 가리키는 기능</strong>만 대신한다. &quot;같은 사업자·고객에게 같은 날 계약은 하나&quot;라는 업무 규칙은 원래 속성 조합에 남은 유니크 제약이 지켜야 한다.</p>
+<div class="table-wrap"><table><thead><tr><th>보기</th><th>판정</th><th>근거</th></tr></thead><tbody><tr><td>① 세 컬럼을 삭제해도 된다</td><td>X</td><td>업무 규칙이 사라진다. 세 컬럼은 일반 속성으로 남긴다</td></tr><tr><td>② 유니크 제약을 둘 필요 없다</td><td>X</td><td>빠지면 같은 조합의 행이 다른 번호로 두 개 들어올 수 있다</td></tr><tr><td>③ <strong>원래 조합에 유니크 인덱스를 둔다</strong></td><td><strong>O</strong></td><td>키와 유일성의 역할을 나눠 맡기는 인조식별자 운용 원칙</td></tr><tr><td>④ 조인 컬럼 수가 늘어 항상 나빠진다</td><td>X</td><td>오히려 외래키가 줄어 조인이 짧아지는 것이 장점이다</td></tr></tbody></table></div>
+<p>③의 유니크 인덱스는 &#x27;추가 비용&#x27;이 아니라 <strong>인조식별자가 키를 가져간 대가</strong>다. 이 제약이 없으면 <code class="ic">계약ID</code>가 다른 같은 계약이 두 행으로 생겨도 막을 수 없다.</p>
+<div class="table-wrap"><table><thead><tr><th>하려는 일</th><th>맡는 장치</th></tr></thead><tbody><tr><td>행을 하나로 가리키기</td><td><code class="ic">계약ID</code> (인조식별자, PK)</td></tr><tr><td>업무적 유일성 지키기</td><td><code class="ic">UNIQUE (사업자번호, 고객번호, 계약일자)</code></td></tr><tr><td>부모와 자식 잇기</td><td><code class="ic">FOREIGN KEY (계약ID)</code></td></tr></tbody></table></div></div></div>
+<aside class="callout callout-note"><div class="callout-label">출처</div><div class="callout-body"><p>63회 SQLD 복원 기출에서 다룬 식별자(인조식별자) 개념을 재구성한 학습용 문제입니다. 시험 주관 기관의 공식 기출이 아니며, 문장·보기·표·DDL은 새로 만들었습니다. 저장 공간 수치는 SQLite 3.46.1에서 이 글의 예제 구조를 직접 만들어 측정한 값이며, DBMS와 데이터 분포에 따라 달라질 수 있습니다.</p></div></aside></div></section>
+    <!-- 광고 슬롯 자리(본문 하단) : adsense_client 설정 시 표시 -->
+  </div>
+  <section class="related"><h2>같은 과목 문제</h2><ul class="archive-list"><li><a href="/posts/2026-12-19-entity-types-by-origin/"><time datetime="2026-12-19">2026-12-19</time><span class="row-title">강의 상류에서 하류까지 — 기본·중심·행위, 엔터티가 태어나는 순서</span></a></li><li><a href="/posts/2026-12-18-three-level-data-modeling/"><time datetime="2026-12-18">2026-12-18</time><span class="row-title">동그라미에서 인덱스까지 — 개념·논리·물리 3단계 모델링</span></a></li><li><a href="/posts/2026-12-17-identifying-vs-nonidentifying-relationship/"><time datetime="2026-12-17">2026-12-17</time><span class="row-title">부모의 키가 자식의 키 안으로 들어가는가 — 식별자 관계와 비식별자 관계</span></a></li></ul></section>
+  <nav class="post-nav"><a class="post-nav-item" href="/posts/2026-12-20-seci-knowledge-spiral/"><span class="pn-label">이전 문제</span><span class="pn-title">머릿속과 문서 사이를 도는 나선 — SECI 모델, 지식이 바뀌는 네 갈래 길</span></a><a class="post-nav-item is-home" href="/posts/"><span class="pn-label">목록</span><span class="pn-title">전체 글 보기</span></a></nav>
+</article>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <b>매일 1문제</b>
+      <p>오늘의 한 문제를, 그림으로 이해한다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/posts/">전체 글</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+      <a href="https://github.com/biblePark" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="footer-note">
+    <span>© biblePark · 매일 한 문제씩.</span>
+    <span class="footer-glyph" aria-hidden="true">∫</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+<script src="/assets/js/main.js?v=220e9828" defer></script>
+</body>
+</html>

@@ -7,6 +7,30 @@
   <language>ko</language>
   <atom:link href="https://biblepark.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>긴 열쇠를 번호표 하나로 — 인조식별자, 바꾸면 얻는 것과 잃는 것</title>
+    <link>https://biblepark.github.io/posts/2026-12-20-surrogate-identifier/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-20-surrogate-identifier/</guid>
+    <pubDate>Sun, 20 Dec 2026 00:00:00 +0900</pubDate>
+    <category>SQLD</category>
+    <description>여러 속성을 이어 붙인 본질식별자는 정확하지만 길고 무겁다. 인조식별자는 그 자리에 단일 일련번호를 세워 자식이 들고 다니는 외래키를 세 컬럼에서 하나로 줄인다. 대신 원래 속성 조합의 유일성은 UNIQUE 제약이 따로 지켜야 하고, 저장 공간은 &#x27;항상&#x27; 늘지도 줄지도 않는다. &#x27;항상 더 많이 차지한다&#x27;는 보기 하나가 왜 틀렸는지, 직접 잰 값과 함께 검산한다.</description>
+  </item>
+  <item>
+    <title>머릿속과 문서 사이를 도는 나선 — SECI 모델, 지식이 바뀌는 네 갈래 길</title>
+    <link>https://biblepark.github.io/posts/2026-12-20-seci-knowledge-spiral/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-20-seci-knowledge-spiral/</guid>
+    <pubDate>Sun, 20 Dec 2026 00:00:00 +0900</pubDate>
+    <category>ADsP</category>
+    <description>지식은 머릿속에만 있는 암묵지와 문서·언어로 꺼낸 형식지, 두 종류다. 이 둘 사이를 오가는 전환이 SECI 모델이다. 사회화는 암묵지에서 암묵지로(경험의 공유), 외면화는 암묵지를 언어로 꺼내 형식지로, 결합화는 형식지들을 합쳐 새 형식지로, 내면화는 형식지를 다시 개인의 암묵지로 체화한다. 내면화를 &#x27;다른 조직에 그대로 전달만 하는 것&#x27;으로 써 놓은 보기가 왜 틀렸는지, 화살표의 출발점과 도착점으로 검산한다.</description>
+  </item>
+  <item>
+    <title>패스워드의 수명을 한 줄로 그린다 — chage 옵션 다섯 글자와 /etc/shadow의 칸</title>
+    <link>https://biblepark.github.io/posts/2026-12-20-chage-password-aging/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-20-chage-password-aging/</guid>
+    <pubDate>Sun, 20 Dec 2026 00:00:00 +0900</pubDate>
+    <category>정보보안기사</category>
+    <description>리눅스에서 패스워드의 최소·최대 사용 기간, 만료 전 경고, 만료 후 유예, 계정 만료일을 다루는 명령이 chage다. &#x27;최대 사용 기간&#x27;은 -M(MAX days). 비슷하게 생긴 -m·-W·-I·-E·-d가 수명 타임라인의 어느 지점을 가리키는지, 그 값이 /etc/shadow의 어느 칸에 들어가는지 한 줄 위에 올려 놓고 정리한다.</description>
+  </item>
+  <item>
     <title>복귀 주소 앞의 파수꾼 — 스택 카나리, 넘쳐 오는 버퍼를 어떻게 잡는가</title>
     <link>https://biblepark.github.io/posts/2026-12-19-stack-canary-return-address/</link>
     <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-19-stack-canary-return-address/</guid>
