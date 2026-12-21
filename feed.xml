@@ -7,6 +7,30 @@
   <language>ko</language>
   <atom:link href="https://biblepark.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>문장으로 온 데이터, 숫자로 온 데이터 — 정성적 데이터와 정량적 데이터</title>
+    <link>https://biblepark.github.io/posts/2026-12-22-qualitative-vs-quantitative-data/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-22-qualitative-vs-quantitative-data/</guid>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 +0900</pubDate>
+    <category>ADsP</category>
+    <description>같은 데이터라도 어떤 모습으로 오느냐에 따라 두 갈래로 나뉜다. 언어·문자로 오면 정성적 데이터 — 비정형 비중이 높고 주관적 해석이 개입될 수 있다. 수치·도형으로 오면 정량적 데이터 — 정형이 많고 계량·통계 분석이 가능하다. 두 유형을 한 장의 도해로 나란히 놓고, 서로의 정의를 바꿔 놓는 보기와 &#x27;항상·반드시&#x27; 같은 절대어 함정을 검산한다.</description>
+  </item>
+  <item>
+    <title>열쇠에 빈칸은 없다 — 주식별자의 네 가지 특징과 존재성(Not Null)</title>
+    <link>https://biblepark.github.io/posts/2026-12-22-primary-identifier-traits/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-22-primary-identifier-traits/</guid>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 +0900</pubDate>
+    <category>SQLD</category>
+    <description>주식별자는 엔터티의 행을 가리키는 열쇠다. 열쇠가 갖춰야 할 특징은 유일성·최소성·불변성·존재성(Not Null) 넷이다. &#x27;NULL 값을 가질 수 없고 반드시 값이 존재해야 한다&#x27;는 문장이 왜 존재성을 가리키는지, 네 관문을 세운 도해와 PRIMARY KEY = UNIQUE + NOT NULL 제약으로 검산한다.</description>
+  </item>
+  <item>
+    <title>계정을 만들 때 읽는 규칙 상자 — /etc/login.defs와 계정 파일 네 형제</title>
+    <link>https://biblepark.github.io/posts/2026-12-22-login-defs-account-policy/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-22-login-defs-account-policy/</guid>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 +0900</pubDate>
+    <category>정보보안기사</category>
+    <description>리눅스에서 UID 범위나 패스워드 사용 기간 같은 &#x27;계정 생성 기본 정책&#x27;이 모여 있는 파일은 /etc/login.defs다. /etc/passwd는 계정 정보, /etc/shadow는 패스워드 해시와 만료 정보, /etc/group은 그룹 정보를 담는 파일이라 역할이 다르다. useradd가 login.defs를 읽어 새 계정의 기본값을 채우는 흐름을 도해로 따라가고, 네 파일의 칸과 적용 시점을 비교한다.</description>
+  </item>
+  <item>
     <title>4755의 맨 앞 4는 어디에 붙나 — 네 글자 권한을 표기 문자열로 해부</title>
     <link>https://biblepark.github.io/posts/2026-12-21-permission-4755-setuid/</link>
     <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-21-permission-4755-setuid/</guid>
@@ -141,30 +165,6 @@
     <pubDate>Wed, 16 Dec 2026 00:00:00 +0900</pubDate>
     <category>SQLD</category>
     <description>복합 식별자 (주문번호, 상품코드)를 가진 표에서 상품명은 주문번호를 필요로 하지 않는다. 키의 일부만으로 성립하는 화살표, 곧 부분 함수 종속을 눈으로 확인하고, 제2정규형이 요구하는 &#x27;완전 함수 종속&#x27;을 네 단계 판정 절차로 바꾼다. 분해한 뒤 정보가 사라지지 않는 조건까지 본다.</description>
-  </item>
-  <item>
-    <title>TB 다음이 PB, 그다음은? — 데이터 크기 단위를 3자리 눈금으로</title>
-    <link>https://biblepark.github.io/posts/2026-12-16-data-size-units/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-16-data-size-units/</guid>
-    <pubDate>Wed, 16 Dec 2026 00:00:00 +0900</pubDate>
-    <category>ADsP</category>
-    <description>KB부터 YB까지 여덟 단위는 이름을 외우는 문제가 아니라 지수를 세는 문제다. 한 칸이 1,000배인 눈금 위에 단위를 세우면 TB·PB·EB·ZB의 순서가 저절로 정해진다. 알파벳 순서에 속는 함정과, 1,000과 1,024가 갈라지는 자리까지 정리한다.</description>
-  </item>
-  <item>
-    <title>umask 027이 남기는 640 — 빼기가 아니라 지우기</title>
-    <link>https://biblepark.github.io/posts/2026-12-15-umask-bits/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-15-umask-bits/</guid>
-    <pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
-    <category>정보보안기사</category>
-    <description>새 파일의 권한은 666에서 umask를 &#x27;빼서&#x27; 정해지지 않는다. 비트를 지워서 정해진다. 666과 027로 640이 나오는 과정을 비트 아홉 칸으로 펼치고, 파일과 디렉터리가 왜 다른 출발점을 쓰는지까지 본다.</description>
-  </item>
-  <item>
-    <title>JOIN은 집합이다 — LEFT JOIN이 INNER JOIN이 되는 그 한 줄</title>
-    <link>https://biblepark.github.io/posts/2026-12-15-join-as-sets/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-15-join-as-sets/</guid>
-    <pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
-    <category>SQLD</category>
-    <description>LEFT OUTER JOIN에 WHERE 조건을 하나 붙였을 뿐인데 결과 행이 사라진다. 두 테이블을 집합으로 놓고 보면 그 이유가 한 번에 보인다. 조인 네 가지를 벤다이어그램으로 다시 그리고, NULL과 COUNT가 만드는 함정까지 짚는다.</description>
   </item>
 </channel>
 </rss>

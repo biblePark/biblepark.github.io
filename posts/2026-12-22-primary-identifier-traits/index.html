@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>열쇠에 빈칸은 없다 — 주식별자의 네 가지 특징과 존재성(Not Null) · 매일 1문제</title>
+<meta name="description" content="주식별자는 엔터티의 행을 가리키는 열쇠다. 열쇠가 갖춰야 할 특징은 유일성·최소성·불변성·존재성(Not Null) 넷이다. &#x27;NULL 값을 가질 수 없고 반드시 값이 존재해야 한다&#x27;는 문장이 왜 존재성을 가리키는지, 네 관문을 세운 도해와 PRIMARY KEY = UNIQUE + NOT NULL 제약으로 검산한다.">
+<meta name="author" content="biblePark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f19">
+<link rel="canonical" href="https://biblepark.github.io/posts/2026-12-22-primary-identifier-traits/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="열쇠에 빈칸은 없다 — 주식별자의 네 가지 특징과 존재성(Not Null) · 매일 1문제">
+<meta property="og:description" content="주식별자는 엔터티의 행을 가리키는 열쇠다. 열쇠가 갖춰야 할 특징은 유일성·최소성·불변성·존재성(Not Null) 넷이다. &#x27;NULL 값을 가질 수 없고 반드시 값이 존재해야 한다&#x27;는 문장이 왜 존재성을 가리키는지, 네 관문을 세운 도해와 PRIMARY KEY = UNIQUE + NOT NULL 제약으로 검산한다.">
+<meta property="og:site_name" content="매일 1문제">
+<meta property="og:url" content="https://biblepark.github.io/posts/2026-12-22-primary-identifier-traits/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="매일 1문제" href="/feed.xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/main.css?v=f9ea9d57">
+<script>document.documentElement.classList.add('js');</script>
+<!-- 애드센스: site.json 의 "adsense_client" 에 ca-pub-... 를 넣고 build.py 를 다시 실행하면
+     아래 한 줄이 자동으로 살아납니다.
+     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+</head>
+<body class="page-post">
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="11.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="3.4" fill="currentColor"/><path d="M14 2.5v5M14 20.5v5M2.5 14h5M20.5 14h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text"><b>매일 1문제</b><i>SQLD · ADsP · 정보보안기사</i></span>
+    </a>
+    <nav class="nav" aria-label="주제"><a class="nav-link" href="/">전체</a><a class="nav-link is-active" href="/sqld/">SQLD</a><a class="nav-link" href="/adsp/">ADsP</a><a class="nav-link" href="/security/">정보보안기사</a></nav>
+  </div>
+</header>
+<main id="main">
+<article class="post" style="--accent:#58c4dd">
+  <header class="post-head">
+    <div class="post-meta">
+      <a class="chip" href="/sqld/" style="--accent:#58c4dd">SQLD</a>
+      <time datetime="2026-12-22">2026년 12월 22일</time>
+      <span class="meta-sep">·</span>
+      <span>약 7분</span>
+      <span class="chip chip-ghost">하</span>
+    </div>
+    <h1 class="post-title">열쇠에 빈칸은 없다 — 주식별자의 네 가지 특징과 존재성(Not Null)</h1>
+    <p class="post-summary">주식별자는 엔터티의 행을 가리키는 열쇠다. 열쇠가 갖춰야 할 특징은 유일성·최소성·불변성·존재성(Not Null) 넷이다. &#x27;NULL 값을 가질 수 없고 반드시 값이 존재해야 한다&#x27;는 문장이 왜 존재성을 가리키는지, 네 관문을 세운 도해와 PRIMARY KEY = UNIQUE + NOT NULL 제약으로 검산한다.</p>
+    <div class="post-tags"><span class="tag">주식별자</span><span class="tag">기본키</span><span class="tag">존재성</span><span class="tag">유일성</span><span class="tag">최소성</span><span class="tag">불변성</span><span class="tag">NOT NULL</span></div>
+    <nav class="sec-chips" aria-label="글 구성"><a class="sec-chip" href="#problem"><b>1</b>오늘의 문제</a><a class="sec-chip" href="#diagram"><b>2</b>핵심 원리 도해</a><a class="sec-chip" href="#explain"><b>3</b>단계별 해설 &amp; 함정 포인트</a><a class="sec-chip" href="#practice"><b>4</b>관련 연습문제</a></nav>
+  </header>
+  <div class="post-body">
+    <section class="sec sec-problem" id="problem"><header class="sec-head"><span class="sec-num">1</span><h2 class="sec-title">오늘의 문제<span class="sec-sub">기출 변형 · 1과목 데이터 모델링의 이해</span></h2></header><div class="sec-body"><p>주식별자를 구성하는 속성은 NULL 값을 가질 수 없고, 반드시 값이 존재해야 한다. 주식별자의 이러한 특징을 무엇이라 하는가?</p>
+<div class="quiz" data-quiz="problem" data-answer="2" data-jump="section" data-quiz-id="1"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">유일성</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">존재성(Not Null)</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">최소성</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">불변성</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#explain">해설 보기 <span aria-hidden="true">→</span></a></div></div></div></section>
+<section class="sec sec-diagram" id="diagram"><header class="sec-head"><span class="sec-num">2</span><h2 class="sec-title">핵심 원리 도해<span class="sec-sub">네 개의 관문 — 빈칸이 있는 열쇠는 존재성에서 막힌다</span></h2></header><div class="sec-body"><p>주식별자는 엔터티의 행 하나하나를 가리키는 <strong>열쇠</strong>다. 열쇠로 쓰이려면 네 가지를 갖춰야 한다. 같은 값을 다른 행에 다시 쓸 수 없고(<strong>유일성</strong>), 구분에 꼭 필요한 속성만 남겨야 하고(<strong>최소성</strong>), 한 번 정한 값은 잘 바뀌지 않아야 하며(<strong>불변성</strong>), 값이 비어 있으면 안 된다(<strong>존재성</strong>). 왼쪽 회원 테이블의 주식별자 열 <code class="ic">회원번호</code> 에 <code class="ic">NULL</code> 이 든 새 행이 들어오려다 막히는 자리가 바로 네 번째 관문, <strong>존재성</strong>이다.</p>
+<figure class="fig">
+<svg viewBox="0 0 760 470" role="img" aria-labelledby="pkc-t">
+  <title id="pkc-t">주식별자의 네 가지 특징 도해. 왼쪽 회원 테이블의 주식별자 열 회원번호에 NULL을 가진 새 행이 들어오려다 거부되고, 오른쪽 네 장의 특징 카드 중 존재성(Not Null) 카드가 강조되어 있다. 정답은 보기 2번 존재성이다.</title>
+  <defs>
+    <marker id="pkc-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7c8aa8"/>
+    </marker>
+    <marker id="pkc-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#fc6255"/>
+    </marker>
+    <radialGradient id="pkc-glow" cx="50%" cy="6%" r="80%">
+      <stop offset="0%" stop-color="#58c4dd" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#58c4dd" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="760" height="470" fill="url(#pkc-glow)"/>
+  <text x="380" y="24" text-anchor="middle" style="fill:#8fd8ea;font-size:11px">주식별자의 네 가지 특징 — NULL이 들어온 행은 '존재성'이라는 관문에서 막힌다</text>
+  <rect x="20" y="44" width="310" height="200" rx="10" fill="#7c8aa8" fill-opacity="0.05" stroke="#7c8aa8" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="34" y="66" style="fill:#c3ccdf;font-size:11px;font-weight:700">회원 테이블 — 회원번호가 주식별자</text>
+  <rect x="34" y="76" width="282" height="30" rx="5" fill="#58c4dd" fill-opacity="0.12" stroke="#58c4dd" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="120" y="95" text-anchor="middle" style="fill:#8fd8ea;font-size:10.5px;font-weight:700">회원번호 (PK)</text>
+  <text x="250" y="95" text-anchor="middle" style="fill:#c3ccdf;font-size:10.5px;font-weight:700">이름</text>
+  <line x1="34" y1="136" x2="316" y2="136" stroke="#7c8aa8" stroke-opacity="0.3" stroke-width="1"/>
+  <line x1="34" y1="166" x2="316" y2="166" stroke="#7c8aa8" stroke-opacity="0.3" stroke-width="1"/>
+  <line x1="34" y1="196" x2="316" y2="196" stroke="#7c8aa8" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="120" y="126" text-anchor="middle" style="fill:#d3e9f2;font-size:12px;font-family:ui-monospace,monospace">M01</text>
+  <text x="250" y="126" text-anchor="middle" style="fill:#c3ccdf;font-size:11px">김</text>
+  <text x="120" y="156" text-anchor="middle" style="fill:#d3e9f2;font-size:12px;font-family:ui-monospace,monospace">M02</text>
+  <text x="250" y="156" text-anchor="middle" style="fill:#c3ccdf;font-size:11px">이</text>
+  <text x="120" y="186" text-anchor="middle" style="fill:#d3e9f2;font-size:12px;font-family:ui-monospace,monospace">M03</text>
+  <text x="250" y="186" text-anchor="middle" style="fill:#c3ccdf;font-size:11px">박</text>
+  <rect x="38" y="199" width="274" height="30" rx="4" fill="#fc6255" fill-opacity="0.08" stroke="#fc6255" stroke-opacity="0.65" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="120" y="219" text-anchor="middle" style="fill:#ff9b91;font-size:12px;font-weight:700;font-family:ui-monospace,monospace">NULL</text>
+  <text x="250" y="219" text-anchor="middle" style="fill:#ff9b91;font-size:11px">정</text>
+  <rect x="34" y="272" width="282" height="50" rx="8" fill="#fc6255" fill-opacity="0.06" stroke="#fc6255" stroke-opacity="0.5" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="46" y="292" style="fill:#ff9b91;font-size:9.5px;font-weight:700">새 행: (회원번호 = NULL, 이름 = '정')</text>
+  <text x="46" y="309" style="fill:#c3ccdf;font-size:9px">회원번호가 비어 어느 행인지 가리킬 수 없다</text>
+  <line x1="175" y1="272" x2="175" y2="238" stroke="#fc6255" stroke-width="1.6" marker-end="url(#pkc-arr)"/>
+  <line x1="188" y1="250" x2="200" y2="262" stroke="#fc6255" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="200" y1="250" x2="188" y2="262" stroke="#fc6255" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="206" y="261" style="fill:#ff9b91;font-size:10px;font-weight:700">거부</text>
+  <text x="34" y="340" style="fill:#ff9b91;font-size:10px;font-weight:700">→ 주식별자 속성은 NULL 값을 가질 수 없다</text>
+  <rect x="350" y="44" width="390" height="64" rx="9" fill="#58c4dd" fill-opacity="0.06" stroke="#58c4dd" stroke-opacity="0.5" stroke-width="1.2"/>
+  <rect x="350" y="44" width="5" height="64" rx="2" fill="#58c4dd"/>
+  <text x="366" y="66" style="fill:#8fd8ea;font-size:12px;font-weight:700">유일성</text>
+  <text x="366" y="84" style="fill:#c3ccdf;font-size:9.5px">하나의 키 값은 한 행만 가리킨다 — 같은 값 둘이면 ✕</text>
+  <rect x="634" y="54" width="38" height="22" rx="4" fill="#58c4dd" fill-opacity="0.12" stroke="#58c4dd" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="653" y="69" text-anchor="middle" style="fill:#8fd8ea;font-size:9.5px;font-family:ui-monospace,monospace">M01</text>
+  <text x="682" y="70" text-anchor="middle" style="fill:#fc6255;font-size:12px;font-weight:700">✕</text>
+  <rect x="692" y="54" width="38" height="22" rx="4" fill="#58c4dd" fill-opacity="0.12" stroke="#58c4dd" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="711" y="69" text-anchor="middle" style="fill:#8fd8ea;font-size:9.5px;font-family:ui-monospace,monospace">M01</text>
+  <rect x="350" y="116" width="390" height="64" rx="9" fill="#f4d03f" fill-opacity="0.06" stroke="#f4d03f" stroke-opacity="0.5" stroke-width="1.2"/>
+  <rect x="350" y="116" width="5" height="64" rx="2" fill="#f4d03f"/>
+  <text x="366" y="138" style="fill:#f7e39a;font-size:12px;font-weight:700">최소성</text>
+  <text x="366" y="154" style="fill:#c3ccdf;font-size:9.5px">유일성을 지키는 데 꼭 필요한 속성만 남긴다</text>
+  <text x="366" y="169" style="fill:#9fb0c8;font-size:9px">(주문번호, 주문일자)에서 주문번호만으로 구분되면 일자는 뺀다</text>
+  <rect x="350" y="188" width="390" height="64" rx="9" fill="#c58af9" fill-opacity="0.06" stroke="#c58af9" stroke-opacity="0.5" stroke-width="1.2"/>
+  <rect x="350" y="188" width="5" height="64" rx="2" fill="#c58af9"/>
+  <text x="366" y="210" style="fill:#dcc4f7;font-size:12px;font-weight:700">불변성</text>
+  <text x="366" y="226" style="fill:#c3ccdf;font-size:9.5px">한 번 지정한 값은 잘 바뀌지 않는다 — 바뀌면 자식 외래키까지 연쇄 변경</text>
+  <text x="366" y="241" style="fill:#9fb0c8;font-size:9px">그래서 휴대폰 번호보다 회원번호 같은 값을 고른다</text>
+  <rect x="350" y="260" width="390" height="88" rx="9" fill="#fc6255" fill-opacity="0.09" stroke="#fc6255" stroke-opacity="0.75" stroke-width="1.5"/>
+  <rect x="350" y="260" width="5" height="88" rx="2" fill="#fc6255"/>
+  <text x="366" y="283" style="fill:#ff9b91;font-size:12.5px;font-weight:700">존재성 (Not Null)</text>
+  <text x="366" y="301" style="fill:#d3e9f2;font-size:9.5px">주식별자를 구성하는 속성은 NULL 값을 가질 수 없고,</text>
+  <text x="366" y="316" style="fill:#d3e9f2;font-size:9.5px">반드시 값이 존재해야 한다</text>
+  <text x="366" y="337" style="fill:#9fb0c8;font-size:9px">SQL에서는 NOT NULL 제약이 이 관문을 지킨다</text>
+  <rect x="646" y="270" width="82" height="24" rx="12" fill="#fc6255" fill-opacity="0.18" stroke="#fc6255" stroke-opacity="0.7" stroke-width="1.2"/>
+  <text x="687" y="286" text-anchor="middle" style="fill:#ff9b91;font-size:11px;font-weight:700">정답 ②</text>
+  <rect x="20" y="360" width="720" height="62" rx="10" fill="#58c4dd" fill-opacity="0.06" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="36" y="382" style="fill:#8fd8ea;font-size:11px;font-weight:700">정답 ② 존재성(Not Null) — 'NULL 값을 가질 수 없고 반드시 값이 존재해야 한다'</text>
+  <text x="36" y="400" style="fill:#c3ccdf;font-size:9.5px">PRIMARY KEY = UNIQUE(유일성) + NOT NULL(존재성) · 최소성·불변성은 키를 고르는 설계 규칙</text>
+  <text x="36" y="415" style="fill:#9fb0c8;font-size:9px">유일성은 '중복 금지', 존재성은 'NULL 금지' — 두 말을 서로 바꿔 놓은 보기가 가장 흔한 함정</text>
+  <text x="380" y="448" text-anchor="middle" style="fill:#7c8aa8;font-size:10.5px">보기 ① 유일성 ✕ · ② 존재성(Not Null) O · ③ 최소성 ✕ · ④ 불변성 ✕</text>
+</svg>
+<figcaption>그림 1 — 왼쪽 새 행은 주식별자 값이 <code>NULL</code> 이라 네 번째 관문 <b>존재성(Not Null)</b> 에서 막힌다. 오른쪽 카드 넷이 주식별자의 네 가지 특징이다.</figcaption>
+</figure>
+<ul class="legend">
+<li><i style="--c:#58c4dd"></i><b>유일성</b> 하나의 주식별자 값은 하나의 인스턴스만 가리킨다 — 같은 값이 두 행에 나올 수 없다.</li>
+<li><i style="--c:#f4d03f"></i><b>최소성</b> 유일성을 만족하는 데 꼭 필요한 속성만으로 구성한다.</li>
+<li><i style="--c:#c58af9"></i><b>불변성</b> 한 번 지정된 주식별자의 값은 자주 바뀌지 않는다.</li>
+<li><i style="--c:#fc6255"></i><b>존재성(Not Null)</b> 주식별자를 구성하는 속성은 NULL 값을 가질 수 없다.</li>
+</ul>
+<p>그림 1의 왼쪽에서 <code class="ic">NULL</code> 이 든 새 행은 테이블 문 앞에서 거부된다. &quot;값이 비어 있으면 어느 행인지 가리킬 수 없다&quot;는 것이 존재성의 이유다. 오른쪽 카드 중 <strong>존재성 (Not Null)</strong> 카드에 붉은 테두리가 들어온 것도 같은 이유다. 문제의 문장 &quot;NULL 값을 가질 수 없고 반드시 값이 존재해야 한다&quot;는 이 카드의 정의를 그대로 옮긴 것이다.</p></div></section>
+<section class="sec sec-explain" id="explain"><header class="sec-head"><span class="sec-num">3</span><h2 class="sec-title">단계별 해설 &amp; 함정 포인트<span class="sec-sub">네 단계로 따라가기</span></h2></header><div class="sec-body"><h3 class="md-h">1단계 — 주식별자는 엔터티의 행을 가리키는 대표 열쇠다</h3>
+<p>주식별자(Primary Identifier)는 엔터티의 각 인스턴스를 다른 인스턴스와 구분하기 위해 지정한 <strong>대표 식별자</strong>다. 모델링에서 주식별자로 고른 속성은 물리 테이블에서 <strong>기본키(Primary Key)</strong> 가 된다. 후보가 여럿이면 그중 하나를 주식별자(기본키)로 고르고, 나머지는 대체키가 된다. 다른 엔터티가 이 값을 참조하면 외래키가 된다.</p>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>관계</th><th>회원·주문 예</th></tr></thead><tbody><tr><td>후보키</td><td>행을 유일하게 구분할 수 있는 속성(조합) 모두</td><td>회원번호, 이메일</td></tr><tr><td><strong>주식별자 = 기본키</strong></td><td>후보키 중 대표로 고른 하나</td><td><strong>회원번호</strong></td></tr><tr><td>대체키</td><td>주식별자로 고르지 않은 나머지 후보키</td><td>이메일</td></tr><tr><td>외래키</td><td>다른 엔터티의 주식별자를 참조하는 속성</td><td>주문.회원번호</td></tr></tbody></table></div>
+<p>주식별자가 갖춰야 할 특징은 네 가지다.</p>
+<div class="table-wrap"><table><thead><tr><th>특징</th><th>묻는 것</th><th>위반한 예</th></tr></thead><tbody><tr><td><strong>유일성</strong></td><td>같은 값이 두 행에 나오지 않는가</td><td>회원번호 <code class="ic">M01</code> 을 두 행에 넣는다</td></tr><tr><td><strong>최소성</strong></td><td>유일성을 지키는 최소한의 속성인가</td><td><code class="ic">(주문번호, 주문일자)</code> — 주문번호만으로 충분하다</td></tr><tr><td><strong>불변성</strong></td><td>한 번 정한 값이 잘 바뀌지 않는가</td><td>키를 휴대폰번호로 정했는데 번호가 바뀐다</td></tr><tr><td><strong>존재성(Not Null)</strong></td><td>값이 비어 있지 않은가</td><td>회원번호가 <code class="ic">NULL</code> 인 행</td></tr></tbody></table></div>
+<h3 class="md-h">2단계 — 존재성은 &quot;열쇠에 빈칸이 없다&quot;는 약속이다</h3>
+<p>문제의 문장을 다시 읽어 보자. <strong>&quot;주식별자를 구성하는 속성은 NULL 값을 가질 수 없고, 반드시 값이 존재해야 한다.&quot;</strong> 이 문장은 값이 <strong>비어 있지 않아야 한다</strong>는 조건 하나만 말하고 있다. 바로 존재성이다.</p>
+<p>존재성이 왜 필요할까. 주식별자는 &quot;이 행이 다른 행과 다르다&quot;를 증명하는 값이다. 그 값이 <code class="ic">NULL</code>, 즉 &quot;모름&quot;이면 비교 자체가 불가능하다. <code class="ic">NULL = NULL</code> 은 참이 아니라 <code class="ic">UNKNOWN</code> 이므로, 두 행의 키가 둘 다 <code class="ic">NULL</code> 이어도 같은 행인지 다른 행인지 판정할 수 없다. 그래서 주식별자는 비어 있으면 안 된다.</p>
+<div class="formula-box"><p><span class="math-block">\[\text{PRIMARY KEY} \;\equiv\; \text{UNIQUE} \;\land\; \text{NOT NULL}\]</span> <strong>유일성</strong>은 &quot;같은 값이 두 행에 없다&quot;를, <strong>존재성</strong>은 &quot;값이 비어 있지 않다&quot;를 지킨다. 표준 SQL에서 기본키는 이 두 제약을 함께 건다. Oracle에서는 기본키 열에 <code class="ic">NULL</code> 을 넣으면 <code class="ic">ORA-01400: cannot insert NULL</code> 오류가 난다.</p></div>
+<figure class="code"><div class="code-head"><span class="code-lang">sql</span><button class="code-copy" type="button" data-copy>복사</button></div><pre><code class="lang-sql"><span class="tok-k">CREATE</span> <span class="tok-k">TABLE</span> 회원 (
+    회원번호  CHAR(<span class="tok-n">4</span>)  <span class="tok-k">PRIMARY</span> <span class="tok-k">KEY</span>,   <span class="tok-c">-- UNIQUE + NOT NULL</span>
+    이름      VARCHAR2(<span class="tok-n">20</span>) <span class="tok-k">NOT</span> <span class="tok-k">NULL</span>
+);
+
+<span class="tok-k">INSERT</span> <span class="tok-k">INTO</span> 회원 <span class="tok-k">VALUES</span> (<span class="tok-k">NULL</span>, <span class="tok-s">&#x27;정&#x27;</span>);  <span class="tok-c">-- ORA-01400: cannot insert NULL</span></code></pre></figure>
+<p><code class="ic">UNIQUE</code> 제약만 걸었을 때는 이야기가 다르다. Oracle은 <code class="ic">UNIQUE</code> 열에 <code class="ic">NULL</code> 을 여러 행 허용한다. &quot;중복 금지&quot;와 &quot;빈칸 금지&quot;가 다른 조건이라는 점이 여기서 드러난다. 주식별자는 둘 다 지켜야 하므로 기본키(PK)에는 두 조건이 함께 붙는다.</p>
+<h3 class="md-h">3단계 — 함정이 숨는 세 곳</h3>
+<aside class="callout callout-trap"><div class="callout-label">유일성과 존재성을 서로 바꿔 놓는다</div><div class="callout-body"><p>가장 흔한 함정이다. <strong>유일성</strong>은 &quot;하나의 주식별자 값은 하나의 인스턴스에만 존재한다&quot; — <strong>중복 금지</strong>다. <strong>존재성</strong>은 &quot;NULL 값을 가질 수 없다&quot; — <strong>빈칸 금지</strong>다. &quot;NULL 금지&quot;라는 말이 어느 쪽 설명인지 헷갈리지 않는다. <code class="ic">NULL</code> 은 &quot;같은 값이 두 번 나왔다&quot;가 아니라 &quot;값이 없다&quot;이므로 존재성 쪽이다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">최소성은 &quot;속성이 하나&quot;라는 뜻이 아니다</div><div class="callout-body"><p>최소성은 주식별자를 구성하는 속성의 수가 <strong>유일성을 만족하는 최소</strong>라는 뜻이다. 복합 키 <code class="ic">(고객번호, 상품번호, 주문일자)</code> 도 셋을 다 봐야 주문이 구분된다면 최소성을 만족한다. 반대로 주문번호 하나만으로 주문이 구분되는데 <code class="ic">주문일자</code> 를 끼워 넣었다면 그 키는 최소성을 어겼다. &quot;하나면 최소&quot;가 아니라 <strong>&quot;어느 하나를 빼면 유일성이 깨질 만큼만&quot;</strong> 이다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">불변성은 &quot;값을 바꿀 수 없다&quot;는 법이 아니다</div><div class="callout-body"><p>불변성은 주식별자의 값이 <strong>자주 변하지 않는다</strong>는 설계 원칙이다. 값을 바꿔야 하면 그 값을 참조하는 모든 자식 테이블의 외래키가 따라 바뀐다(연쇄 변경). 그래서 휴대폰번호·이메일처럼 바뀔 수 있는 값보다 회원번호·제품코드처럼 잘 변하지 않는 값을 고른다. &quot;바꾸면 안 된다&quot;가 아니라 &quot;바꾸지 않아도 되게 고른다&quot;로 기억한다.</p></div></aside>
+<aside class="callout callout-note"><div class="callout-label">유일성은 있다, 존재성은? — NULL을 넣으면 유일성까지 무너지나</div><div class="callout-body"><p>Oracle·MySQL·PostgreSQL 같은 DBMS에서는 기본키 열에 <code class="ic">NULL</code> 이 아예 들어가지 못하므로 존재성 위반이 먼저 막힌다. 어떤 DBMS(SQLite의 <code class="ic">TEXT PRIMARY KEY</code> 등)는 기본키 열의 <code class="ic">NULL</code> 을 예외적으로 허용하지만, 관계형 모델과 시험 기준(Oracle)의 기본키는 항상 <code class="ic">UNIQUE + NOT NULL</code> 이다.</p></div></aside>
+<h3 class="md-h">4단계 — 보기를 하나씩 검산</h3>
+<div class="table-wrap"><table><thead><tr><th>보기</th><th>핵심 문구</th><th>판정</th><th>근거</th></tr></thead><tbody><tr><td>① 유일성</td><td>같은 값이 두 행에 나오지 않는다</td><td><strong>X</strong></td><td>&quot;중복 금지&quot; — NULL과는 다른 조건</td></tr><tr><td>② <strong>존재성(Not Null)</strong></td><td>NULL 값을 가질 수 없고 반드시 값이 존재한다</td><td><strong>O</strong> → <strong>정답</strong></td><td>문장이 정의를 그대로 옮겼다</td></tr><tr><td>③ 최소성</td><td>유일성을 지키는 최소 속성 수</td><td><strong>X</strong></td><td>속성 수를 줄이는 규칙</td></tr><tr><td>④ 불변성</td><td>한 번 정한 값이 잘 바뀌지 않는다</td><td><strong>X</strong></td><td>값의 변경 가능성에 대한 규칙</td></tr></tbody></table></div>
+<p>네 보기 가운데 &quot;NULL&quot;이라는 단어가 들어간 문장과 짝이 맞는 것은 <strong>② 존재성(Not Null)</strong> 하나다. 정답은 ②.</p>
+<aside class="callout callout-note"><div class="callout-label">한 줄 판별</div><div class="callout-body"><p><strong>&quot;유일성 = 중복 없음 · 최소성 = 꼭 필요한 만큼만 · 불변성 = 잘 안 바뀜 · 존재성 = NULL 없음.&quot;</strong></p></div></aside></div></section>
+<section class="sec sec-practice" id="practice"><header class="sec-head"><span class="sec-num">4</span><h2 class="sec-title">관련 연습문제<span class="sec-sub">같은 함정, 다른 옷</span></h2></header><div class="sec-body"><p>온라인 서점이 주문 테이블의 주식별자를 <code class="ic">(주문일자, 주문번호)</code> 로 정했다. 그런데 <code class="ic">주문번호</code> 하나만으로도 주문을 유일하게 구분할 수 있었다. 이 설계가 어긴 주식별자의 특징은?</p>
+<div class="quiz" data-quiz="practice" data-answer="3" data-jump="reveal" data-quiz-id="2"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">유일성</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">불변성</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">최소성</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">존재성</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#practice">정답·풀이 보기 <span aria-hidden="true">→</span></a></div></div>
+<div class="reveal"><button class="reveal-btn" type="button" aria-expanded="false"><span class="reveal-label">정답 3번 · 풀이</span><span class="reveal-ico" aria-hidden="true"></span></button><div class="reveal-body" hidden><p><strong>최소성</strong> — 주문번호 하나만으로 충분한데 주문일자를 끼워 넣어 속성을 더 얹었다.</p>
+<p><code class="ic">(주문일자, 주문번호)</code> 는 값이 겹치지 않으므로 <strong>유일성</strong>은 지킨다. <code class="ic">NULL</code> 이 없다면 <strong>존재성</strong>도 지키고, 주문번호가 잘 바뀌지 않는다면 <strong>불변성</strong>도 문제없다. 깨진 곳은 <strong>최소성</strong>이다. &quot;어느 하나를 빼면 유일성이 깨질 만큼만&quot;이라는 기준에서 <code class="ic">주문일자</code> 가 남는 속성이기 때문이다.</p>
+<div class="table-wrap"><table><thead><tr><th>보기</th><th>판정</th><th>근거</th></tr></thead><tbody><tr><td>① 유일성</td><td>X</td><td>두 값의 조합으로 주문이 겹치지 않는다</td></tr><tr><td>② 불변성</td><td>X</td><td>값이 자주 바뀐다는 이야기가 없다</td></tr><tr><td>③ <strong>최소성</strong></td><td><strong>O</strong></td><td>주문번호만으로 구분되는데 주문일자를 더 얹어 최소가 아니다</td></tr><tr><td>④ 존재성</td><td>X</td><td>키 값이 NULL이라는 이야기가 없다</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>설계</th><th>최소성</th><th>이유</th></tr></thead><tbody><tr><td><code class="ic">(주문번호)</code></td><td>O</td><td>주문을 구분하는 최소 속성</td></tr><tr><td><code class="ic">(주문일자, 주문번호)</code></td><td><strong>X</strong></td><td><code class="ic">주문일자</code> 를 빼도 <code class="ic">주문번호</code> 만으로 유일</td></tr><tr><td><code class="ic">(고객번호, 상품번호, 주문일자)</code> 셋 다 필요</td><td>O</td><td>하나라도 빼면 같은 조합이 반복될 수 있음</td></tr></tbody></table></div>
+<p>&quot;주문번호 하나만으로 구분된다&quot;는 문장이 보이면, 남는 속성이 끼어 있다는 뜻이므로 <strong>최소성</strong>을 먼저 떠올린다.</p>
+<aside class="callout callout-note"><div class="callout-label">함께 보기</div><div class="callout-body"><ul class="md-list"><li><a href="/posts/2026-12-20-surrogate-identifier/">「긴 열쇠를 번호표 하나로 — 인조식별자, 바꾸면 얻는 것과 잃는 것」</a> — 복합 주식별자를 짧은 번호표로 바꿀 때의 장단점</li><li><a href="/posts/2026-12-17-identifying-vs-nonidentifying-relationship/">「부모의 키가 자식의 키 안으로 들어가는가 — 식별자 관계와 비식별자 관계」</a> — 주식별자가 외래키로 넘어가는 방식</li></ul></div></aside>
+<aside class="callout callout-note"><div class="callout-label">출처</div><div class="callout-body"><p>63회 SQLD 복원 기출에서 다룬 주식별자의 특징(유일성·최소성·불변성·존재성) 개념을 재구성한 학습용 문제입니다. 시험 주관 기관의 공식 기출이 아니며, 문장·보기·표·도해는 새로 만들었습니다.</p></div></aside></div></div></div></section>
+    <!-- 광고 슬롯 자리(본문 하단) : adsense_client 설정 시 표시 -->
+  </div>
+  <section class="related"><h2>같은 과목 문제</h2><ul class="archive-list"><li><a href="/posts/2026-12-21-modeling-three-perspectives/"><time datetime="2026-12-21">2026-12-21</time><span class="row-title">같은 업무, 세 개의 렌즈 — 데이터·프로세스·상관 관점</span></a></li><li><a href="/posts/2026-12-20-surrogate-identifier/"><time datetime="2026-12-20">2026-12-20</time><span class="row-title">긴 열쇠를 번호표 하나로 — 인조식별자, 바꾸면 얻는 것과 잃는 것</span></a></li><li><a href="/posts/2026-12-19-entity-types-by-origin/"><time datetime="2026-12-19">2026-12-19</time><span class="row-title">강의 상류에서 하류까지 — 기본·중심·행위, 엔터티가 태어나는 순서</span></a></li></ul></section>
+  <nav class="post-nav"><a class="post-nav-item" href="/posts/2026-12-22-login-defs-account-policy/"><span class="pn-label">이전 문제</span><span class="pn-title">계정을 만들 때 읽는 규칙 상자 — /etc/login.defs와 계정 파일 네 형제</span></a><a class="post-nav-item is-next" href="/posts/2026-12-22-qualitative-vs-quantitative-data/"><span class="pn-label">다음 문제</span><span class="pn-title">문장으로 온 데이터, 숫자로 온 데이터 — 정성적 데이터와 정량적 데이터</span></a><a class="post-nav-item is-home" href="/posts/"><span class="pn-label">목록</span><span class="pn-title">전체 글 보기</span></a></nav>
+</article>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <b>매일 1문제</b>
+      <p>오늘의 한 문제를, 그림으로 이해한다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/posts/">전체 글</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+      <a href="https://github.com/biblePark" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="footer-note">
+    <span>© biblePark · 매일 한 문제씩.</span>
+    <span class="footer-glyph" aria-hidden="true">∫</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+<script src="/assets/js/main.js?v=220e9828" defer></script>
+</body>
+</html>

@@ -54,13 +54,13 @@
     <h1 class="hero-title">오늘의 한 문제를,<br><span class="grad">그림으로 이해한다.</span></h1>
     <p class="hero-lede">SQLD·ADsP·정보보안기사 자격증 공부를 매일 한 문제씩, 3Blue1Brown 스타일의 도해와 함께 정리하는 기록.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="/posts/2026-12-21-permission-4755-setuid/">최신 글 읽기 <span aria-hidden="true">→</span></a>
+      <a class="btn btn-primary" href="/posts/2026-12-22-qualitative-vs-quantitative-data/">최신 글 읽기 <span aria-hidden="true">→</span></a>
       <a class="btn btn-ghost" href="/posts/">전체 글 보기</a>
     </div>
     <dl class="hero-stats">
-      <div><dt>정리한 문제</dt><dd>21</dd></div>
+      <div><dt>정리한 문제</dt><dd>24</dd></div>
       <div><dt>다루는 과목</dt><dd>3</dd></div>
-      <div><dt>업데이트</dt><dd>2026-12-21</dd></div>
+      <div><dt>업데이트</dt><dd>2026-12-22</dd></div>
     </dl>
   </div>
 </section>
@@ -68,9 +68,52 @@
   <section class="lane">
   <div class="lane-head">
     <h2>최신 문제</h2>
-    <a class="lane-more" href="/posts/2026-12-21-permission-4755-setuid/">2026년 12월 21일 <span aria-hidden="true">→</span></a>
+    <a class="lane-more" href="/posts/2026-12-22-qualitative-vs-quantitative-data/">2026년 12월 22일 <span aria-hidden="true">→</span></a>
   </div>
-  <a class="card is-featured" href="/posts/2026-12-21-permission-4755-setuid/" style="--accent:#fc6255">
+  <a class="card is-featured" href="/posts/2026-12-22-qualitative-vs-quantitative-data/" style="--accent:#f4d03f">
+  <div class="card-top">
+    <span class="chip" style="--accent:#f4d03f">ADsP</span>
+    <time datetime="2026-12-22">2026-12-22</time>
+    <span class="chip chip-ghost">중</span>
+  </div>
+  <h3 class="card-title">문장으로 온 데이터, 숫자로 온 데이터 — 정성적 데이터와 정량적 데이터</h3>
+  <p class="card-summary">같은 데이터라도 어떤 모습으로 오느냐에 따라 두 갈래로 나뉜다. 언어·문자로 오면 정성적 데이터 — 비정형 비중이 높고 주관적 해석이 개입될 수 있다. 수치·도형으로 오면 정량적 데이터 — 정형이 많고 계량·통계 분석이 가능하다. 두 유형을 한 장의 도해로 나란히 놓고, 서로의 정의를 바꿔 놓는 보기와 &#x27;항상·반드시&#x27; 같은 절대어 함정을 검산한다.</p>
+  <div class="card-bottom">
+    <div class="card-tags"><span class="tag">정성적 데이터</span><span class="tag">정량적 데이터</span><span class="tag">정형</span></div>
+    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+  </div>
+</a>
+</section>
+  <section class="lane">
+  <div class="lane-head">
+    <h2>지난 문제</h2>
+    <a class="lane-more" href="/posts/">전체 글 <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="card-grid"><a class="card" href="/posts/2026-12-22-primary-identifier-traits/" style="--accent:#58c4dd">
+  <div class="card-top">
+    <span class="chip" style="--accent:#58c4dd">SQLD</span>
+    <time datetime="2026-12-22">2026-12-22</time>
+    <span class="chip chip-ghost">하</span>
+  </div>
+  <h3 class="card-title">열쇠에 빈칸은 없다 — 주식별자의 네 가지 특징과 존재성(Not Null)</h3>
+  <p class="card-summary">주식별자는 엔터티의 행을 가리키는 열쇠다. 열쇠가 갖춰야 할 특징은 유일성·최소성·불변성·존재성(Not Null) 넷이다. &#x27;NULL 값을 가질 수 없고 반드시 값이 존재해야 한다&#x27;는 문장이 왜 존재성을 가리키는지, 네 관문을 세운 도해와 PRIMARY KEY = UNIQUE + NOT NULL 제약으로 검산한다.</p>
+  <div class="card-bottom">
+    <div class="card-tags"><span class="tag">주식별자</span><span class="tag">기본키</span><span class="tag">존재성</span></div>
+    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+  </div>
+</a><a class="card" href="/posts/2026-12-22-login-defs-account-policy/" style="--accent:#fc6255">
+  <div class="card-top">
+    <span class="chip" style="--accent:#fc6255">정보보안기사</span>
+    <time datetime="2026-12-22">2026-12-22</time>
+    <span class="chip chip-ghost">중</span>
+  </div>
+  <h3 class="card-title">계정을 만들 때 읽는 규칙 상자 — /etc/login.defs와 계정 파일 네 형제</h3>
+  <p class="card-summary">리눅스에서 UID 범위나 패스워드 사용 기간 같은 &#x27;계정 생성 기본 정책&#x27;이 모여 있는 파일은 /etc/login.defs다. /etc/passwd는 계정 정보, /etc/shadow는 패스워드 해시와 만료 정보, /etc/group은 그룹 정보를 담는 파일이라 역할이 다르다. useradd가 login.defs를 읽어 새 계정의 기본값을 채우는 흐름을 도해로 따라가고, 네 파일의 칸과 적용 시점을 비교한다.</p>
+  <div class="card-bottom">
+    <div class="card-tags"><span class="tag">login.defs</span><span class="tag">계정 정책</span><span class="tag">useradd</span></div>
+    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+  </div>
+</a><a class="card" href="/posts/2026-12-21-permission-4755-setuid/" style="--accent:#fc6255">
   <div class="card-top">
     <span class="chip" style="--accent:#fc6255">정보보안기사</span>
     <time datetime="2026-12-21">2026-12-21</time>
@@ -82,14 +125,7 @@
     <div class="card-tags"><span class="tag">리눅스</span><span class="tag">파일 권한</span><span class="tag">setuid</span></div>
     <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
   </div>
-</a>
-</section>
-  <section class="lane">
-  <div class="lane-head">
-    <h2>지난 문제</h2>
-    <a class="lane-more" href="/posts/">전체 글 <span aria-hidden="true">→</span></a>
-  </div>
-  <div class="card-grid"><a class="card" href="/posts/2026-12-21-modeling-three-perspectives/" style="--accent:#58c4dd">
+</a><a class="card" href="/posts/2026-12-21-modeling-three-perspectives/" style="--accent:#58c4dd">
   <div class="card-top">
     <span class="chip" style="--accent:#58c4dd">SQLD</span>
     <time datetime="2026-12-21">2026-12-21</time>
@@ -125,42 +161,6 @@
     <div class="card-tags"><span class="tag">식별자</span><span class="tag">인조식별자</span><span class="tag">대리식별자</span></div>
     <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
   </div>
-</a><a class="card" href="/posts/2026-12-20-seci-knowledge-spiral/" style="--accent:#f4d03f">
-  <div class="card-top">
-    <span class="chip" style="--accent:#f4d03f">ADsP</span>
-    <time datetime="2026-12-20">2026-12-20</time>
-    <span class="chip chip-ghost">중</span>
-  </div>
-  <h3 class="card-title">머릿속과 문서 사이를 도는 나선 — SECI 모델, 지식이 바뀌는 네 갈래 길</h3>
-  <p class="card-summary">지식은 머릿속에만 있는 암묵지와 문서·언어로 꺼낸 형식지, 두 종류다. 이 둘 사이를 오가는 전환이 SECI 모델이다. 사회화는 암묵지에서 암묵지로(경험의 공유), 외면화는 암묵지를 언어로 꺼내 형식지로, 결합화는 형식지들을 합쳐 새 형식지로, 내면화는 형식지를 다시 개인의 암묵지로 체화한다. 내면화를 &#x27;다른 조직에 그대로 전달만 하는 것&#x27;으로 써 놓은 보기가 왜 틀렸는지, 화살표의 출발점과 도착점으로 검산한다.</p>
-  <div class="card-bottom">
-    <div class="card-tags"><span class="tag">SECI</span><span class="tag">지식 경영</span><span class="tag">암묵지</span></div>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
-  </div>
-</a><a class="card" href="/posts/2026-12-20-chage-password-aging/" style="--accent:#fc6255">
-  <div class="card-top">
-    <span class="chip" style="--accent:#fc6255">정보보안기사</span>
-    <time datetime="2026-12-20">2026-12-20</time>
-    <span class="chip chip-ghost">하</span>
-  </div>
-  <h3 class="card-title">패스워드의 수명을 한 줄로 그린다 — chage 옵션 다섯 글자와 /etc/shadow의 칸</h3>
-  <p class="card-summary">리눅스에서 패스워드의 최소·최대 사용 기간, 만료 전 경고, 만료 후 유예, 계정 만료일을 다루는 명령이 chage다. &#x27;최대 사용 기간&#x27;은 -M(MAX days). 비슷하게 생긴 -m·-W·-I·-E·-d가 수명 타임라인의 어느 지점을 가리키는지, 그 값이 /etc/shadow의 어느 칸에 들어가는지 한 줄 위에 올려 놓고 정리한다.</p>
-  <div class="card-bottom">
-    <div class="card-tags"><span class="tag">chage</span><span class="tag">계정 정책</span><span class="tag">패스워드 만료</span></div>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
-  </div>
-</a><a class="card" href="/posts/2026-12-19-stack-canary-return-address/" style="--accent:#fc6255">
-  <div class="card-top">
-    <span class="chip" style="--accent:#fc6255">정보보안기사</span>
-    <time datetime="2026-12-19">2026-12-19</time>
-    <span class="chip chip-ghost">상</span>
-  </div>
-  <h3 class="card-title">복귀 주소 앞의 파수꾼 — 스택 카나리, 넘쳐 오는 버퍼를 어떻게 잡는가</h3>
-  <p class="card-summary">스택 버퍼 오버플로는 버퍼에서 시작해 높은 주소 쪽으로 채워 올라가며 결국 복귀 주소를 덮어쓴다. 스택 카나리는 그 길목, 복귀 주소 바로 앞에 무작위 값을 심어 두고 함수가 끝날 때 값이 바뀌었는지 대조해 실행을 멈추는 기법이다. ASLR·NX/DEP와 무엇을 막는지가 어떻게 다른지, &#x27;복귀 주소 이전&#x27;이라는 표현의 진짜 뜻까지 짚는다.</p>
-  <div class="card-bottom">
-    <div class="card-tags"><span class="tag">스택 버퍼 오버플로</span><span class="tag">스택 카나리</span><span class="tag">ASLR</span></div>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
-  </div>
 </a></div>
 </section>
   <section class="lane">
@@ -169,21 +169,21 @@
   <div class="cat-card-head">
     <span class="cat-dot"></span>
     <h3>SQLD</h3>
-    <span class="cat-count">7</span>
+    <span class="cat-count">8</span>
   </div>
   <p>SQL 기본·활용, 데이터 모델링의 이해. 조인, 집합 연산, 서브쿼리, 윈도우 함수, 실행 순서, 정규화와 식별자까지 — SQLD 1·2과목을 도해로 정리한다.</p>
 </a><a class="cat-card" href="/adsp/" style="--accent:#f4d03f">
   <div class="cat-card-head">
     <span class="cat-dot"></span>
     <h3>ADsP</h3>
-    <span class="cat-count">7</span>
+    <span class="cat-count">8</span>
   </div>
   <p>데이터 분석 준전문가 3과목. 데이터의 이해, 분석 기획, R 기반 분석 기법을 개념 지도와 함께 정리한다.</p>
 </a><a class="cat-card" href="/security/" style="--accent:#fc6255">
   <div class="cat-card-head">
     <span class="cat-dot"></span>
     <h3>정보보안기사</h3>
-    <span class="cat-count">7</span>
+    <span class="cat-count">8</span>
   </div>
   <p>정보보안기사 필기·실기. 네트워크, 시스템, 애플리케이션, 법규까지 — 출제 포인트를 그림과 표로 압축한다.</p>
 </a></div>
