@@ -7,6 +7,30 @@
   <language>ko</language>
   <atom:link href="https://biblepark.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>같은 주소를 가진 서버 셋, 가장 가까운 한 대가 받는다 — IPv6 애니캐스트</title>
+    <link>https://biblepark.github.io/posts/2026-12-23-ipv6-anycast/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-23-ipv6-anycast/</guid>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 +0900</pubDate>
+    <category>정보보안기사</category>
+    <description>IPv6의 통신 유형에는 유니캐스트·멀티캐스트·애니캐스트가 있고 브로드캐스트는 없다. 애니캐스트는 같은 주소를 여러 인터페이스에 부여해 두고, 라우팅상 가장 가까운 한 노드에만 패킷을 전달하는 방식이다. 주소 문법은 유니캐스트와 같고 운용 방식만 다르다. 세 유형을 한 장의 도해로 비교하고, &#x27;라우팅 기준 가장 가까운 한 노드&#x27;라는 문장이 왜 ③ 애니캐스트인지 검산한다.</description>
+  </item>
+  <item>
+    <title>손전등을 여러 각도로 비춰 지도를 그린다 — 탐색적 데이터 분석(EDA)과 확증적 분석(CDA)</title>
+    <link>https://biblepark.github.io/posts/2026-12-23-eda-vs-cda/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-23-eda-vs-cda/</guid>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 +0900</pubDate>
+    <category>ADsP</category>
+    <description>EDA는 데이터를 열어 보며 구조·패턴·관계·이상값을 탐색해 가설을 발견하는 분석이다. 시각화와 요약통계량이 핵심 도구고, 상관관계와 이상값을 찾는 것도 모두 EDA다. 반면 미리 세운 가설을 통계적 검정으로 확증하는 것은 CDA(확증적 데이터 분석)다. 두 태도를 한 장의 도해로 대비하고, &#x27;해당하지 않는 것&#x27;을 묻는 문제에서 ④가 왜 CDA인지 검산한다.</description>
+  </item>
+  <item>
+    <title>현장에서 오는 속성, 설계자가 붙이는 속성, 계산해 나오는 속성 — 기본·설계·파생 속성</title>
+    <link>https://biblepark.github.io/posts/2026-12-23-basic-designed-derived-attributes/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-23-basic-designed-derived-attributes/</guid>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 +0900</pubDate>
+    <category>SQLD</category>
+    <description>속성은 어디서 왔는가에 따라 기본·설계·파생 셋으로 나뉜다. 업무 현장 문서에서 그대로 뽑히면 기본 속성, 모델링 과정에서 규칙을 반영해 새로 부여한 코드·일련번호면 설계 속성, 다른 속성 값을 계산해 나오면 파생 속성이다. 세 갈래가 태어나는 곳을 한 장의 도해로 놓고, &#x27;새로 만들어 내는 속성&#x27;이라는 말에 숨은 설계 속성과 파생 속성의 함정을 검산한다.</description>
+  </item>
+  <item>
     <title>문장으로 온 데이터, 숫자로 온 데이터 — 정성적 데이터와 정량적 데이터</title>
     <link>https://biblepark.github.io/posts/2026-12-22-qualitative-vs-quantitative-data/</link>
     <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-22-qualitative-vs-quantitative-data/</guid>
@@ -141,30 +165,6 @@
     <pubDate>Thu, 17 Dec 2026 00:00:00 +0900</pubDate>
     <category>SQLD</category>
     <description>부모 엔터티의 주식별자가 자식 엔터티로 내려갈 때, 자식의 주식별자 상자 안에 들어가면 식별자 관계(실선), 일반 속성 칸에 머물면 비식별자 관계(점선)다. 두 관계가 키·조인·SQL에 어떤 차이를 만드는지 그림으로 비교하고, &#x27;필수/선택&#x27;이 관계 종류와 별개의 축이라는 함정까지 정리한다.</description>
-  </item>
-  <item>
-    <title>알고리즘은 판단했는데 책임자는 없다 — 빅데이터 위기 요인 세 가지</title>
-    <link>https://biblepark.github.io/posts/2026-12-17-bigdata-crisis-factors/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-17-bigdata-crisis-factors/</guid>
-    <pubDate>Thu, 17 Dec 2026 00:00:00 +0900</pubDate>
-    <category>ADsP</category>
-    <description>빅데이터가 편리함만큼 새로 만드는 위기는 사생활 침해, 책임 원칙 훼손, 데이터 오용 세 가지다. 자동 판단의 화살표가 &#x27;책임자&#x27; 칸에서 끊기는 그림으로 책임 원칙 훼손을 중심에 놓고, 네 보기의 사례를 세 위기에 정확히 배분하는 연습을 한다. 각 위기에 짝이 되는 통제 방안까지 한 표로 정리한다.</description>
-  </item>
-  <item>
-    <title>-rwsr-xr-x의 s는 신분을 바꾼다 — setuid와 유효 사용자 ID</title>
-    <link>https://biblepark.github.io/posts/2026-12-16-setuid-effective-uid/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-16-setuid-effective-uid/</guid>
-    <pubDate>Wed, 16 Dec 2026 00:00:00 +0900</pubDate>
-    <category>정보보안기사</category>
-    <description>passwd 명령은 누구나 실행하지만 /etc/shadow는 root만 고칠 수 있다. 그 모순을 메우는 것이 setuid다. 권한이 아니라 실행 중의 신분(euid)을 바꾸는 이 비트를, euid가 계단처럼 오르내리는 그림으로 보고 s·S·t의 표기와 setgid·sticky의 함정까지 정리한다.</description>
-  </item>
-  <item>
-    <title>상품명은 주문이 아니라 상품에 딸려 있다 — 제2정규형과 부분 함수 종속</title>
-    <link>https://biblepark.github.io/posts/2026-12-16-partial-dependency-2nf/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-16-partial-dependency-2nf/</guid>
-    <pubDate>Wed, 16 Dec 2026 00:00:00 +0900</pubDate>
-    <category>SQLD</category>
-    <description>복합 식별자 (주문번호, 상품코드)를 가진 표에서 상품명은 주문번호를 필요로 하지 않는다. 키의 일부만으로 성립하는 화살표, 곧 부분 함수 종속을 눈으로 확인하고, 제2정규형이 요구하는 &#x27;완전 함수 종속&#x27;을 네 단계 판정 절차로 바꾼다. 분해한 뒤 정보가 사라지지 않는 조건까지 본다.</description>
   </item>
 </channel>
 </rss>

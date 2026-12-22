@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>손전등을 여러 각도로 비춰 지도를 그린다 — 탐색적 데이터 분석(EDA)과 확증적 분석(CDA) · 매일 1문제</title>
+<meta name="description" content="EDA는 데이터를 열어 보며 구조·패턴·관계·이상값을 탐색해 가설을 발견하는 분석이다. 시각화와 요약통계량이 핵심 도구고, 상관관계와 이상값을 찾는 것도 모두 EDA다. 반면 미리 세운 가설을 통계적 검정으로 확증하는 것은 CDA(확증적 데이터 분석)다. 두 태도를 한 장의 도해로 대비하고, &#x27;해당하지 않는 것&#x27;을 묻는 문제에서 ④가 왜 CDA인지 검산한다.">
+<meta name="author" content="biblePark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f19">
+<link rel="canonical" href="https://biblepark.github.io/posts/2026-12-23-eda-vs-cda/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="손전등을 여러 각도로 비춰 지도를 그린다 — 탐색적 데이터 분석(EDA)과 확증적 분석(CDA) · 매일 1문제">
+<meta property="og:description" content="EDA는 데이터를 열어 보며 구조·패턴·관계·이상값을 탐색해 가설을 발견하는 분석이다. 시각화와 요약통계량이 핵심 도구고, 상관관계와 이상값을 찾는 것도 모두 EDA다. 반면 미리 세운 가설을 통계적 검정으로 확증하는 것은 CDA(확증적 데이터 분석)다. 두 태도를 한 장의 도해로 대비하고, &#x27;해당하지 않는 것&#x27;을 묻는 문제에서 ④가 왜 CDA인지 검산한다.">
+<meta property="og:site_name" content="매일 1문제">
+<meta property="og:url" content="https://biblepark.github.io/posts/2026-12-23-eda-vs-cda/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="매일 1문제" href="/feed.xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/main.css?v=f9ea9d57">
+<script>document.documentElement.classList.add('js');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9360693700602883" crossorigin="anonymous"></script>
+
+</head>
+<body class="page-post">
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="11.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="3.4" fill="currentColor"/><path d="M14 2.5v5M14 20.5v5M2.5 14h5M20.5 14h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text"><b>매일 1문제</b><i>SQLD · ADsP · 정보보안기사</i></span>
+    </a>
+    <nav class="nav" aria-label="주제"><a class="nav-link" href="/">전체</a><a class="nav-link" href="/sqld/">SQLD</a><a class="nav-link is-active" href="/adsp/">ADsP</a><a class="nav-link" href="/security/">정보보안기사</a></nav>
+  </div>
+</header>
+<main id="main">
+<article class="post" style="--accent:#f4d03f">
+  <header class="post-head">
+    <div class="post-meta">
+      <a class="chip" href="/adsp/" style="--accent:#f4d03f">ADsP</a>
+      <time datetime="2026-12-23">2026년 12월 23일</time>
+      <span class="meta-sep">·</span>
+      <span>약 7분</span>
+      <span class="chip chip-ghost">중</span>
+    </div>
+    <h1 class="post-title">손전등을 여러 각도로 비춰 지도를 그린다 — 탐색적 데이터 분석(EDA)과 확증적 분석(CDA)</h1>
+    <p class="post-summary">EDA는 데이터를 열어 보며 구조·패턴·관계·이상값을 탐색해 가설을 발견하는 분석이다. 시각화와 요약통계량이 핵심 도구고, 상관관계와 이상값을 찾는 것도 모두 EDA다. 반면 미리 세운 가설을 통계적 검정으로 확증하는 것은 CDA(확증적 데이터 분석)다. 두 태도를 한 장의 도해로 대비하고, &#x27;해당하지 않는 것&#x27;을 묻는 문제에서 ④가 왜 CDA인지 검산한다.</p>
+    <div class="post-tags"><span class="tag">EDA</span><span class="tag">탐색적 데이터 분석</span><span class="tag">CDA</span><span class="tag">확증적 데이터 분석</span><span class="tag">가설 검정</span><span class="tag">시각화</span><span class="tag">요약통계량</span></div>
+    <nav class="sec-chips" aria-label="글 구성"><a class="sec-chip" href="#problem"><b>1</b>오늘의 문제</a><a class="sec-chip" href="#diagram"><b>2</b>핵심 원리 도해</a><a class="sec-chip" href="#explain"><b>3</b>단계별 해설 &amp; 함정 포인트</a><a class="sec-chip" href="#practice"><b>4</b>관련 연습문제</a></nav>
+  </header>
+  <div class="post-body">
+    <section class="sec sec-problem" id="problem"><header class="sec-head"><span class="sec-num">1</span><h2 class="sec-title">오늘의 문제<span class="sec-sub">기출 변형 · 2과목 데이터 분석 기획</span></h2></header><div class="sec-body"><p>탐색적 데이터 분석(EDA)에 해당하지 않는 것은?</p>
+<div class="quiz" data-quiz="problem" data-answer="4" data-jump="section" data-quiz-id="1"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">데이터의 분포와 패턴을 시각화로 살펴본다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">요약통계량으로 데이터의 중심과 퍼짐을 확인한다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">변수 사이의 상관관계와 이상값을 탐색한다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">미리 세운 가설을 통계적 검정으로 확증하는 데 주력한다.</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#explain">해설 보기 <span aria-hidden="true">→</span></a></div></div></div></section>
+<section class="sec sec-diagram" id="diagram"><header class="sec-head"><span class="sec-num">2</span><h2 class="sec-title">핵심 원리 도해<span class="sec-sub">데이터를 보는 두 태도 — 여러 각도로 비추기와 정해진 가설 검정하기</span></h2></header><div class="sec-body"><p>왼쪽 <strong>EDA(탐색적 데이터 분석)</strong> 는 데이터를 여러 각도에서 비추는 손전등이다. 산점도로 변수 사이의 관계를 보고, 히스토그램과 요약통계량으로 분포의 중심과 퍼짐을 재고, 눈에 튀는 이상값을 찾아낸다. 정해 둔 답이 없이 데이터가 무엇을 말하는지 먼저 듣는 단계다. 오른쪽 <strong>CDA(확증적 데이터 분석)</strong> 는 다르다. &quot;신규 가입자의 재구매율이 더 높다&quot;처럼 <strong>미리 세운 가설</strong>을 카드에 적어 두고, t-검정·p-value 같은 <strong>통계적 검정</strong>으로 채택할지 기각할지 판정한다. 문제에서 &quot;EDA에 해당하지 않는 것&quot;을 물었으므로 오른쪽 카드, 즉 보기 ④가 정답이다.</p>
+<figure class="fig">
+<svg viewBox="0 0 760 480" role="img" aria-labelledby="eda-t">
+  <title id="eda-t">EDA와 CDA 비교 도해. 왼쪽 EDA 패널에는 산점도와 히스토그램, 이상값 표시가 있고 시각화·요약통계량·상관관계와 이상값 탐색이 나열되어 있다. 오른쪽 CDA 패널에는 미리 세운 가설 카드에서 통계적 검정 상자로 이어지고 채택·기각 판정과 p-value 눈금이 있다. 정답은 보기 4번으로 미리 세운 가설을 통계적 검정으로 확증하는 것은 CDA다.</title>
+  <defs>
+    <marker id="eda-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#f4d03f"/>
+    </marker>
+    <radialGradient id="eda-glow" cx="50%" cy="6%" r="80%">
+      <stop offset="0%" stop-color="#58c4dd" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#58c4dd" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="760" height="480" fill="url(#eda-glow)"/>
+  <text x="380" y="24" text-anchor="middle" style="fill:#8fd8ea;font-size:11px">데이터를 보는 두 태도 — EDA는 여러 각도로 비추고, CDA는 미리 세운 가설을 검정한다</text>
+  <rect x="20" y="44" width="350" height="270" rx="12" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.5" stroke-width="1.4"/>
+  <text x="34" y="68" style="fill:#8fd8ea;font-size:14px;font-weight:700">EDA · 탐색적 데이터 분석</text>
+  <text x="34" y="86" style="fill:#9fb0c8;font-size:9.5px">데이터를 열어 보며 구조·패턴·이상값을 찾는다</text>
+  <line x1="54" y1="112" x2="54" y2="226" stroke="#7c8aa8" stroke-opacity="0.55" stroke-width="1.1"/>
+  <line x1="54" y1="226" x2="236" y2="226" stroke="#7c8aa8" stroke-opacity="0.55" stroke-width="1.1"/>
+  <line x1="66" y1="216" x2="228" y2="144" stroke="#58c4dd" stroke-opacity="0.75" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <circle cx="72" cy="210" r="3.5" fill="#58c4dd" fill-opacity="0.75"/>
+  <circle cx="84" cy="204" r="3.5" fill="#58c4dd" fill-opacity="0.75"/>
+  <circle cx="94" cy="208" r="3.5" fill="#58c4dd" fill-opacity="0.75"/>
+  <circle cx="106" cy="194" r="3.5" fill="#58c4dd" fill-opacity="0.75"/>
+  <circle cx="118" cy="199" r="3.5" fill="#58c4dd" fill-opacity="0.75"/>
+  <circle cx="128" cy="184" r="3.5" fill="#58c4dd" fill-opacity="0.75"/>
+  <circle cx="140" cy="188" r="3.5" fill="#58c4dd" fill-opacity="0.75"/>
+  <circle cx="152" cy="174" r="3.5" fill="#58c4dd" fill-opacity="0.75"/>
+  <circle cx="164" cy="179" r="3.5" fill="#58c4dd" fill-opacity="0.75"/>
+  <circle cx="176" cy="164" r="3.5" fill="#58c4dd" fill-opacity="0.75"/>
+  <circle cx="188" cy="168" r="3.5" fill="#58c4dd" fill-opacity="0.75"/>
+  <circle cx="200" cy="155" r="3.5" fill="#58c4dd" fill-opacity="0.75"/>
+  <circle cx="216" cy="126" r="9" fill="none" stroke="#fc6255" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <circle cx="216" cy="126" r="3.5" fill="#fc6255"/>
+  <text x="204" y="119" text-anchor="end" style="fill:#ff9b91;font-size:8.5px;font-weight:700">이상값</text>
+  <text x="230" y="218" text-anchor="end" style="fill:#8fd8ea;font-size:8.5px">상관 경향</text>
+  <text x="256" y="124" style="fill:#8fd8ea;font-size:9.5px;font-weight:700">요약통계량 · 분포</text>
+  <line x1="254" y1="200" x2="344" y2="200" stroke="#7c8aa8" stroke-opacity="0.55" stroke-width="1.1"/>
+  <rect x="256" y="180" width="11" height="20" rx="1.5" fill="#58c4dd" fill-opacity="0.4" stroke="#58c4dd" stroke-opacity="0.7" stroke-width="1"/>
+  <rect x="270" y="168" width="11" height="32" rx="1.5" fill="#58c4dd" fill-opacity="0.4" stroke="#58c4dd" stroke-opacity="0.7" stroke-width="1"/>
+  <rect x="284" y="154" width="11" height="46" rx="1.5" fill="#58c4dd" fill-opacity="0.4" stroke="#58c4dd" stroke-opacity="0.7" stroke-width="1"/>
+  <rect x="298" y="162" width="11" height="38" rx="1.5" fill="#58c4dd" fill-opacity="0.4" stroke="#58c4dd" stroke-opacity="0.7" stroke-width="1"/>
+  <rect x="312" y="176" width="11" height="24" rx="1.5" fill="#58c4dd" fill-opacity="0.4" stroke="#58c4dd" stroke-opacity="0.7" stroke-width="1"/>
+  <rect x="326" y="188" width="11" height="12" rx="1.5" fill="#58c4dd" fill-opacity="0.4" stroke="#58c4dd" stroke-opacity="0.7" stroke-width="1"/>
+  <text x="256" y="218" style="fill:#c3ccdf;font-size:8.5px">평균 · 중위수 · 사분위수</text>
+  <text x="34" y="252" style="fill:#c3ccdf;font-size:9.5px">• 시각화: 히스토그램 · 상자그림 · 산점도</text>
+  <text x="34" y="268" style="fill:#c3ccdf;font-size:9.5px">• 요약통계량: 평균 · 중위수 · 사분위수 · 표준편차</text>
+  <text x="34" y="284" style="fill:#c3ccdf;font-size:9.5px">• 변수 사이의 상관관계와 이상값 탐색</text>
+  <text x="34" y="302" style="fill:#8fd8ea;font-size:9.5px;font-weight:700">→ 가설을 발견하고 모델링 방향을 정한다</text>
+  <rect x="390" y="44" width="350" height="270" rx="12" fill="#f4d03f" fill-opacity="0.05" stroke="#f4d03f" stroke-opacity="0.5" stroke-width="1.4"/>
+  <text x="404" y="68" style="fill:#f7e39a;font-size:14px;font-weight:700">CDA · 확증적 데이터 분석</text>
+  <text x="404" y="86" style="fill:#9fb0c8;font-size:9.5px">미리 세운 가설을 통계적 검정으로 시험한다</text>
+  <rect x="404" y="100" width="200" height="48" rx="8" fill="#f4d03f" fill-opacity="0.09" stroke="#f4d03f" stroke-opacity="0.55" stroke-width="1.1"/>
+  <text x="416" y="118" style="fill:#f7e39a;font-size:9px;font-weight:700">가설 H — 미리 세워 둔 질문</text>
+  <text x="416" y="136" style="fill:#d3e9f2;font-size:9.5px">"신규 가입자의 재구매율이 더 높다"</text>
+  <line x1="504" y1="150" x2="504" y2="168" stroke="#f4d03f" stroke-width="1.4" marker-end="url(#eda-ar)"/>
+  <rect x="404" y="172" width="200" height="40" rx="8" fill="#f4d03f" fill-opacity="0.06" stroke="#f4d03f" stroke-opacity="0.5" stroke-width="1.1"/>
+  <text x="416" y="190" style="fill:#f7e39a;font-size:9.5px;font-weight:700">통계적 검정 — t-검정 · 유의수준 0.05</text>
+  <text x="416" y="204" style="fill:#c3ccdf;font-size:9px">p-value로 가설을 채택·기각한다</text>
+  <line x1="504" y1="214" x2="504" y2="232" stroke="#f4d03f" stroke-width="1.4" marker-end="url(#eda-ar)"/>
+  <rect x="404" y="236" width="94" height="26" rx="6" fill="#83c167" fill-opacity="0.10" stroke="#83c167" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="451" y="253" text-anchor="middle" style="fill:#b9dcab;font-size:9px">채택 (유의하다)</text>
+  <rect x="510" y="236" width="94" height="26" rx="6" fill="#fc6255" fill-opacity="0.08" stroke="#fc6255" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="557" y="253" text-anchor="middle" style="fill:#ff9b91;font-size:9px">기각 (유의하지 않다)</text>
+  <rect x="620" y="100" width="106" height="162" rx="8" fill="#f4d03f" fill-opacity="0.04" stroke="#f4d03f" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="632" y="118" style="fill:#f7e39a;font-size:9px;font-weight:700">p-value 눈금</text>
+  <line x1="652" y1="132" x2="652" y2="240" stroke="#7c8aa8" stroke-opacity="0.55" stroke-width="1.2"/>
+  <line x1="640" y1="186" x2="696" y2="186" stroke="#f4d03f" stroke-opacity="0.7" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text x="660" y="136" style="fill:#9fb0c8;font-size:8px">0.00</text>
+  <text x="660" y="198" style="fill:#f7e39a;font-size:8px">0.05</text>
+  <text x="660" y="244" style="fill:#9fb0c8;font-size:8px">0.10</text>
+  <circle cx="652" cy="158" r="5" fill="#83c167"/>
+  <text x="662" y="154" style="fill:#b9dcab;font-size:8px">p = 0.02</text>
+  <text x="632" y="257" style="fill:#7c8aa8;font-size:8px">작을수록 유의</text>
+  <text x="404" y="282" style="fill:#c3ccdf;font-size:9.5px">• 도구: 가설검정 · 유의확률(p-value) · 신뢰구간</text>
+  <text x="404" y="302" style="fill:#f7e39a;font-size:9.5px;font-weight:700">→ 가설을 확증하거나 기각한다</text>
+  <rect x="20" y="326" width="720" height="54" rx="10" fill="#7c8aa8" fill-opacity="0.05" stroke="#7c8aa8" stroke-opacity="0.4" stroke-width="1.1"/>
+  <text x="36" y="348" style="fill:#8fd8ea;font-size:9.5px;font-weight:700">EDA에 해당 ✓ — ① 시각화로 분포·패턴 · ② 요약통계량으로 중심·퍼짐 · ③ 상관관계·이상값 탐색</text>
+  <text x="36" y="366" style="fill:#7c8aa8;font-size:9px">EDA는 데이터에서 질문과 가설을 만들어 내는 단계 — 미리 세운 가설을 확증하는 검정은 CDA다</text>
+  <rect x="20" y="392" width="720" height="44" rx="10" fill="#83c167" fill-opacity="0.08" stroke="#83c167" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="36" y="419" style="fill:#b9dcab;font-size:10.5px;font-weight:700">정답 ④ — "미리 세운 가설을 통계적 검정으로 확증"은 EDA가 아니라 CDA(확증적 분석)다</text>
+  <text x="380" y="458" text-anchor="middle" style="fill:#7c8aa8;font-size:9.5px">보기 ① EDA 해당 · ② EDA 해당 · ③ EDA 해당 · ④ EDA 아님 → 정답</text>
+</svg>
+<figcaption>그림 1 — 왼쪽 <b>EDA</b>는 산점도·히스토그램·요약통계량으로 데이터를 탐색하고, 오른쪽 <b>CDA</b>는 미리 세운 가설을 통계적 검정으로 판정한다. "EDA에 해당하지 않는 것"은 오른쪽의 보기 ④다.</figcaption>
+</figure>
+<ul class="legend">
+<li><i style="--c:#58c4dd"></i><b>EDA (탐색적 데이터 분석)</b> 데이터에서 구조·분포·패턴·관계·이상값을 탐색하며 가설을 발견한다.</li>
+<li><i style="--c:#f4d03f"></i><b>CDA (확증적 데이터 분석)</b> 미리 세운 가설을 통계적 검정으로 확증하거나 기각한다.</li>
+<li><i style="--c:#fc6255"></i><b>이상값</b> 다른 관측치에서 눈에 띄게 벗어난 값 — EDA에서 먼저 찾아내는 대상 중 하나다.</li>
+</ul>
+<p>그림 1의 왼쪽에는 점들이 오른쪽 위로 올라가는 산점도, 기둥 모양의 히스토그램, 붉게 동그라미 친 이상값이 있다. ① 분포와 패턴을 시각화로 살펴보기, ② 요약통계량으로 중심과 퍼짐 확인, ③ 상관관계와 이상값 탐색 — 셋 다 이 왼쪽 패널 안에 그려져 있다. 오른쪽 패널의 &quot;미리 세운 가설 → 통계적 검정 → 채택/기각&quot;만 EDA가 아니다.</p></div></section>
+<section class="sec sec-explain" id="explain"><header class="sec-head"><span class="sec-num">3</span><h2 class="sec-title">단계별 해설 &amp; 함정 포인트<span class="sec-sub">네 단계로 따라가기</span></h2></header><div class="sec-body"><h3 class="md-h">1단계 — EDA와 CDA, 데이터를 대하는 두 태도</h3>
+<p><strong>EDA(Exploratory Data Analysis, 탐색적 데이터 분석)</strong> 는 데이터를 본격적으로 모델링하기 전에 데이터의 구조·분포·패턴·관계·이상값을 여러 도구로 살펴보며 <strong>가설을 발견</strong>하는 분석이다. <strong>CDA(Confirmatory Data Analysis, 확증적 데이터 분석)</strong> 는 미리 세운 가설을 <strong>통계적 검정</strong>으로 확인(확증 또는 기각)하는 분석이다.</p>
+<div class="table-wrap"><table><thead><tr><th>구분</th><th>EDA (탐색적)</th><th>CDA (확증적)</th></tr></thead><tbody><tr><td>출발점</td><td><strong>데이터</strong> — 열어 보고 시작</td><td><strong>가설</strong> — 미리 세워 둔 질문</td></tr><tr><td>질문</td><td>&quot;데이터가 무엇을 말하는가?&quot;</td><td>&quot;이 가설이 참인가?&quot;</td></tr><tr><td>도구</td><td>시각화, 요약통계량, 저항성 통계량</td><td>가설검정(t-검정 등), 유의확률, 신뢰구간</td></tr><tr><td>방향</td><td>가설을 <strong>만든다</strong></td><td>가설을 <strong>시험한다</strong></td></tr><tr><td>예</td><td>히스토그램·산점도·상자그림, 상관 탐색, 이상값 확인</td><td>t-검정, 카이제곱 검정, 회귀계수의 유의성 검정</td></tr></tbody></table></div>
+<h3 class="md-h">2단계 — EDA의 도구 상자</h3>
+<div class="table-wrap"><table><thead><tr><th>도구</th><th>무엇을 보나</th><th>대표 예</th></tr></thead><tbody><tr><td>시각화</td><td>분포의 모양, 패턴, 관계</td><td>히스토그램, 상자그림, 산점도, 막대·꺾은선 그래프</td></tr><tr><td>요약통계량</td><td>중심과 퍼짐</td><td>평균, 중위수, 표준편차, 사분위수(IQR), 왜도·첨도</td></tr><tr><td>저항성 통계량</td><td>이상값에 덜 흔들리는 중심</td><td>중위수, 절사평균</td></tr><tr><td>탐색 점검</td><td>눈에 튀는 값, 빈 값, 관계</td><td>이상값, 결측값, 상관계수</td></tr></tbody></table></div>
+<p>ADsP 교재는 EDA 기법을 <strong>차원(1차원·2차원)</strong> 과 <strong>도구(그래픽·비그래픽)</strong> 로 나눠 정리한다.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>그래픽</th><th>비그래픽</th></tr></thead><tbody><tr><td><strong>1차원(단변량)</strong></td><td>히스토그램, 상자그림</td><td>요약통계량, 중위수·최빈값</td></tr><tr><td><strong>2차원(다변량)</strong></td><td>산점도, 평행좌표그림</td><td>상관계수, 교차표</td></tr></tbody></table></div>
+<div class="formula-box"><p><span class="math-block">\[\text{EDA} : \text{데이터} \longrightarrow \text{관찰·시각화·요약} \longrightarrow \text{가설 발견}\]</span> <span class="math-block">\[\text{CDA} : \text{가설} \longrightarrow \text{표본·통계적 검정} \longrightarrow \text{확증 / 기각}\]</span> 화살표의 <strong>출발점</strong>이 다르다. EDA는 데이터에서 출발하고, CDA는 가설에서 출발한다.</p></div>
+<aside class="callout callout-note"><div class="callout-label">EDA에서 시각화·요약통계량은 필수 도구다</div><div class="callout-body"><p>&quot;EDA는 시각화 없이도 된다&quot;거나 &quot;요약통계량은 CDA의 도구&quot;라는 말은 틀리다. EDA는 데이터를 눈으로 보고 숫자로 요약하며 탐색하는 접근 자체를 말한다. 분포와 패턴을 시각화로 살펴보고(①), 요약통계량으로 중심과 퍼짐을 확인하고(②), 상관관계와 이상값을 탐색하는(③) 것이 모두 EDA다.</p></div></aside>
+<h3 class="md-h">3단계 — 함정이 숨는 세 곳</h3>
+<aside class="callout callout-trap"><div class="callout-label">&quot;가설 → 통계적 검정 → 확증&quot;은 CDA의 표지다</div><div class="callout-body"><p>보기 ④는 세 단어가 한꺼번에 나온다. <strong>미리 세운 가설</strong>, <strong>통계적 검정</strong>, <strong>확증</strong>. 셋 다 CDA의 표지다. EDA에는 &quot;미리 세운 가설&quot;이 없다. EDA는 데이터를 보며 가설을 <strong>만들어 가는</strong> 쪽이고, CDA는 만들어 둔 가설을 <strong>시험하는</strong> 쪽이다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">&quot;해당하지 않는 것&quot;을 묻는 문제에서 옳은 설명을 고른다</div><div class="callout-body"><p>네 보기 중 ①②③은 EDA에 해당하고 ④만 EDA가 아니다. 문제의 발문이 &quot;해당하지 않는 것은?&quot;이므로 <strong>성격이 다른 하나</strong>, 즉 CDA를 고르면 된다. 문제를 거꾸로 읽지 않도록 &quot;해당하지 않는&quot; 부분에 표시를 해 두고 보기를 대입한다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">EDA를 &quot;모델링 뒤 성능 평가&quot;와 섞는다</div><div class="callout-body"><p>EDA는 모델을 만들기 <strong>전</strong>, 데이터를 이해하는 단계다. 모델을 만든 뒤 테스트 데이터로 성능을 재는 검증·평가와는 시점도 목적도 다르다. &quot;모델의 정확도를 평가한다&quot;가 보기에 있으면 그것도 EDA가 아니다.</p></div></aside>
+<aside class="callout callout-note"><div class="callout-label">EDA와 CDA는 순서대로 쓰인다</div><div class="callout-body"><p>EDA로 데이터 구조를 파악하고 가설을 세운 뒤, CDA로 그 가설을 검정한다. 같은 데이터로 가설을 만들고 그 데이터로 바로 검정하면 우연한 패턴까지 맞다고 판정할 위험(과적합)이 커서, 보통은 별도의 데이터로 확인한다.</p></div></aside>
+<h3 class="md-h">4단계 — 보기를 하나씩 검산</h3>
+<div class="table-wrap"><table><thead><tr><th>보기</th><th>판정</th><th>근거</th></tr></thead><tbody><tr><td>① 데이터의 분포와 패턴을 시각화로 살펴본다</td><td>EDA <strong>해당</strong></td><td>시각화는 EDA의 대표 도구</td></tr><tr><td>② 요약통계량으로 중심과 퍼짐을 확인한다</td><td>EDA <strong>해당</strong></td><td>요약통계량으로 분포를 요약하는 탐색</td></tr><tr><td>③ 변수 사이의 상관관계와 이상값을 탐색한다</td><td>EDA <strong>해당</strong></td><td>관계와 이상값을 찾는 탐색</td></tr><tr><td>④ <strong>미리 세운 가설을 통계적 검정으로 확증한다</strong></td><td><strong>해당하지 않음</strong> → <strong>정답</strong></td><td>가설검정으로 확증하는 것은 CDA</td></tr></tbody></table></div>
+<p>정답은 ④다.</p>
+<aside class="callout callout-note"><div class="callout-label">한 줄 판별</div><div class="callout-body"><p><strong>&quot;데이터에서 출발해 가설을 찾으면 EDA · 가설에서 출발해 검정으로 확증하면 CDA.&quot;</strong></p></div></aside></div></section>
+<section class="sec sec-practice" id="practice"><header class="sec-head"><span class="sec-num">4</span><h2 class="sec-title">관련 연습문제<span class="sec-sub">같은 함정, 다른 옷</span></h2></header><div class="sec-body"><p>다음 중 <strong>확증적 데이터 분석(CDA)</strong> 의 예로 가장 적절한 것은?</p>
+<div class="quiz" data-quiz="practice" data-answer="3" data-jump="reveal" data-quiz-id="2"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">산점도를 그려 두 변수의 관계를 눈으로 살펴본다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">상자그림으로 이상값이 있는지 확인한다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">사전에 세운 &quot;신규 가입자는 재구매율이 높다&quot;는 가설을 t-검정으로 검증한다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">요약통계량으로 수익률 분포의 중심과 퍼짐을 확인한다.</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#practice">정답·풀이 보기 <span aria-hidden="true">→</span></a></div></div>
+<div class="reveal"><button class="reveal-btn" type="button" aria-expanded="false"><span class="reveal-label">정답 3번 · 풀이</span><span class="reveal-ico" aria-hidden="true"></span></button><div class="reveal-body" hidden><p><strong>사전에 세운 가설을 t-검정으로 검증하는 것</strong> — CDA의 전형이다.</p>
+<p>가설을 <strong>먼저</strong> 세우고, 통계적 검정으로 채택·기각을 판정한다. 나머지 셋은 모두 데이터를 열어 보며 분포·관계·이상값을 탐색하는 EDA의 도구다.</p>
+<div class="table-wrap"><table><thead><tr><th>보기</th><th>판정</th><th>근거</th></tr></thead><tbody><tr><td>① 산점도로 두 변수의 관계를 본다</td><td>X</td><td>EDA — 시각화로 관계를 탐색</td></tr><tr><td>② 상자그림으로 이상값을 확인한다</td><td>X</td><td>EDA — 이상값 탐색</td></tr><tr><td>③ <strong>사전 가설을 t-검정으로 검증한다</strong></td><td><strong>O</strong></td><td>CDA — 미리 세운 가설을 통계적 검정으로 확증</td></tr><tr><td>④ 요약통계량으로 중심·퍼짐을 확인한다</td><td>X</td><td>EDA — 요약통계량으로 분포를 탐색</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>단서</th><th>판정</th></tr></thead><tbody><tr><td>&quot;미리 세운&quot;, &quot;사전에 세운 가설&quot;, &quot;유의수준&quot;, &quot;p-value&quot;, &quot;t-검정&quot;</td><td><strong>CDA</strong></td></tr><tr><td>&quot;시각화&quot;, &quot;요약통계량&quot;, &quot;패턴·이상값 탐색&quot;</td><td><strong>EDA</strong></td></tr></tbody></table></div>
+<aside class="callout callout-note"><div class="callout-label">함께 보기</div><div class="callout-body"><ul class="md-list"><li><a href="/posts/2026-12-22-qualitative-vs-quantitative-data/">「문장으로 온 데이터, 숫자로 온 데이터 — 정성적 데이터와 정량적 데이터」</a> — EDA가 먼저 살피는 데이터의 두 유형</li><li><a href="/posts/2026-12-21-bigdata-three-elements/">「빅데이터를 굴리는 세 바퀴 — 데이터·기술·인력, 예산은 왜 빠졌나」</a> — 분석에 필요한 데이터·기술·인력</li><li><a href="/posts/2026-12-15-dikw-pyramid/">「평균은 아직 지식이 아니다 — DIKW 네 칸을 가르는 질문」</a> — 데이터가 정보·지식으로 올라가는 과정</li></ul></div></aside>
+<aside class="callout callout-note"><div class="callout-label">출처</div><div class="callout-body"><p>51회 ADsP 복원 기출에서 다룬 탐색적 데이터 분석(EDA)과 확증적 데이터 분석(CDA) 개념을 재구성한 학습용 문제입니다. 시험 주관 기관의 공식 기출이 아니며, 문장·보기·표·도해는 새로 만들었습니다.</p></div></aside></div></div></div></section>
+    <div class="ad-slot" data-ad-client="ca-pub-9360693700602883"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9360693700602883" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
+  </div>
+  <section class="related"><h2>같은 과목 문제</h2><ul class="archive-list"><li><a href="/posts/2026-12-22-qualitative-vs-quantitative-data/"><time datetime="2026-12-22">2026-12-22</time><span class="row-title">문장으로 온 데이터, 숫자로 온 데이터 — 정성적 데이터와 정량적 데이터</span></a></li><li><a href="/posts/2026-12-21-bigdata-three-elements/"><time datetime="2026-12-21">2026-12-21</time><span class="row-title">빅데이터를 굴리는 세 바퀴 — 데이터·기술·인력, 예산은 왜 빠졌나</span></a></li><li><a href="/posts/2026-12-20-seci-knowledge-spiral/"><time datetime="2026-12-20">2026-12-20</time><span class="row-title">머릿속과 문서 사이를 도는 나선 — SECI 모델, 지식이 바뀌는 네 갈래 길</span></a></li></ul></section>
+  <nav class="post-nav"><a class="post-nav-item" href="/posts/2026-12-23-basic-designed-derived-attributes/"><span class="pn-label">이전 문제</span><span class="pn-title">현장에서 오는 속성, 설계자가 붙이는 속성, 계산해 나오는 속성 — 기본·설계·파생 속성</span></a><a class="post-nav-item is-next" href="/posts/2026-12-23-ipv6-anycast/"><span class="pn-label">다음 문제</span><span class="pn-title">같은 주소를 가진 서버 셋, 가장 가까운 한 대가 받는다 — IPv6 애니캐스트</span></a><a class="post-nav-item is-home" href="/posts/"><span class="pn-label">목록</span><span class="pn-title">전체 글 보기</span></a></nav>
+</article>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <b>매일 1문제</b>
+      <p>오늘의 한 문제를, 그림으로 이해한다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/posts/">전체 글</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+      <a href="https://github.com/biblePark" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="footer-note">
+    <span>© biblePark · 매일 한 문제씩.</span>
+    <span class="footer-glyph" aria-hidden="true">∫</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+<script src="/assets/js/main.js?v=220e9828" defer></script>
+</body>
+</html>
