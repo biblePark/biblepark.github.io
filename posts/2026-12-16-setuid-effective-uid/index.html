@@ -21,10 +21,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <link rel="stylesheet" href="/assets/css/main.css?v=f9ea9d57">
 <script>document.documentElement.classList.add('js');</script>
-<!-- 애드센스: site.json 의 "adsense_client" 에 ca-pub-... 를 넣고 build.py 를 다시 실행하면
-     아래 한 줄이 자동으로 살아납니다.
-     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
--->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9360693700602883" crossorigin="anonymous"></script>
 
 </head>
 <body class="page-post">
@@ -181,7 +178,7 @@ find / -perm -<span class="tok-n">2000</span> -type f <span class="tok-n">2</spa
 <p>2번은 setuid만 켠 <code class="ic">4755</code> 의 표시다. setgid를 빠뜨린 답으로, 특수 자리 <code class="ic">6</code> 을 <code class="ic">4</code> 로 읽었을 때 나온다. 3번은 두 자리의 실행 비트까지 지운 <code class="ic">6655</code> 또는 <code class="ic">6650</code> 계열의 표시라, <code class="ic">755</code> 라는 값을 무시한 답이다. 4번은 setuid·setgid·sticky를 모두 켠 <code class="ic">7777</code> 의 표시로, 기타 자리에 <code class="ic">t</code> 가 붙은 것을 보고 고르는 함정이다.</p>
 <div class="table-wrap"><table><thead><tr><th>8진수</th><th>표시</th><th>특수 비트</th></tr></thead><tbody><tr><td>4755</td><td><code class="ic">-rwsr-xr-x</code></td><td>setuid</td></tr><tr><td>2755</td><td><code class="ic">-rwxr-sr-x</code></td><td>setgid</td></tr><tr><td>6755</td><td><code class="ic">-rwsr-sr-x</code></td><td>setuid + setgid</td></tr><tr><td>1777</td><td><code class="ic">drwxrwxrwt</code></td><td>sticky</td></tr><tr><td>7777</td><td><code class="ic">-rwsrwsrwt</code></td><td>전부</td></tr></tbody></table></div></div></div>
 <aside class="callout callout-note"><div class="callout-label">출처</div><div class="callout-body"><p>2026년 4회 정보보안기사 복원 기출에서 다룬 특수 권한 비트 개념을 재구성한 학습용 문제입니다. 시험 주관 기관의 공식 기출이 아니며, 문장·보기·수치는 새로 만들었습니다. <code class="ic">s</code>·<code class="ic">S</code>·<code class="ic">t</code> 표기는 리눅스에서 <code class="ic">chmod 4755</code>·<code class="ic">4644</code>·<code class="ic">2755</code>·<code class="ic">1777</code>·<code class="ic">6755</code> 로 파일과 디렉터리를 직접 만들어 <code class="ic">ls -l</code> 로 확인했고, <code class="ic">/usr/bin/passwd</code>·<code class="ic">/usr/bin/su</code>·<code class="ic">/tmp</code> 의 표기도 실제 시스템에서 확인했습니다.</p></div></aside></div></section>
-    <!-- 광고 슬롯 자리(본문 하단) : adsense_client 설정 시 표시 -->
+    <div class="ad-slot" data-ad-client="ca-pub-9360693700602883"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9360693700602883" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
   </div>
   <section class="related"><h2>같은 과목 문제</h2><ul class="archive-list"><li><a href="/posts/2026-12-22-login-defs-account-policy/"><time datetime="2026-12-22">2026-12-22</time><span class="row-title">계정을 만들 때 읽는 규칙 상자 — /etc/login.defs와 계정 파일 네 형제</span></a></li><li><a href="/posts/2026-12-21-permission-4755-setuid/"><time datetime="2026-12-21">2026-12-21</time><span class="row-title">4755의 맨 앞 4는 어디에 붙나 — 네 글자 권한을 표기 문자열로 해부</span></a></li><li><a href="/posts/2026-12-20-chage-password-aging/"><time datetime="2026-12-20">2026-12-20</time><span class="row-title">패스워드의 수명을 한 줄로 그린다 — chage 옵션 다섯 글자와 /etc/shadow의 칸</span></a></li></ul></section>
   <nav class="post-nav"><a class="post-nav-item" href="/posts/2026-12-16-partial-dependency-2nf/"><span class="pn-label">이전 문제</span><span class="pn-title">상품명은 주문이 아니라 상품에 딸려 있다 — 제2정규형과 부분 함수 종속</span></a><a class="post-nav-item is-next" href="/posts/2026-12-17-bigdata-crisis-factors/"><span class="pn-label">다음 문제</span><span class="pn-title">알고리즘은 판단했는데 책임자는 없다 — 빅데이터 위기 요인 세 가지</span></a><a class="post-nav-item is-home" href="/posts/"><span class="pn-label">목록</span><span class="pn-title">전체 글 보기</span></a></nav>
