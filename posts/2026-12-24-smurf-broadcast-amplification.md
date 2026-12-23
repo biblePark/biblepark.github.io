@@ -46,8 +46,8 @@ practice_answer: 1
   <text x="88" y="191" text-anchor="middle" style="fill:#ff9b91;font-size:8px;font-family:ui-monospace,monospace">src = 피해자 IP</text>
 
   <line x1="140" y1="169" x2="232" y2="169" stroke="#fc6255" stroke-width="1.6" marker-end="url(#sm-ar)"/>
-  <text x="186" y="156" text-anchor="middle" style="fill:#ff9b91;font-size:8.5px">ICMP 에코 요청</text>
-  <text x="186" y="186" text-anchor="middle" style="fill:#9fb0c8;font-size:8px">1통 · dst = 브로드캐스트</text>
+  <text x="188" y="156" text-anchor="middle" style="fill:#ff9b91;font-size:8.5px">ICMP 에코 요청 1통</text>
+  <text x="188" y="187" text-anchor="middle" style="fill:#9fb0c8;font-size:8px">dst = 브로드캐스트</text>
 
   <text x="36" y="236" style="fill:#ff9b91;font-size:9.5px;font-weight:700">공격 순서</text>
   <text x="36" y="254" style="fill:#c3ccdf;font-size:8.5px">1  출발지 = 피해자 IP 위조</text>

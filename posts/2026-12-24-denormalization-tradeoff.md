@@ -89,7 +89,7 @@ practice_answer: 2
   <text x="586" y="140" style="fill:#7c8aa8;font-size:8.5px">등급</text>
   <text x="644" y="140" style="fill:#7c8aa8;font-size:8.5px">금액</text>
 
-  <rect x="520" y="144" width="112" height="90" rx="6" fill="#f4d03f" fill-opacity="0.07" stroke="#f4d03f" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="520" y="147" width="112" height="91" rx="6" fill="#f4d03f" fill-opacity="0.07" stroke="#f4d03f" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="4 4"/>
   <rect x="420" y="214" width="300" height="22" rx="4" fill="#fc6255" fill-opacity="0.09" stroke="#fc6255" stroke-opacity="0.45" stroke-width="1"/>
 
   <text x="426" y="160" style="fill:#d3e9f2;font-size:9.5px;font-family:ui-monospace,monospace">O-1</text>
