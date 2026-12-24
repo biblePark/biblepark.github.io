@@ -7,6 +7,30 @@
   <language>ko</language>
   <atom:link href="https://biblepark.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>여러 서브타입을 한 상자에 — Single Type 변환과 세 가지 방법</title>
+    <link>https://biblepark.github.io/posts/2026-12-25-supertype-subtype-single-type/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-25-supertype-subtype-single-type/</guid>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <category>SQLD</category>
+    <description>논리 모델의 사원·정규직·계약직·인턴을 관계형 DBMS 테이블로 옮겨야 한다. 상속이 없는 DBMS에서 슈퍼타입과 서브타입을 접는 방법은 세 가지 — OneToOne·Plus·Single Type이다. 슈퍼타입과 모든 서브타입을 하나의 테이블로 합치고 구분 컬럼을 두는 Single Type을 중심으로, 세 방식의 테이블 수·조인·NULL·유리한 트랜잭션과 NULL 비율 계산까지 검산한다.</description>
+  </item>
+  <item>
+    <title>방화벽이 기억하는 것 — 상태 기반(Stateful) 검사와 연결 상태 테이블</title>
+    <link>https://biblepark.github.io/posts/2026-12-25-stateful-inspection-firewall/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-25-stateful-inspection-firewall/</guid>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <category>정보보안기사</category>
+    <description>패킷을 한 통씩 따로 보는 필터는 돌아오는 응답 패킷도 따로 허용해야 한다. 상태 기반(Stateful) 방화벽은 내부에서 시작된 연결을 상태 테이블에 적어 두고, 그 표에 속한 응답은 정책을 다시 보지 않고 통과시킨다. SYN부터 ESTABLISHED·FIN까지의 상태 추적, UDP의 의사 상태, 패킷이 지나는 빠른 경로와 느린 경로, 그리고 상태 테이블 고갈까지 검산한다.</description>
+  </item>
+  <item>
+    <title>여섯 칸의 준비도 — 분석 준비도 진단에서 &#x27;분석 데이터&#x27;가 묻는 것</title>
+    <link>https://biblepark.github.io/posts/2026-12-25-analysis-readiness-data-area/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-25-analysis-readiness-data-area/</guid>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <category>ADsP</category>
+    <description>분석 준비도(Readiness)는 조직이 데이터 분석을 시작할 준비가 됐는지를 여섯 영역으로 진단한다. 그중 &#x27;분석 데이터&#x27; 영역은 데이터의 충분성·신뢰성·적시성, 기존 데이터 관리 체계, 외부 데이터 활용 체계를 묻는다. 여섯 영역을 한 장의 지도로 펼쳐 놓고, 데이터 영역과 헷갈리는 IT 인프라·분석 기법·분석 문화와의 경계, 그리고 준비도와 성숙도·거버넌스 5요소의 차이까지 정리한다.</description>
+  </item>
+  <item>
     <title>곧게 떨어지는 폭포, 돌며 커지는 나선 — 폭포수 모델과 나선형 모델</title>
     <link>https://biblepark.github.io/posts/2026-12-24-waterfall-vs-spiral/</link>
     <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-24-waterfall-vs-spiral/</guid>
@@ -141,30 +165,6 @@
     <pubDate>Sat, 19 Dec 2026 00:00:00 +0900</pubDate>
     <category>ADsP</category>
     <description>생산·재고·인사·회계가 저마다 다른 장부를 들고 있으면 같은 재고도 부서마다 숫자가 달라진다. 이 네 방을 하나의 데이터베이스로 묶는 허브가 ERP다. 방 안을 묶는 ERP, 고객을 향하는 CRM, 기업 사이 공급망을 잇는 SCM, 지식을 모으는 KMS를 &#x27;무엇을 하나로 묶는가&#x27;로 갈라 놓으면 보기 네 개가 한 번에 정리된다.</description>
-  </item>
-  <item>
-    <title>강의 상류에서 하류까지 — 기본·중심·행위, 엔터티가 태어나는 순서</title>
-    <link>https://biblepark.github.io/posts/2026-12-19-entity-types-by-origin/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-19-entity-types-by-origin/</guid>
-    <pubDate>Sat, 19 Dec 2026 00:00:00 +0900</pubDate>
-    <category>SQLD</category>
-    <description>엔터티를 나누는 기준은 두 축이다. 생김새(유형·개념·사건)와 태어나는 시점(기본·중심·행위). 그중 발생 시점 분류를 강줄기 세 층으로 세우면 &#x27;원래부터 존재하고 부모 역할을 하는&#x27; 기본 엔터티, 기본에서 태어나 업무의 중심에 서는 중심 엔터티, 두 부모가 만나는 곳에서 이력으로 쌓이는 행위 엔터티가 한눈에 갈린다. 표준 분류에 없는 &#x27;유일 엔터티&#x27; 같은 함정도 함께 짚는다.</description>
-  </item>
-  <item>
-    <title>파일의 지문을 금고에 넣어 둔다 — tripwire와 무결성 점검</title>
-    <link>https://biblepark.github.io/posts/2026-12-18-tripwire-file-integrity/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-18-tripwire-file-integrity/</guid>
-    <pubDate>Fri, 18 Dec 2026 00:00:00 +0900</pubDate>
-    <category>정보보안기사</category>
-    <description>tripwire는 감시할 파일의 해시·권한·크기를 &#x27;기준 데이터베이스&#x27;로 떠 두고, 주기적으로 다시 계산해 달라진 파일만 보고한다. 지문을 채집해 금고에 넣어 두는 이 구조를 그림으로 세우고, top·lsof·netstat처럼 이름만 비슷한 도구들과 무엇을 보는지로 구분한다.</description>
-  </item>
-  <item>
-    <title>동그라미에서 인덱스까지 — 개념·논리·물리 3단계 모델링</title>
-    <link>https://biblepark.github.io/posts/2026-12-18-three-level-data-modeling/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-18-three-level-data-modeling/</guid>
-    <pubDate>Fri, 18 Dec 2026 00:00:00 +0900</pubDate>
-    <category>SQLD</category>
-    <description>모델링은 한 번에 그리는 그림이 아니라 위층에서 아래층으로 내려가는 세 단계다. 업무 요건에서 엔터티를 처음 뽑는 3층(개념), 식별자·정규화로 구조를 확정하는 2층(논리), DBMS의 타입·인덱스·저장 구조를 정하는 1층(물리)을 한 장으로 세워 두고, &#x27;반정규화는 어느 층인가&#x27;처럼 층을 헷갈리게 만드는 함정을 정리한다.</description>
   </item>
 </channel>
 </rss>
