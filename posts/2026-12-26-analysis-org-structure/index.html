@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>분석 담당자를 어디에 두는가 — 집중형·분산형·혼합형 분석 조직 · 매일 1문제</title>
+<meta name="description" content="같은 분석 인력이라도 어디에 앉히느냐에 따라 조직은 집중형·분산형·혼합형으로 갈린다. 전담 조직을 두지 않고 각 현업 부서가 직접 분석하는 구조가 분산형 — 현업 이해도는 높지만 중복 투자와 역량 편차를 낳는다. 세 구조를 평면도로 나란히 놓고, 장단점·판별 문장·거버넌스와의 경계까지 정리한다.">
+<meta name="author" content="biblePark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f19">
+<link rel="canonical" href="https://biblepark.github.io/posts/2026-12-26-analysis-org-structure/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="분석 담당자를 어디에 두는가 — 집중형·분산형·혼합형 분석 조직 · 매일 1문제">
+<meta property="og:description" content="같은 분석 인력이라도 어디에 앉히느냐에 따라 조직은 집중형·분산형·혼합형으로 갈린다. 전담 조직을 두지 않고 각 현업 부서가 직접 분석하는 구조가 분산형 — 현업 이해도는 높지만 중복 투자와 역량 편차를 낳는다. 세 구조를 평면도로 나란히 놓고, 장단점·판별 문장·거버넌스와의 경계까지 정리한다.">
+<meta property="og:site_name" content="매일 1문제">
+<meta property="og:url" content="https://biblepark.github.io/posts/2026-12-26-analysis-org-structure/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="매일 1문제" href="/feed.xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/main.css?v=f9ea9d57">
+<script>document.documentElement.classList.add('js');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9360693700602883" crossorigin="anonymous"></script>
+
+</head>
+<body class="page-post">
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="11.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="3.4" fill="currentColor"/><path d="M14 2.5v5M14 20.5v5M2.5 14h5M20.5 14h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text"><b>매일 1문제</b><i>SQLD · ADsP · 정보보안기사</i></span>
+    </a>
+    <nav class="nav" aria-label="주제"><a class="nav-link" href="/">전체</a><a class="nav-link" href="/sqld/">SQLD</a><a class="nav-link is-active" href="/adsp/">ADsP</a><a class="nav-link" href="/security/">정보보안기사</a></nav>
+  </div>
+</header>
+<main id="main">
+<article class="post" style="--accent:#f4d03f">
+  <header class="post-head">
+    <div class="post-meta">
+      <a class="chip" href="/adsp/" style="--accent:#f4d03f">ADsP</a>
+      <time datetime="2026-12-26">2026년 12월 26일</time>
+      <span class="meta-sep">·</span>
+      <span>약 5분</span>
+      <span class="chip chip-ghost">하</span>
+    </div>
+    <h1 class="post-title">분석 담당자를 어디에 두는가 — 집중형·분산형·혼합형 분석 조직</h1>
+    <p class="post-summary">같은 분석 인력이라도 어디에 앉히느냐에 따라 조직은 집중형·분산형·혼합형으로 갈린다. 전담 조직을 두지 않고 각 현업 부서가 직접 분석하는 구조가 분산형 — 현업 이해도는 높지만 중복 투자와 역량 편차를 낳는다. 세 구조를 평면도로 나란히 놓고, 장단점·판별 문장·거버넌스와의 경계까지 정리한다.</p>
+    <div class="post-tags"><span class="tag">분석 조직</span><span class="tag">조직 구조</span><span class="tag">집중형</span><span class="tag">분산형</span><span class="tag">혼합형</span><span class="tag">분석 기획</span></div>
+    <nav class="sec-chips" aria-label="글 구성"><a class="sec-chip" href="#problem"><b>1</b>오늘의 문제</a><a class="sec-chip" href="#diagram"><b>2</b>핵심 원리 도해</a><a class="sec-chip" href="#explain"><b>3</b>단계별 해설 &amp; 함정 포인트</a><a class="sec-chip" href="#practice"><b>4</b>관련 연습문제</a></nav>
+  </header>
+  <div class="post-body">
+    <section class="sec sec-problem" id="problem"><header class="sec-head"><span class="sec-num">1</span><h2 class="sec-title">오늘의 문제<span class="sec-sub">기출 변형 · 2과목 데이터 분석 기획</span></h2></header><div class="sec-body"><p>별도의 분석 전담 조직을 두지 않고, 각 현업 부서가 자기 부서의 데이터를 직접 분석해 업무에 활용하는 분석 조직 구조는?</p>
+<div class="quiz" data-quiz="problem" data-answer="4" data-jump="section" data-quiz-id="1"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">집중형 조직</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">혼합형 조직</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">기능형 조직</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">분산형 조직</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#explain">해설 보기 <span aria-hidden="true">→</span></a></div></div></div></section>
+<section class="sec sec-diagram" id="diagram"><header class="sec-head"><span class="sec-num">2</span><h2 class="sec-title">핵심 원리 도해<span class="sec-sub">분석 담당자를 한곳에 모을까, 부서마다 둘까</span></h2></header><div class="sec-body"><p>분석 조직의 유형을 가르는 질문은 하나다 — <strong>분석하는 사람이 어디에 앉아 있는가</strong>. 한곳에 모으면 <strong>집중형</strong>, 부서마다 흩어져 전담 조직이 없으면 <strong>분산형</strong>, 둘 다 두면 <strong>혼합형</strong>이다. 문제 문장의 &quot;별도의 분석 전담 조직을 두지 않고&quot; + &quot;각 현업 부서가 직접&quot;은 그림 1 가운데 평면도의 모습과 정확히 같다. 정답은 ④ <strong>분산형 조직</strong>이다.</p>
+<figure class="fig">
+<svg viewBox="0 0 760 510" role="img" aria-labelledby="ao-t">
+  <title id="ao-t">분석 조직 구조 세 가지 평면도. 왼쪽 집중형은 본사 분석 전담 조직 한 곳에 분석 인력이 모여 있고 세 부서가 화살표로 요청한다. 가운데 분산형은 전담 조직 없이 영업·마케팅·운영 부서 안에 각각 분석 담당이 있어 초록색 정답 카드로 표시되어 있다. 오른쪽 혼합형은 위쪽 중앙 분석 조직과 아래 부서별 분석 담당을 함께 둔다. 아래 네 카드에서 4번 분산형 조직이 초록색 정답이다.</title>
+  <defs>
+    <marker id="ao-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8fd8ea"/>
+    </marker>
+    <radialGradient id="ao-glow" cx="50%" cy="6%" r="80%">
+      <stop offset="0%" stop-color="#f4d03f" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#f4d03f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="760" height="510" fill="url(#ao-glow)"/>
+  <text x="380" y="22" text-anchor="middle" style="fill:#f7e39a;font-size:11px">분석 담당자를 어디에 두는가 — 집중형 · 분산형 · 혼합형</text>
+  <rect x="20" y="34" width="232" height="292" rx="12" fill="#58c4dd" fill-opacity="0.04" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.3"/>
+  <text x="34" y="58" style="fill:#8fd8ea;font-size:12px;font-weight:700">집중형</text>
+  <text x="34" y="75" style="fill:#9fb0c8;font-size:8.5px">전사 분석 전담 조직이 맡는다</text>
+  <rect x="58" y="92" width="156" height="64" rx="8" fill="#58c4dd" fill-opacity="0.07" stroke="#58c4dd" stroke-opacity="0.6" stroke-width="1.2"/>
+  <text x="136" y="112" text-anchor="middle" style="fill:#d3e9f2;font-size:10.5px;font-weight:700">분석 전담 조직</text>
+  <text x="136" y="127" text-anchor="middle" style="fill:#9fb0c8;font-size:8px">전문 인력이 한곳에</text>
+  <circle cx="100" cy="142" r="5" fill="#8fd8ea"/>
+  <circle cx="136" cy="142" r="5" fill="#8fd8ea"/>
+  <circle cx="172" cy="142" r="5" fill="#8fd8ea"/>
+  <line x1="63" y1="244" x2="100" y2="160" stroke="#8fd8ea" stroke-width="1.5" marker-end="url(#ao-ar)"/>
+  <line x1="133" y1="244" x2="133" y2="160" stroke="#8fd8ea" stroke-width="1.5" marker-end="url(#ao-ar)"/>
+  <line x1="203" y1="244" x2="172" y2="160" stroke="#8fd8ea" stroke-width="1.5" marker-end="url(#ao-ar)"/>
+  <rect x="32" y="244" width="62" height="48" rx="7" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.5" stroke-width="1.1"/>
+  <text x="63" y="273" text-anchor="middle" style="fill:#c3ccdf;font-size:9.5px">영업</text>
+  <rect x="102" y="244" width="62" height="48" rx="7" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.5" stroke-width="1.1"/>
+  <text x="133" y="273" text-anchor="middle" style="fill:#c3ccdf;font-size:9.5px">마케팅</text>
+  <rect x="172" y="244" width="62" height="48" rx="7" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.5" stroke-width="1.1"/>
+  <text x="203" y="273" text-anchor="middle" style="fill:#c3ccdf;font-size:9.5px">운영</text>
+  <text x="136" y="314" text-anchor="middle" style="fill:#9fb0c8;font-size:8.5px">부서는 요청, 분석은 전담 조직이</text>
+  <rect x="264" y="34" width="232" height="292" rx="12" fill="#83c167" fill-opacity="0.08" stroke="#83c167" stroke-opacity="0.8" stroke-width="1.5"/>
+  <text x="278" y="58" style="fill:#b9dcab;font-size:12px;font-weight:700">분산형</text>
+  <text x="482" y="58" text-anchor="end" style="fill:#b9dcab;font-size:9.5px;font-weight:700">정답</text>
+  <text x="278" y="75" style="fill:#9fb0c8;font-size:8.5px">전담 조직 없이 부서가 직접</text>
+  <rect x="278" y="100" width="62" height="152" rx="7" fill="#83c167" fill-opacity="0.05" stroke="#83c167" stroke-opacity="0.5" stroke-width="1.1"/>
+  <text x="309" y="122" text-anchor="middle" style="fill:#d3e9f2;font-size:10px;font-weight:700">영업</text>
+  <line x1="286" y1="130" x2="332" y2="130" stroke="#83c167" stroke-opacity="0.3" stroke-width="1"/>
+  <circle cx="309" cy="160" r="17" fill="#f4d03f" fill-opacity="0.12" stroke="#f4d03f" stroke-opacity="0.75" stroke-width="1.2"/>
+  <text x="309" y="163" text-anchor="middle" style="fill:#f7e39a;font-size:7.5px">분석</text>
+  <text x="309" y="196" text-anchor="middle" style="fill:#c3ccdf;font-size:8px">부서 소속</text>
+  <text x="309" y="212" text-anchor="middle" style="fill:#c3ccdf;font-size:8px">분석 담당</text>
+  <text x="309" y="232" text-anchor="middle" style="fill:#9fb0c8;font-size:8px">자체 수행</text>
+  <rect x="348" y="100" width="62" height="152" rx="7" fill="#83c167" fill-opacity="0.05" stroke="#83c167" stroke-opacity="0.5" stroke-width="1.1"/>
+  <text x="379" y="122" text-anchor="middle" style="fill:#d3e9f2;font-size:10px;font-weight:700">마케팅</text>
+  <line x1="356" y1="130" x2="402" y2="130" stroke="#83c167" stroke-opacity="0.3" stroke-width="1"/>
+  <circle cx="379" cy="160" r="17" fill="#f4d03f" fill-opacity="0.12" stroke="#f4d03f" stroke-opacity="0.75" stroke-width="1.2"/>
+  <text x="379" y="163" text-anchor="middle" style="fill:#f7e39a;font-size:7.5px">분석</text>
+  <text x="379" y="196" text-anchor="middle" style="fill:#c3ccdf;font-size:8px">부서 소속</text>
+  <text x="379" y="212" text-anchor="middle" style="fill:#c3ccdf;font-size:8px">분석 담당</text>
+  <text x="379" y="232" text-anchor="middle" style="fill:#9fb0c8;font-size:8px">자체 수행</text>
+  <rect x="418" y="100" width="62" height="152" rx="7" fill="#83c167" fill-opacity="0.05" stroke="#83c167" stroke-opacity="0.5" stroke-width="1.1"/>
+  <text x="449" y="122" text-anchor="middle" style="fill:#d3e9f2;font-size:10px;font-weight:700">운영</text>
+  <line x1="426" y1="130" x2="472" y2="130" stroke="#83c167" stroke-opacity="0.3" stroke-width="1"/>
+  <circle cx="449" cy="160" r="17" fill="#f4d03f" fill-opacity="0.12" stroke="#f4d03f" stroke-opacity="0.75" stroke-width="1.2"/>
+  <text x="449" y="163" text-anchor="middle" style="fill:#f7e39a;font-size:7.5px">분석</text>
+  <text x="449" y="196" text-anchor="middle" style="fill:#c3ccdf;font-size:8px">부서 소속</text>
+  <text x="449" y="212" text-anchor="middle" style="fill:#c3ccdf;font-size:8px">분석 담당</text>
+  <text x="449" y="232" text-anchor="middle" style="fill:#9fb0c8;font-size:8px">자체 수행</text>
+  <text x="380" y="314" text-anchor="middle" style="fill:#9fb0c8;font-size:8.5px">부서마다 분석 담당 — 중복 투자·편차</text>
+  <rect x="508" y="34" width="232" height="292" rx="12" fill="#58c4dd" fill-opacity="0.04" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.3"/>
+  <text x="522" y="58" style="fill:#8fd8ea;font-size:12px;font-weight:700">혼합형</text>
+  <text x="522" y="75" style="fill:#9fb0c8;font-size:8.5px">중앙 전담 조직 + 현업 분석 담당</text>
+  <rect x="574" y="88" width="100" height="38" rx="7" fill="#58c4dd" fill-opacity="0.07" stroke="#58c4dd" stroke-opacity="0.6" stroke-width="1.2"/>
+  <text x="624" y="106" text-anchor="middle" style="fill:#d3e9f2;font-size:8.5px;font-weight:700">중앙 분석 조직</text>
+  <text x="624" y="120" text-anchor="middle" style="fill:#9fb0c8;font-size:7px">공통 기반·핵심 과제</text>
+  <line x1="624" y1="126" x2="557" y2="192" stroke="#8fd8ea" stroke-width="1.5" marker-end="url(#ao-ar)"/>
+  <line x1="624" y1="126" x2="623" y2="192" stroke="#8fd8ea" stroke-width="1.5" marker-end="url(#ao-ar)"/>
+  <line x1="624" y1="126" x2="691" y2="192" stroke="#8fd8ea" stroke-width="1.5" marker-end="url(#ao-ar)"/>
+  <rect x="522" y="196" width="62" height="82" rx="7" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.5" stroke-width="1.1"/>
+  <text x="553" y="216" text-anchor="middle" style="fill:#c3ccdf;font-size:9.5px">영업</text>
+  <line x1="530" y1="222" x2="576" y2="222" stroke="#58c4dd" stroke-opacity="0.3" stroke-width="1"/>
+  <circle cx="553" cy="240" r="10" fill="#f4d03f" fill-opacity="0.12" stroke="#f4d03f" stroke-opacity="0.7" stroke-width="1.1"/>
+  <text x="553" y="262" text-anchor="middle" style="fill:#f7e39a;font-size:7.5px">분석 담당</text>
+  <rect x="592" y="196" width="62" height="82" rx="7" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.5" stroke-width="1.1"/>
+  <text x="623" y="216" text-anchor="middle" style="fill:#c3ccdf;font-size:9.5px">마케팅</text>
+  <line x1="600" y1="222" x2="646" y2="222" stroke="#58c4dd" stroke-opacity="0.3" stroke-width="1"/>
+  <circle cx="623" cy="240" r="10" fill="#f4d03f" fill-opacity="0.12" stroke="#f4d03f" stroke-opacity="0.7" stroke-width="1.1"/>
+  <text x="623" y="262" text-anchor="middle" style="fill:#f7e39a;font-size:7.5px">분석 담당</text>
+  <rect x="662" y="196" width="62" height="82" rx="7" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.5" stroke-width="1.1"/>
+  <text x="693" y="216" text-anchor="middle" style="fill:#c3ccdf;font-size:9.5px">운영</text>
+  <line x1="670" y1="222" x2="716" y2="222" stroke="#58c4dd" stroke-opacity="0.3" stroke-width="1"/>
+  <circle cx="693" cy="240" r="10" fill="#f4d03f" fill-opacity="0.12" stroke="#f4d03f" stroke-opacity="0.7" stroke-width="1.1"/>
+  <text x="693" y="262" text-anchor="middle" style="fill:#f7e39a;font-size:7.5px">분석 담당</text>
+  <text x="624" y="314" text-anchor="middle" style="fill:#9fb0c8;font-size:8.5px">공통 기반은 중앙, 실무는 현업</text>
+  <rect x="20" y="340" width="171" height="76" rx="9" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="34" y="362" style="fill:#8fd8ea;font-size:10.5px;font-weight:700">① 집중형 조직</text>
+  <text x="34" y="382" style="fill:#c3ccdf;font-size:9px">전사 전담 조직이 분석</text>
+  <text x="34" y="398" style="fill:#c3ccdf;font-size:9px">전문성·일관성 높음</text>
+  <rect x="203" y="340" width="171" height="76" rx="9" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="217" y="362" style="fill:#8fd8ea;font-size:10.5px;font-weight:700">② 혼합형 조직</text>
+  <text x="217" y="382" style="fill:#c3ccdf;font-size:9px">중앙 + 현업 분석 담당</text>
+  <text x="217" y="398" style="fill:#c3ccdf;font-size:9px">기반은 중앙, 실무는 현업</text>
+  <rect x="386" y="340" width="171" height="76" rx="9" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="400" y="362" style="fill:#8fd8ea;font-size:10.5px;font-weight:700">③ 기능형 조직</text>
+  <text x="400" y="382" style="fill:#c3ccdf;font-size:9px">분석 조직 표준 유형 아님</text>
+  <text x="400" y="398" style="fill:#c3ccdf;font-size:9px">기능별 조직 형태와 혼동</text>
+  <rect x="569" y="340" width="171" height="76" rx="9" fill="#83c167" fill-opacity="0.10" stroke="#83c167" stroke-opacity="0.8" stroke-width="1.5"/>
+  <text x="583" y="362" style="fill:#b9dcab;font-size:10.5px;font-weight:700">④ 분산형 조직</text>
+  <text x="726" y="362" text-anchor="end" style="fill:#b9dcab;font-size:9px;font-weight:700">정답</text>
+  <text x="583" y="382" style="fill:#c3ccdf;font-size:9px">전담 조직 없이 부서가</text>
+  <text x="583" y="398" style="fill:#c3ccdf;font-size:9px">자체적으로 분석 수행</text>
+  <rect x="20" y="426" width="720" height="44" rx="10" fill="#83c167" fill-opacity="0.08" stroke="#83c167" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="36" y="453" style="fill:#b9dcab;font-size:10.5px;font-weight:700">정답 ④ 분산형 조직 — 별도 전담 조직을 두지 않고 각 현업 부서가 자체적으로 분석한다</text>
+  <text x="380" y="492" text-anchor="middle" style="fill:#7c8aa8;font-size:9.5px">보기 ① 집중형 ✕ · ② 혼합형 ✕ · ③ 기능형 ✕ · ④ 분산형 ○ (정답)</text>
+</svg>
+<figcaption>그림 1 — 세 평면도의 차이는 <b>분석 담당자(노란 원)의 자리</b>다. 가운데 <b>분산형</b> 은 전담 조직을 두지 않고 <b>부서 안</b>에 분석 담당을 둔다.</figcaption>
+</figure>
+<ul class="legend">
+<li><i style="--c:#f4d03f"></i><b>분석 담당자</b> 노란 원이 분석하는 사람이다. 이 원이 한곳에 모이면 집중형, 부서마다 있으면 분산형.</li>
+<li><i style="--c:#83c167"></i><b>정답 ④ 분산형 조직</b> 전담 조직이 없고 각 현업 부서가 자체적으로 분석을 수행한다.</li>
+<li><i style="--c:#58c4dd"></i><b>집중형 · 혼합형</b> 집중형은 전담 조직 한 곳, 혼합형은 중앙 전담 조직과 현업 담당을 함께 둔다.</li>
+</ul></div></section>
+<section class="sec sec-explain" id="explain"><header class="sec-head"><span class="sec-num">3</span><h2 class="sec-title">단계별 해설 &amp; 함정 포인트<span class="sec-sub">네 단계로 따라가기</span></h2></header><div class="sec-body"><h3 class="md-h">1단계 — 분석 조직은 &#x27;분석 담당자를 어디에 두나&#x27;로 갈린다</h3>
+<div class="table-wrap"><table><thead><tr><th>구조</th><th>분석 담당자의 자리</th><th>대표 문장</th></tr></thead><tbody><tr><td><strong>집중형</strong> 조직</td><td>전사 분석 <strong>전담 조직 한 곳</strong>에 모여 있다</td><td>&quot;분석은 전문 조직이 맡는다&quot;</td></tr><tr><td><strong>분산형</strong> 조직</td><td>전담 조직 없이 <strong>각 현업 부서</strong> 소속으로 흩어져 있다</td><td>&quot;현업이 직접 분석한다&quot;</td></tr><tr><td><strong>혼합형</strong> 조직</td><td>중앙 <strong>전담 조직 + 현업 분석 담당</strong>을 함께 둔다</td><td>&quot;공통은 중앙, 실무는 현업&quot;</td></tr></tbody></table></div>
+<div class="formula-box"><p><span class="math-block">\[\text{분석 조직} = \begin{cases} \text{집중형} & \text{전담 조직 한 곳} \\ \text{분산형} & \text{전담 조직 없음 · 현업 부서가 각자} \\ \text{혼합형} & \text{중앙 전담 조직 + 현업 분석 담당} \end{cases}\]</span></p></div>
+<p>세 이름 모두 &quot;분석&#x27;을&#x27; 어디서 하느냐&quot;가 아니라 <strong>&quot;누가 하느냐&quot;</strong> 의 구분이다. 그래서 문제에 &quot;전담 조직이 없다&quot;, &quot;현업 부서가 직접&quot; 같은 <strong>주체</strong> 표현이 나오면 곧바로 구조 유형 문제다.</p>
+<h3 class="md-h">2단계 — 세 구조의 장단점은 서로 거울이다</h3>
+<div class="table-wrap"><table><thead><tr><th>구조</th><th>장점</th><th>단점</th><th>유리한 상황</th></tr></thead><tbody><tr><td><strong>집중형</strong></td><td>전문성과 일관성, 우수 인력 확보·양성, 전사·고난도 과제 수행</td><td>현업 업무 이해 부족, 요청·전달의 커뮤니케이션 비용, 병목</td><td>분석 역량을 한곳에 모아 전사 표준을 세울 때</td></tr><tr><td><strong>분산형</strong></td><td><strong>현업 업무 이해도가 높다</strong>, 현장 문제에 빠른 대응, 결과의 활용도 높음</td><td><strong>중복 투자, 부서 간 역량 편차</strong>, 전사 일관성·시너지 부족</td><td>부서별 의사결정이 독립적이고 분석 인력이 갖춰졌을 때</td></tr><tr><td><strong>혼합형</strong></td><td>전문성과 현업 이해를 함께 확보, 공통 기반은 중앙이</td><td>역할·책임 경계가 모호, 조정 비용</td><td>전사 공통 기반과 현업 실무가 모두 필요할 때</td></tr></tbody></table></div>
+<p>한 구조의 장점은 다른 구조의 단점과 맞물린다. 가운데 줄의 <strong>분산형</strong> 은 &quot;현업 이해도&quot;를 얻는 대신 &quot;중복 투자·역량 편차&quot;를 치른다.</p>
+<h3 class="md-h">3단계 — 문장의 단서로 바로 고르기</h3>
+<div class="table-wrap"><table><thead><tr><th>문제 문장의 단서</th><th>고를 구조</th></tr></thead><tbody><tr><td>&quot;별도 전담 조직 없이&quot;, &quot;각 현업 부서가 자체적으로&quot;</td><td><strong>분산형</strong></td></tr><tr><td>&quot;전사 분석 전담 조직이 모든 과제를&quot;, &quot;우수 인력을 한곳에&quot;</td><td>집중형</td></tr><tr><td>&quot;중앙 집중 조직이 공통 기반을, 현업 담당이 실무를&quot;</td><td>혼합형</td></tr></tbody></table></div>
+<aside class="callout callout-trap"><div class="callout-label">&quot;&#x27;분산형&#x27;이면 데이터 거버넌스까지 부서별로 제각각이다&quot;</div><div class="callout-body"><p>분석 조직 구조는 <strong>분석 업무를 누가 수행하는가</strong>의 배치 문제다. 데이터 표준·품질·보안 같은 <strong>거버넌스</strong>는 중앙에서 정하고 분석 수행만 부서에 맡기는 것도 분산형이다. 조직 구조와 거버넌스 체계는 다른 축이다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">&quot;&#x27;집중형은 현업 이해도가 높다&#x27;&quot;</div><div class="callout-body"><p>반대다. <strong>집중형</strong>의 강점은 <strong>전문성·일관성</strong>이고, 현업 업무 이해도는 <strong>분산형</strong>(현업이 직접 하므로)과 <strong>혼합형</strong>의 강점이다. &quot;현업 이해도&quot;가 보이면 집중형은 먼저 지운다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">&quot;&#x27;혼합형은 전담 조직이 없다&#x27;&quot;</div><div class="callout-body"><p>혼합형은 <strong>중앙 전담 조직과 현업 분석 담당을 함께</strong> 둔다. 전담 조직이 아예 없는 것은 <strong>분산형</strong>뿐이다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">&quot;&#x27;기능형 조직&#x27;도 분석 조직의 한 유형이다&quot;</div><div class="callout-body"><p>분석 조직의 3가지 구조는 <strong>집중형·분산형·혼합형</strong>이다. 기능형은 마케팅·재무처럼 기능별로 나뉜 일반 조직 형태를 가리키는 말로, 분석 조직 구조의 표준 유형 이름이 아니다.</p></div></aside>
+<h3 class="md-h">4단계 — 보기를 하나씩 검산</h3>
+<div class="table-wrap"><table><thead><tr><th>보기</th><th>판정</th><th>근거</th></tr></thead><tbody><tr><td>① 집중형 조직</td><td><strong>X</strong></td><td>전사 분석 전담 조직을 따로 두고 그 조직이 과제를 수행한다</td></tr><tr><td>② 혼합형 조직</td><td><strong>X</strong></td><td>중앙 집중 조직과 현업 분석 담당을 함께 둔다 — 전담 조직이 있다</td></tr><tr><td>③ 기능형 조직</td><td><strong>X</strong></td><td>분석 조직 구조의 유형 분류(집중·분산·혼합)에 없는 말이다</td></tr><tr><td>④ <strong>분산형 조직</strong></td><td><strong>O → 정답</strong></td><td>별도 전담 조직을 두지 않고 각 현업 부서가 자체적으로 분석을 수행한다</td></tr></tbody></table></div>
+<p>&quot;별도 전담 조직을 두지 않고&quot; + &quot;각 현업 부서가 직접&quot;이라는 두 표현이 모두 분산형의 정의를 가리킨다. 정답은 ④다.</p>
+<aside class="callout callout-note"><div class="callout-label">한 줄 판별</div><div class="callout-body"><p><strong>&quot;전담 조직이 한곳에 = 집중형 · 전담 없이 부서마다 = 분산형 · 중앙과 부서에 함께 = 혼합형.&quot;</strong></p></div></aside></div></section>
+<section class="sec sec-practice" id="practice"><header class="sec-head"><span class="sec-num">4</span><h2 class="sec-title">관련 연습문제<span class="sec-sub">같은 함정, 다른 옷</span></h2></header><div class="sec-body"><p>다음 중 분석 조직의 <strong>분산형 구조</strong>에 대한 설명으로 옳은 것은?</p>
+<div class="quiz" data-quiz="practice" data-answer="2" data-jump="reveal" data-quiz-id="2"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">전사 분석 전담 조직이 우수 인력을 한곳에 모아 전사 과제를 수행하므로 전문성과 일관성이 높다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">현업 부서가 직접 분석을 수행하므로 업무 이해도가 높은 대신, 부서별 중복 투자와 역량 편차가 나타날 수 있다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">중앙 집중 조직이 공통 기반을 맡고 현업의 분석 담당이 실무를 맡아, 전문성과 현업 이해를 함께 얻는다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">분석 담당자를 기능별로 나누어 배치하는 형태로, 분석 조직의 세 가지 표준 유형 가운데 하나다.</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#practice">정답·풀이 보기 <span aria-hidden="true">→</span></a></div></div>
+<div class="reveal"><button class="reveal-btn" type="button" aria-expanded="false"><span class="reveal-label">정답 2번 · 풀이</span><span class="reveal-ico" aria-hidden="true"></span></button><div class="reveal-body" hidden><p><strong>현업 부서가 직접 분석을 수행하므로 업무 이해도가 높은 대신, 부서별 중복 투자와 역량 편차가 나타날 수 있다</strong> — 분산형이다.</p>
+<p>분산형은 전담 조직 없이 <strong>현업 부서가 분석의 주체</strong>가 되는 구조다. 현업이 자기 데이터를 직접 다루므로 업무 맥락을 잘 알고 결과를 바로 활용하지만, 부서마다 인력·도구를 따로 들이면서 <strong>중복 투자</strong>가 생기고 부서 사이 <strong>역량 편차</strong>가 벌어진다.</p>
+<div class="table-wrap"><table><thead><tr><th>보기</th><th>판정</th><th>근거</th></tr></thead><tbody><tr><td>① 전담 조직이 한곳에 모아 전문성·일관성</td><td>X</td><td><strong>집중형</strong>의 설명이다</td></tr><tr><td>② <strong>현업이 직접 → 이해도 높음, 중복 투자·역량 편차</strong></td><td><strong>O → 정답</strong></td><td>분산형의 장점과 단점이 짝으로 나온다</td></tr><tr><td>③ 중앙 집중 조직 + 현업 분석 담당</td><td>X</td><td><strong>혼합형</strong>의 설명이다</td></tr><tr><td>④ 기능별로 나눈 표준 유형</td><td>X</td><td>분석 조직의 표준 유형은 집중형·분산형·혼합형뿐이다</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>구조</th><th>한 줄 요약</th><th>대표 단점</th></tr></thead><tbody><tr><td>집중형</td><td>전문 조직이 전사 과제를 맡는다</td><td>현업 이해 부족, 병목</td></tr><tr><td>분산형</td><td>현업이 자기 데이터를 직접 분석한다</td><td>중복 투자, 역량 편차</td></tr><tr><td>혼합형</td><td>중앙이 기반, 현업이 실무</td><td>경계 모호, 조정 비용</td></tr></tbody></table></div>
+<aside class="callout callout-note"><div class="callout-label">출처</div><div class="callout-body"><p>51회 ADsP 복원 기출에서 다룬 분석 조직 구조(집중형·분산형·혼합형) 개념을 재구성한 학습용 문제입니다. 시험 주관 기관의 공식 기출이 아니며, 문장·보기·표·도해는 새로 만들었습니다.</p></div></aside></div></div></div></section>
+    <div class="ad-slot" data-ad-client="ca-pub-9360693700602883"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9360693700602883" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
+  </div>
+  <section class="related"><h2>같은 과목 문제</h2><ul class="archive-list"><li><a href="/posts/2026-12-25-analysis-readiness-data-area/"><time datetime="2026-12-25">2026-12-25</time><span class="row-title">여섯 칸의 준비도 — 분석 준비도 진단에서 &#x27;분석 데이터&#x27;가 묻는 것</span></a></li><li><a href="/posts/2026-12-24-waterfall-vs-spiral/"><time datetime="2026-12-24">2026-12-24</time><span class="row-title">곧게 떨어지는 폭포, 돌며 커지는 나선 — 폭포수 모델과 나선형 모델</span></a></li><li><a href="/posts/2026-12-23-eda-vs-cda/"><time datetime="2026-12-23">2026-12-23</time><span class="row-title">손전등을 여러 각도로 비춰 지도를 그린다 — 탐색적 데이터 분석(EDA)과 확증적 분석(CDA)</span></a></li></ul></section>
+  <nav class="post-nav"><a class="post-nav-item" href="/posts/2026-12-25-supertype-subtype-single-type/"><span class="pn-label">이전 문제</span><span class="pn-title">여러 서브타입을 한 상자에 — Single Type 변환과 세 가지 방법</span></a><a class="post-nav-item is-next" href="/posts/2026-12-26-arp-spoofing-mitm/"><span class="pn-label">다음 문제</span><span class="pn-title">IP는 그대로, MAC만 바꾼다 — ARP 스푸핑과 중간자 공격</span></a><a class="post-nav-item is-home" href="/posts/"><span class="pn-label">목록</span><span class="pn-title">전체 글 보기</span></a></nav>
+</article>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <b>매일 1문제</b>
+      <p>오늘의 한 문제를, 그림으로 이해한다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/posts/">전체 글</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+      <a href="https://github.com/biblePark" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="footer-note">
+    <span>© biblePark · 매일 한 문제씩.</span>
+    <span class="footer-glyph" aria-hidden="true">∫</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+<script src="/assets/js/main.js?v=220e9828" defer></script>
+</body>
+</html>

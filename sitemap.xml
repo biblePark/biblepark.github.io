@@ -5,6 +5,9 @@
   <url><loc>https://biblepark.github.io/sqld/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://biblepark.github.io/adsp/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://biblepark.github.io/security/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://biblepark.github.io/posts/2026-12-26-transitive-dependency-3nf/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://biblepark.github.io/posts/2026-12-26-arp-spoofing-mitm/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://biblepark.github.io/posts/2026-12-26-analysis-org-structure/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://biblepark.github.io/posts/2026-12-25-supertype-subtype-single-type/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://biblepark.github.io/posts/2026-12-25-stateful-inspection-firewall/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://biblepark.github.io/posts/2026-12-25-analysis-readiness-data-area/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>

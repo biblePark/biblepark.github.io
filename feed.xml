@@ -7,6 +7,30 @@
   <language>ko</language>
   <atom:link href="https://biblepark.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>신청번호 → 강사번호 → 강사명 — 사슬을 끊는 제3정규형</title>
+    <link>https://biblepark.github.io/posts/2026-12-26-transitive-dependency-3nf/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-26-transitive-dependency-3nf/</guid>
+    <pubDate>Sat, 26 Dec 2026 00:00:00 +0900</pubDate>
+    <category>SQLD</category>
+    <description>수강신청 테이블에서 신청번호는 강사번호를 정하고, 강사번호는 다시 강사명·연락처를 정한다. 두 고리를 건너 결정하는 이행적 함수 종속은 기본키가 아닌 속성이 다른 일반 속성을 결정하는 상태로, 제3정규형이 끊는 대상이다. 제1~4정규형 사다리 위에서 이 사슬이 어디에 걸리는지, 강사 테이블로 떼어 낼 때 무손실 분해와 이상 현상이 어떻게 정리되는지 검산한다.</description>
+  </item>
+  <item>
+    <title>IP는 그대로, MAC만 바꾼다 — ARP 스푸핑과 중간자 공격</title>
+    <link>https://biblepark.github.io/posts/2026-12-26-arp-spoofing-mitm/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-26-arp-spoofing-mitm/</guid>
+    <pubDate>Sat, 26 Dec 2026 00:00:00 +0900</pubDate>
+    <category>정보보안기사</category>
+    <description>ARP는 &#x27;이 IP는 어느 MAC인가&#x27;를 인증 없이 묻고 답한다. 공격자는 위조 ARP 응답으로 피해자와 게이트웨이의 ARP 캐시를 동시에 바꿔, 두 호스트 사이의 모든 프레임이 자기 MAC으로 흐르게 만든다 — ARP 스푸핑이 중간자 공격으로 이어지는 구조다. 스위치 환경에서도 같은 서브넷이면 성립하는 이유와, TTL 조작 같은 별개 개념과의 경계, DAI·정적 ARP 같은 대응까지 정리한다.</description>
+  </item>
+  <item>
+    <title>분석 담당자를 어디에 두는가 — 집중형·분산형·혼합형 분석 조직</title>
+    <link>https://biblepark.github.io/posts/2026-12-26-analysis-org-structure/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-26-analysis-org-structure/</guid>
+    <pubDate>Sat, 26 Dec 2026 00:00:00 +0900</pubDate>
+    <category>ADsP</category>
+    <description>같은 분석 인력이라도 어디에 앉히느냐에 따라 조직은 집중형·분산형·혼합형으로 갈린다. 전담 조직을 두지 않고 각 현업 부서가 직접 분석하는 구조가 분산형 — 현업 이해도는 높지만 중복 투자와 역량 편차를 낳는다. 세 구조를 평면도로 나란히 놓고, 장단점·판별 문장·거버넌스와의 경계까지 정리한다.</description>
+  </item>
+  <item>
     <title>여러 서브타입을 한 상자에 — Single Type 변환과 세 가지 방법</title>
     <link>https://biblepark.github.io/posts/2026-12-25-supertype-subtype-single-type/</link>
     <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-25-supertype-subtype-single-type/</guid>
@@ -141,30 +165,6 @@
     <pubDate>Sun, 20 Dec 2026 00:00:00 +0900</pubDate>
     <category>ADsP</category>
     <description>지식은 머릿속에만 있는 암묵지와 문서·언어로 꺼낸 형식지, 두 종류다. 이 둘 사이를 오가는 전환이 SECI 모델이다. 사회화는 암묵지에서 암묵지로(경험의 공유), 외면화는 암묵지를 언어로 꺼내 형식지로, 결합화는 형식지들을 합쳐 새 형식지로, 내면화는 형식지를 다시 개인의 암묵지로 체화한다. 내면화를 &#x27;다른 조직에 그대로 전달만 하는 것&#x27;으로 써 놓은 보기가 왜 틀렸는지, 화살표의 출발점과 도착점으로 검산한다.</description>
-  </item>
-  <item>
-    <title>패스워드의 수명을 한 줄로 그린다 — chage 옵션 다섯 글자와 /etc/shadow의 칸</title>
-    <link>https://biblepark.github.io/posts/2026-12-20-chage-password-aging/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-20-chage-password-aging/</guid>
-    <pubDate>Sun, 20 Dec 2026 00:00:00 +0900</pubDate>
-    <category>정보보안기사</category>
-    <description>리눅스에서 패스워드의 최소·최대 사용 기간, 만료 전 경고, 만료 후 유예, 계정 만료일을 다루는 명령이 chage다. &#x27;최대 사용 기간&#x27;은 -M(MAX days). 비슷하게 생긴 -m·-W·-I·-E·-d가 수명 타임라인의 어느 지점을 가리키는지, 그 값이 /etc/shadow의 어느 칸에 들어가는지 한 줄 위에 올려 놓고 정리한다.</description>
-  </item>
-  <item>
-    <title>복귀 주소 앞의 파수꾼 — 스택 카나리, 넘쳐 오는 버퍼를 어떻게 잡는가</title>
-    <link>https://biblepark.github.io/posts/2026-12-19-stack-canary-return-address/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-19-stack-canary-return-address/</guid>
-    <pubDate>Sat, 19 Dec 2026 00:00:00 +0900</pubDate>
-    <category>정보보안기사</category>
-    <description>스택 버퍼 오버플로는 버퍼에서 시작해 높은 주소 쪽으로 채워 올라가며 결국 복귀 주소를 덮어쓴다. 스택 카나리는 그 길목, 복귀 주소 바로 앞에 무작위 값을 심어 두고 함수가 끝날 때 값이 바뀌었는지 대조해 실행을 멈추는 기법이다. ASLR·NX/DEP와 무엇을 막는지가 어떻게 다른지, &#x27;복귀 주소 이전&#x27;이라는 표현의 진짜 뜻까지 짚는다.</description>
-  </item>
-  <item>
-    <title>네 개의 방, 하나의 허브 — ERP와 CRM·SCM·KMS 구분하기</title>
-    <link>https://biblepark.github.io/posts/2026-12-19-erp-integrated-resource-hub/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-19-erp-integrated-resource-hub/</guid>
-    <pubDate>Sat, 19 Dec 2026 00:00:00 +0900</pubDate>
-    <category>ADsP</category>
-    <description>생산·재고·인사·회계가 저마다 다른 장부를 들고 있으면 같은 재고도 부서마다 숫자가 달라진다. 이 네 방을 하나의 데이터베이스로 묶는 허브가 ERP다. 방 안을 묶는 ERP, 고객을 향하는 CRM, 기업 사이 공급망을 잇는 SCM, 지식을 모으는 KMS를 &#x27;무엇을 하나로 묶는가&#x27;로 갈라 놓으면 보기 네 개가 한 번에 정리된다.</description>
   </item>
 </channel>
 </rss>
