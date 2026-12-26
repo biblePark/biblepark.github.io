@@ -7,6 +7,30 @@
   <language>ko</language>
   <atom:link href="https://biblepark.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>봉투에 찍는 전자 도장 — DNSSEC은 무결성을 증명하고 내용은 숨기지 않는다</title>
+    <link>https://biblepark.github.io/posts/2026-12-27-dnssec-integrity/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-27-dnssec-integrity/</guid>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 +0900</pubDate>
+    <category>정보보안기사</category>
+    <description>DNSSEC은 DNS 응답에 전자서명을 붙여 &#x27;이 응답이 진짜 그 존에서 왔고 변조되지 않았다&#x27;는 것을 증명한다. RRSIG·DNSKEY·DS 레코드가 루트부터 이어지는 신뢰 사슬을 만들지만, 질의와 응답의 내용을 암호화하지는 않는다 — 기밀성은 DoH·DoT가 맡는다. 두 기술이 각각 무엇을 주고 무엇을 주지 않는지 구분한다.</description>
+  </item>
+  <item>
+    <title>흩어진 기준을 하나로 모은다 — 데이터 거버넌스의 원칙·조직·프로세스</title>
+    <link>https://biblepark.github.io/posts/2026-12-27-data-governance/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-27-data-governance/</guid>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 +0900</pubDate>
+    <category>ADsP</category>
+    <description>부서마다 날짜 형식이 제각각이면 같은 날이 세 가지 값으로 쌓인다. 데이터 거버넌스는 원칙·조직·프로세스 세 부품으로 전사 데이터의 표준·품질·보안을 하나의 기준으로 묶는 체계다. 통제를 없애는 일이 아니라 기준을 통일하고 책임을 명확히 하는 일이라는 점, 관리 대상 세 가지를 도해와 함께 정리한다.</description>
+  </item>
+  <item>
+    <title>값이 설 자리를 미리 정해 둔다 — 속성과 도메인(Domain)</title>
+    <link>https://biblepark.github.io/posts/2026-12-27-attribute-domain/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-27-attribute-domain/</guid>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 +0900</pubDate>
+    <category>SQLD</category>
+    <description>속성 하나가 가질 수 있는 값의 범위를 미리 정해 둔 것이 도메인이다. 데이터 타입·길이·허용 값 목록이 울타리를 만들고, 그 밖의 값은 컬럼에 들어오지 못한다. 인스턴스·카디널리티·옵셔널리티와 무엇이 다른지, 관계의 차수까지 나란히 놓고 구분한다.</description>
+  </item>
+  <item>
     <title>신청번호 → 강사번호 → 강사명 — 사슬을 끊는 제3정규형</title>
     <link>https://biblepark.github.io/posts/2026-12-26-transitive-dependency-3nf/</link>
     <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-26-transitive-dependency-3nf/</guid>
@@ -141,30 +165,6 @@
     <pubDate>Mon, 21 Dec 2026 00:00:00 +0900</pubDate>
     <category>SQLD</category>
     <description>데이터 모델링은 업무를 한 방향에서만 보지 않는다. 무엇이 저장되는지를 묻는 데이터 관점(What), 어떻게 처리되는지를 묻는 프로세스 관점(How), 처리 방식이 데이터에 어떤 영향을 주는지 함께 보는 상관 관점(Interaction)이 있다. 같은 도서관 대출 업무를 세 렌즈로 나눠 보고, 보기의 &#x27;객체 관점&#x27;이 왜 이 분류에 없는지 검산한다.</description>
-  </item>
-  <item>
-    <title>빅데이터를 굴리는 세 바퀴 — 데이터·기술·인력, 예산은 왜 빠졌나</title>
-    <link>https://biblepark.github.io/posts/2026-12-21-bigdata-three-elements/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-21-bigdata-three-elements/</guid>
-    <pubDate>Mon, 21 Dec 2026 00:00:00 +0900</pubDate>
-    <category>ADsP</category>
-    <description>빅데이터를 활용하려면 데이터 그 자체, 데이터를 다루는 기술, 그리고 그것을 해석할 인력이 함께 있어야 한다. 이 셋이 빅데이터 활용의 3대 요소다. 예산은 프로젝트를 움직이는 중요한 조건이지만 3대 요소에는 들어가지 않는다. 빅데이터의 특성 3V(Volume·Variety·Velocity)와 섞지 않도록 두 삼각형을 나란히 놓고 검산한다.</description>
-  </item>
-  <item>
-    <title>긴 열쇠를 번호표 하나로 — 인조식별자, 바꾸면 얻는 것과 잃는 것</title>
-    <link>https://biblepark.github.io/posts/2026-12-20-surrogate-identifier/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-20-surrogate-identifier/</guid>
-    <pubDate>Sun, 20 Dec 2026 00:00:00 +0900</pubDate>
-    <category>SQLD</category>
-    <description>여러 속성을 이어 붙인 본질식별자는 정확하지만 길고 무겁다. 인조식별자는 그 자리에 단일 일련번호를 세워 자식이 들고 다니는 외래키를 세 컬럼에서 하나로 줄인다. 대신 원래 속성 조합의 유일성은 UNIQUE 제약이 따로 지켜야 하고, 저장 공간은 &#x27;항상&#x27; 늘지도 줄지도 않는다. &#x27;항상 더 많이 차지한다&#x27;는 보기 하나가 왜 틀렸는지, 직접 잰 값과 함께 검산한다.</description>
-  </item>
-  <item>
-    <title>머릿속과 문서 사이를 도는 나선 — SECI 모델, 지식이 바뀌는 네 갈래 길</title>
-    <link>https://biblepark.github.io/posts/2026-12-20-seci-knowledge-spiral/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-20-seci-knowledge-spiral/</guid>
-    <pubDate>Sun, 20 Dec 2026 00:00:00 +0900</pubDate>
-    <category>ADsP</category>
-    <description>지식은 머릿속에만 있는 암묵지와 문서·언어로 꺼낸 형식지, 두 종류다. 이 둘 사이를 오가는 전환이 SECI 모델이다. 사회화는 암묵지에서 암묵지로(경험의 공유), 외면화는 암묵지를 언어로 꺼내 형식지로, 결합화는 형식지들을 합쳐 새 형식지로, 내면화는 형식지를 다시 개인의 암묵지로 체화한다. 내면화를 &#x27;다른 조직에 그대로 전달만 하는 것&#x27;으로 써 놓은 보기가 왜 틀렸는지, 화살표의 출발점과 도착점으로 검산한다.</description>
   </item>
 </channel>
 </rss>

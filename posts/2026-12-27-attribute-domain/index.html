@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>값이 설 자리를 미리 정해 둔다 — 속성과 도메인(Domain) · 매일 1문제</title>
+<meta name="description" content="속성 하나가 가질 수 있는 값의 범위를 미리 정해 둔 것이 도메인이다. 데이터 타입·길이·허용 값 목록이 울타리를 만들고, 그 밖의 값은 컬럼에 들어오지 못한다. 인스턴스·카디널리티·옵셔널리티와 무엇이 다른지, 관계의 차수까지 나란히 놓고 구분한다.">
+<meta name="author" content="biblePark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f19">
+<link rel="canonical" href="https://biblepark.github.io/posts/2026-12-27-attribute-domain/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="값이 설 자리를 미리 정해 둔다 — 속성과 도메인(Domain) · 매일 1문제">
+<meta property="og:description" content="속성 하나가 가질 수 있는 값의 범위를 미리 정해 둔 것이 도메인이다. 데이터 타입·길이·허용 값 목록이 울타리를 만들고, 그 밖의 값은 컬럼에 들어오지 못한다. 인스턴스·카디널리티·옵셔널리티와 무엇이 다른지, 관계의 차수까지 나란히 놓고 구분한다.">
+<meta property="og:site_name" content="매일 1문제">
+<meta property="og:url" content="https://biblepark.github.io/posts/2026-12-27-attribute-domain/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="매일 1문제" href="/feed.xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/main.css?v=f9ea9d57">
+<script>document.documentElement.classList.add('js');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9360693700602883" crossorigin="anonymous"></script>
+
+</head>
+<body class="page-post">
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="11.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="3.4" fill="currentColor"/><path d="M14 2.5v5M14 20.5v5M2.5 14h5M20.5 14h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text"><b>매일 1문제</b><i>SQLD · ADsP · 정보보안기사</i></span>
+    </a>
+    <nav class="nav" aria-label="주제"><a class="nav-link" href="/">전체</a><a class="nav-link is-active" href="/sqld/">SQLD</a><a class="nav-link" href="/adsp/">ADsP</a><a class="nav-link" href="/security/">정보보안기사</a></nav>
+  </div>
+</header>
+<main id="main">
+<article class="post" style="--accent:#58c4dd">
+  <header class="post-head">
+    <div class="post-meta">
+      <a class="chip" href="/sqld/" style="--accent:#58c4dd">SQLD</a>
+      <time datetime="2026-12-27">2026년 12월 27일</time>
+      <span class="meta-sep">·</span>
+      <span>약 7분</span>
+      <span class="chip chip-ghost">하</span>
+    </div>
+    <h1 class="post-title">값이 설 자리를 미리 정해 둔다 — 속성과 도메인(Domain)</h1>
+    <p class="post-summary">속성 하나가 가질 수 있는 값의 범위를 미리 정해 둔 것이 도메인이다. 데이터 타입·길이·허용 값 목록이 울타리를 만들고, 그 밖의 값은 컬럼에 들어오지 못한다. 인스턴스·카디널리티·옵셔널리티와 무엇이 다른지, 관계의 차수까지 나란히 놓고 구분한다.</p>
+    <div class="post-tags"><span class="tag">도메인</span><span class="tag">속성</span><span class="tag">데이터 타입</span><span class="tag">허용 값</span><span class="tag">카디널리티</span><span class="tag">옵셔널리티</span><span class="tag">데이터 모델링</span></div>
+    <nav class="sec-chips" aria-label="글 구성"><a class="sec-chip" href="#problem"><b>1</b>오늘의 문제</a><a class="sec-chip" href="#diagram"><b>2</b>핵심 원리 도해</a><a class="sec-chip" href="#explain"><b>3</b>단계별 해설 &amp; 함정 포인트</a><a class="sec-chip" href="#practice"><b>4</b>관련 연습문제</a></nav>
+  </header>
+  <div class="post-body">
+    <section class="sec sec-problem" id="problem"><header class="sec-head"><span class="sec-num">1</span><h2 class="sec-title">오늘의 문제<span class="sec-sub">기출 변형 · 1과목 데이터 모델링의 이해</span></h2></header><div class="sec-body"><p>속성이 가질 수 있는 값의 범위를 데이터 타입, 길이, 허용되는 값 목록 등으로 정해 둔 것을 무엇이라고 하는가?</p>
+<div class="quiz" data-quiz="problem" data-answer="2" data-jump="section" data-quiz-id="1"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">인스턴스(Instance)</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">도메인(Domain)</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">카디널리티(Cardinality)</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">옵셔널리티(Optionality)</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#explain">해설 보기 <span aria-hidden="true">→</span></a></div></div></div></section>
+<section class="sec sec-diagram" id="diagram"><header class="sec-head"><span class="sec-num">2</span><h2 class="sec-title">핵심 원리 도해<span class="sec-sub">속성 하나의 값이 설 수 있는 울타리</span></h2></header><div class="sec-body"><p><strong>속성(Attribute)</strong> 은 업무에서 관리하는 데이터의 성질을 나타내는 최소 단위이고, 그 속성에 <strong>어떤 값이 들어올 수 있는지</strong>를 미리 정해 둔 것이 <strong>도메인(Domain)</strong> 이다. 그림 1 왼쪽처럼 <code class="ic">등급</code> 컬럼은 <code class="ic">CHAR(1)</code> 이라는 타입과 1자라는 길이, 그리고 <code class="ic">&#x27;A&#x27;</code> · <code class="ic">&#x27;B&#x27;</code> · <code class="ic">&#x27;C&#x27;</code> 라는 허용 값 목록으로 둘러싸인다. 울타리 밖의 <code class="ic">&#x27;D&#x27;</code> 는 값이 될 수 없다. 문제가 묻는 &quot;값의 범위&quot;가 바로 이 울타리다. 정답은 ② <strong>도메인</strong>이다.</p>
+<figure class="fig">
+<svg viewBox="0 0 760 510" role="img" aria-labelledby="ad-t">
+  <title id="ad-t">도메인 도해. 왼쪽 위 등급 속성 컬럼이 노란 점선 울타리 안의 허용 값 A, B, C 로 이어지고, 울타리 밖의 값 D 는 빨간 표시로 막혀 있다. 오른쪽에는 인스턴스·카디널리티·옵셔널리티·도메인 네 개념이 한 줄씩 정리되어 있고 도메인이 초록색 정답으로 표시된다. 아래 네 카드에서 2번 도메인이 초록색 정답이다.</title>
+  <defs>
+    <marker id="ad-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8fd8ea"/>
+    </marker>
+    <marker id="ad-rd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#fc6255"/>
+    </marker>
+    <radialGradient id="ad-glow" cx="50%" cy="6%" r="80%">
+      <stop offset="0%" stop-color="#58c4dd" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#58c4dd" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="760" height="510" fill="url(#ad-glow)"/>
+  <text x="380" y="22" text-anchor="middle" style="fill:#8fd8ea;font-size:11px">도메인(Domain) — 속성 하나의 값이 설 수 있는 범위를 미리 정해 둔다</text>
+  <rect x="20" y="36" width="360" height="296" rx="12" fill="#58c4dd" fill-opacity="0.04" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.3"/>
+  <text x="34" y="58" style="fill:#8fd8ea;font-size:11.5px;font-weight:700">속성 하나 · 등급</text>
+  <text x="34" y="74" style="fill:#9fb0c8;font-size:8.5px">컬럼에 어떤 값이 들어올 수 있는지 정해 둔 것이 도메인</text>
+  <rect x="42" y="88" width="180" height="38" rx="7" fill="#58c4dd" fill-opacity="0.08" stroke="#58c4dd" stroke-opacity="0.6" stroke-width="1.2"/>
+  <text x="132" y="105" text-anchor="middle" style="fill:#d3e9f2;font-size:10px;font-weight:700">등급  CHAR(1)</text>
+  <text x="132" y="119" text-anchor="middle" style="fill:#9fb0c8;font-size:8px">속성(Attribute)</text>
+  <line x1="132" y1="126" x2="132" y2="146" stroke="#8fd8ea" stroke-width="1.5" marker-end="url(#ad-ar)"/>
+  <rect x="42" y="150" width="316" height="112" rx="10" fill="#f4d03f" fill-opacity="0.05" stroke="#f4d03f" stroke-opacity="0.7" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <text x="54" y="168" style="fill:#f7e39a;font-size:9.5px;font-weight:700">도메인 D(등급) = CHAR(1) × { 'A', 'B', 'C' }</text>
+  <rect x="58" y="180" width="76" height="36" rx="6" fill="#f4d03f" fill-opacity="0.12" stroke="#f4d03f" stroke-opacity="0.7" stroke-width="1.1"/>
+  <text x="96" y="203" text-anchor="middle" style="fill:#f7e39a;font-size:12px;font-weight:700">'A'</text>
+  <rect x="144" y="180" width="76" height="36" rx="6" fill="#f4d03f" fill-opacity="0.12" stroke="#f4d03f" stroke-opacity="0.7" stroke-width="1.1"/>
+  <text x="182" y="203" text-anchor="middle" style="fill:#f7e39a;font-size:12px;font-weight:700">'B'</text>
+  <rect x="230" y="180" width="76" height="36" rx="6" fill="#f4d03f" fill-opacity="0.12" stroke="#f4d03f" stroke-opacity="0.7" stroke-width="1.1"/>
+  <text x="268" y="203" text-anchor="middle" style="fill:#f7e39a;font-size:12px;font-weight:700">'C'</text>
+  <text x="54" y="236" style="fill:#c3ccdf;font-size:8.5px">허용 값 목록 — 타입(문자형)과 길이(1자)가 함께 울타리를 이룬다</text>
+  <text x="54" y="252" style="fill:#9fb0c8;font-size:8px">'A' · 'B' · 'C' 셋만 값이 될 수 있다</text>
+  <rect x="150" y="276" width="48" height="28" rx="6" fill="#fc6255" fill-opacity="0.10" stroke="#fc6255" stroke-opacity="0.7" stroke-width="1.2"/>
+  <text x="174" y="295" text-anchor="middle" style="fill:#ff9b91;font-size:12px;font-weight:700">'D'</text>
+  <line x1="174" y1="276" x2="174" y2="266" stroke="#fc6255" stroke-width="1.5" marker-end="url(#ad-rd)"/>
+  <line x1="166" y1="270" x2="182" y2="262" stroke="#fc6255" stroke-width="2.2"/>
+  <text x="210" y="288" style="fill:#ff9b91;font-size:8.5px;font-weight:700">울타리 밖 값 → 도메인 위반</text>
+  <text x="210" y="302" style="fill:#c3ccdf;font-size:8px">허용 목록에 없어 컬럼에 들어오지 못한다</text>
+  <text x="34" y="322" style="fill:#9fb0c8;font-size:8px">※ NULL 은 값이 아니라 '값이 없음' — 별도로 NOT NULL 제약이 정한다</text>
+  <rect x="396" y="36" width="344" height="296" rx="12" fill="#58c4dd" fill-opacity="0.04" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.3"/>
+  <text x="410" y="58" style="fill:#8fd8ea;font-size:11.5px;font-weight:700">이름이 비슷한 네 가지 — 묻는 질문이 다르다</text>
+  <rect x="408" y="70" width="320" height="50" rx="7" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.4" stroke-width="1.1"/>
+  <text x="420" y="88" style="fill:#d3e9f2;font-size:9.5px;font-weight:700">인스턴스 Instance — 엔터티의 한 건(행)</text>
+  <text x="420" y="106" style="fill:#c3ccdf;font-size:8.5px">예: 고객 'C001 김철수' 한 명</text>
+  <rect x="408" y="126" width="320" height="50" rx="7" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.4" stroke-width="1.1"/>
+  <text x="420" y="144" style="fill:#d3e9f2;font-size:9.5px;font-weight:700">카디널리티 Cardinality — 상대가 몇 개와 대응하나</text>
+  <text x="420" y="162" style="fill:#c3ccdf;font-size:8.5px">예: 고객 1명 ↔ 주문 여러 건 → 1:M</text>
+  <rect x="408" y="182" width="320" height="50" rx="7" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.4" stroke-width="1.1"/>
+  <text x="420" y="200" style="fill:#d3e9f2;font-size:9.5px;font-weight:700">옵셔널리티 Optionality — 반드시 있어야 하나</text>
+  <text x="420" y="218" style="fill:#c3ccdf;font-size:8.5px">예: 주문 없는 고객도 허용 → 선택(Optional)</text>
+  <rect x="408" y="238" width="320" height="62" rx="7" fill="#83c167" fill-opacity="0.10" stroke="#83c167" stroke-opacity="0.8" stroke-width="1.5"/>
+  <text x="420" y="257" style="fill:#b9dcab;font-size:9.5px;font-weight:700">도메인 Domain — 속성 값의 범위</text>
+  <text x="718" y="257" text-anchor="end" style="fill:#b9dcab;font-size:8.5px;font-weight:700">정답</text>
+  <text x="420" y="275" style="fill:#c3ccdf;font-size:8.5px">데이터 타입 · 길이 · 허용 값 목록으로 정한다</text>
+  <text x="420" y="291" style="fill:#c3ccdf;font-size:8.5px">예: 등급은 'A' · 'B' · 'C' 중 하나</text>
+  <text x="410" y="320" style="fill:#9fb0c8;font-size:8px">관계의 차수(Degree) = 관계에 참여하는 엔터티의 수 (2개면 이항 관계)</text>
+  <rect x="20" y="346" width="171" height="70" rx="9" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="34" y="367" style="fill:#8fd8ea;font-size:10.5px;font-weight:700">① 인스턴스</text>
+  <text x="34" y="385" style="fill:#c3ccdf;font-size:8.5px">엔터티의 실제 한 건</text>
+  <text x="34" y="400" style="fill:#c3ccdf;font-size:8.5px">예: 고객 한 명</text>
+  <rect x="203" y="346" width="171" height="70" rx="9" fill="#83c167" fill-opacity="0.10" stroke="#83c167" stroke-opacity="0.8" stroke-width="1.5"/>
+  <text x="217" y="367" style="fill:#b9dcab;font-size:10.5px;font-weight:700">② 도메인(Domain)</text>
+  <text x="360" y="367" text-anchor="end" style="fill:#b9dcab;font-size:8.5px;font-weight:700">정답</text>
+  <text x="217" y="385" style="fill:#c3ccdf;font-size:8.5px">속성 값의 범위</text>
+  <text x="217" y="400" style="fill:#c3ccdf;font-size:8.5px">타입·길이·허용 값</text>
+  <rect x="386" y="346" width="171" height="70" rx="9" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="400" y="367" style="fill:#8fd8ea;font-size:10.5px;font-weight:700">③ 카디널리티</text>
+  <text x="400" y="385" style="fill:#c3ccdf;font-size:8.5px">상대 인스턴스의 수</text>
+  <text x="400" y="400" style="fill:#c3ccdf;font-size:8.5px">1:1 · 1:M · M:N</text>
+  <rect x="569" y="346" width="171" height="70" rx="9" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="583" y="367" style="fill:#8fd8ea;font-size:10.5px;font-weight:700">④ 옵셔널리티</text>
+  <text x="583" y="385" style="fill:#c3ccdf;font-size:8.5px">상대가 반드시 있어야 하나</text>
+  <text x="583" y="400" style="fill:#c3ccdf;font-size:8.5px">필수 · 선택</text>
+  <rect x="20" y="430" width="720" height="44" rx="10" fill="#83c167" fill-opacity="0.08" stroke="#83c167" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="36" y="457" style="fill:#b9dcab;font-size:10.5px;font-weight:700">정답 ② 도메인 — 속성이 가질 수 있는 값의 범위를 타입·길이·허용 값으로 정해 둔 것</text>
+  <text x="380" y="494" text-anchor="middle" style="fill:#7c8aa8;font-size:9.5px">보기 ① 인스턴스 ✕ · ② 도메인 ○ (정답) · ③ 카디널리티 ✕ · ④ 옵셔널리티 ✕</text>
+</svg>
+<figcaption>그림 1 — <code>등급</code> 컬럼 아래의 노란 점선 울타리가 <b>도메인</b>이다. 타입·길이·허용 값 목록이 값의 범위를 정하고, <code>'D'</code> 처럼 목록 밖의 값은 들어오지 못한다.</figcaption>
+</figure>
+<ul class="legend">
+<li><i style="--c:#f4d03f"></i><b>도메인 — 값의 울타리</b> 데이터 타입, 길이, 허용 값 목록이 속성 하나의 값 범위를 정한다.</li>
+<li><i style="--c:#fc6255"></i><b>도메인 위반</b> 허용 값 목록 밖의 값은 컬럼에 들어오지 못한다.</li>
+<li><i style="--c:#83c167"></i><b>정답 ② 도메인</b> "데이터 타입, 길이, 허용되는 값 목록" 이 도메인의 정의다.</li>
+</ul></div></section>
+<section class="sec sec-explain" id="explain"><header class="sec-head"><span class="sec-num">3</span><h2 class="sec-title">단계별 해설 &amp; 함정 포인트<span class="sec-sub">네 단계로 따라가기</span></h2></header><div class="sec-body"><h3 class="md-h">1단계 — 속성과 도메인: 컬럼과 그 아래 울타리</h3>
+<p><strong>속성(Attribute)</strong> 은 업무에서 관리하려는 인스턴스의 성질을 나타내는 가장 작은 데이터 단위다. 고객 엔터티의 <code class="ic">고객명</code>, <code class="ic">등급</code>, <code class="ic">가입일</code> 이 모두 속성이다. 속성 하나는 <strong>하나의 값</strong>만 가진다 — 그래서 <code class="ic">등급</code> 컬럼에는 <code class="ic">&#x27;A&#x27;</code> 하나만, <code class="ic">고객명</code> 에는 한 사람의 이름 하나만 들어간다.</p>
+<p>그 컬럼에 <strong>어떤 값이 들어올 수 있는지</strong>를 미리 정해 둔 것이 <strong>도메인(Domain)</strong> 이다.</p>
+<div class="table-wrap"><table><thead><tr><th>구성 요소</th><th>하는 일</th><th>예 (<code class="ic">등급</code> 속성)</th></tr></thead><tbody><tr><td>데이터 타입</td><td>값의 종류를 정한다</td><td>문자형 <code class="ic">CHAR</code></td></tr><tr><td>길이</td><td>값이 차지하는 길이를 정한다</td><td><code class="ic">1</code> 자</td></tr><tr><td>허용 값 목록</td><td>실제로 허용되는 값의 집합</td><td><code class="ic">&#x27;A&#x27;</code>, <code class="ic">&#x27;B&#x27;</code>, <code class="ic">&#x27;C&#x27;</code></td></tr><tr><td>형식·제약</td><td>값이 지켜야 하는 모양·범위</td><td><code class="ic">CHECK</code> 조건 등</td></tr></tbody></table></div>
+<div class="formula-box"><p><span class="math-block">\[D(\text{등급}) = \{\, x \in \text{CHAR}(1) : x \in \{\text{'A'}, \text{'B'}, \text{'C'}\} \,\}\]</span></p></div>
+<p>이 울타리 안에 있는 값만 속성 값이 될 수 있다. 값 하나하나가 아니라 <strong>후보 전체의 범위</strong>를 정해 둔다는 점이 핵심이다.</p>
+<h3 class="md-h">2단계 — 도메인은 데이터 타입 하나가 아니다</h3>
+<p>&quot;도메인 = 데이터 타입&quot;이라고 기억하면 함정에 빠진다. <code class="ic">CHAR(1)</code> 은 &quot;한 글자 문자&quot;라는 <strong>형식</strong>만 말할 뿐, <code class="ic">&#x27;D&#x27;</code> 나 <code class="ic">&#x27;Z&#x27;</code> 가 들어오는 것은 막지 못한다. 도메인은 <strong>타입 + 길이 + 허용 값(과 형식)</strong> 을 모두 묶은 범위다.</p>
+<figure class="code"><div class="code-head"><span class="code-lang">sql</span><button class="code-copy" type="button" data-copy>복사</button></div><pre><code class="lang-sql"><span class="tok-k">CREATE</span> <span class="tok-k">TABLE</span> 고객 (
+  고객번호  NUMBER(<span class="tok-n">8</span>)    <span class="tok-k">PRIMARY</span> <span class="tok-k">KEY</span>,
+  고객명    VARCHAR2(<span class="tok-n">20</span>) <span class="tok-k">NOT</span> <span class="tok-k">NULL</span>,                       <span class="tok-c">-- 타입·길이</span>
+  등급      CHAR(<span class="tok-n">1</span>)      <span class="tok-k">CHECK</span> (등급 <span class="tok-k">IN</span> (<span class="tok-s">&#x27;A&#x27;</span>,<span class="tok-s">&#x27;B&#x27;</span>,<span class="tok-s">&#x27;C&#x27;</span>)),  <span class="tok-c">-- 허용 값 목록</span>
+  가입일    DATE                                         <span class="tok-c">-- 날짜 형식</span>
+);</code></pre></figure>
+<p>표준 SQL에는 재사용 가능한 도메인을 만드는 <code class="ic">CREATE DOMAIN</code> 문도 있다(PostgreSQL 등에서 지원).</p>
+<figure class="code"><div class="code-head"><span class="code-lang">sql</span><button class="code-copy" type="button" data-copy>복사</button></div><pre><code class="lang-sql"><span class="tok-k">CREATE</span> DOMAIN 등급코드 <span class="tok-k">AS</span> CHAR(<span class="tok-n">1</span>)
+  <span class="tok-k">CHECK</span> (VALUE <span class="tok-k">IN</span> (<span class="tok-s">&#x27;A&#x27;</span>, <span class="tok-s">&#x27;B&#x27;</span>, <span class="tok-s">&#x27;C&#x27;</span>));</code></pre></figure>
+<p>문법은 달라도 하는 일은 같다 — <strong>한 속성의 값 세계를 미리 잘라 두는 것</strong>이다.</p>
+<aside class="callout callout-trap"><div class="callout-label">&quot;도메인이 NULL 허용 여부까지 정한다&quot;</div><div class="callout-body"><p><code class="ic">NULL</code> 은 도메인 <span class="math-inline">\(D\)</span> 안의 값이 아니라 &quot;<strong>값이 없음</strong>&quot;을 나타내는 특별한 표지다. 도메인은 값의 범위를 정하고, <code class="ic">NULL</code> 을 허용할지는 <code class="ic">NOT NULL</code> 제약이 따로 정한다. &quot;도메인에 NULL 이 포함된다/안 된다&quot;는 문장은 정확하지 않다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">&quot;타입만 맞으면 도메인 안이다&quot;</div><div class="callout-body"><p><code class="ic">이름 VARCHAR2(20)</code> 에 21자를 넣으면 타입은 문자형으로 같지만 <strong>길이 조건</strong>을 벗어난 값이다. <code class="ic">등급 CHAR(1)</code> 에 <code class="ic">&#x27;D&#x27;</code> 를 넣으면 타입과 길이는 맞지만 <strong>허용 값 목록</strong>을 벗어났다. 어느 하나라도 어기면 도메인 위반이다 — 정리하면 <span class="math-inline">\(x \in D(\text{등급})\)</span> 인 값만 저장되고, <span class="math-inline">\(x \notin D(\text{등급})\)</span> 인 값은 거부된다.</p></div></aside>
+<h3 class="md-h">3단계 — 헷갈리는 세 단어와 나란히 놓는다</h3>
+<div class="table-wrap"><table><thead><tr><th>용어</th><th>묻는 질문</th><th>답의 모양</th><th>이 표에서</th></tr></thead><tbody><tr><td><strong>인스턴스(Instance)</strong></td><td>엔터티의 실제 데이터는?</td><td>한 건(행)</td><td>고객 <code class="ic">C001 김철수</code> 한 명</td></tr><tr><td><strong>카디널리티(Cardinality)</strong></td><td>한 인스턴스가 상대 인스턴스 <strong>몇 개</strong>와 대응하나?</td><td>1:1 · 1:M · M:N</td><td>고객 한 명은 주문 여러 건 → 1:M</td></tr><tr><td><strong>옵셔널리티(Optionality)</strong></td><td>상대 인스턴스가 <strong>반드시</strong> 있어야 하나?</td><td>필수(Mandatory) / 선택(Optional)</td><td>주문 없는 고객도 허용 → 선택</td></tr><tr><td><strong>도메인(Domain)</strong></td><td>속성이 가질 수 있는 <strong>값의 범위</strong>는?</td><td>타입 · 길이 · 허용 값</td><td>등급은 <code class="ic">&#x27;A&#x27;</code>, <code class="ic">&#x27;B&#x27;</code>, <code class="ic">&#x27;C&#x27;</code> 중 하나</td></tr></tbody></table></div>
+<aside class="callout callout-note"><div class="callout-label">관계 차수(Degree)도 이름이 비슷하다</div><div class="callout-body"><p>관계에 참여하는 엔터티의 수가 <strong>차수(Degree)</strong>(둘이면 이항 관계), 한 인스턴스에 대응하는 상대 인스턴스의 수가 <strong>카디널리티(Cardinality)</strong>, 대응이 비어도 되는지가 <strong>옵셔널리티(Optionality)</strong> 다. 세 단어가 모두 &quot;관계&quot; 쪽 용어라서 <strong>도메인(속성 값의 범위)</strong> 과 섞이지 않게 구분해 둔다.</p></div></aside>
+<div class="formula-box"><p><span class="math-block">\[\underbrace{\text{속성 값의 범위}}_{\text{도메인}} \;\neq\; \underbrace{\text{실제 데이터 한 건}}_{\text{인스턴스}} \;\neq\; \underbrace{\text{상대 몇 개} \cdot \text{필수/선택}}_{\text{카디널리티} \cdot \text{옵셔널리티}}\]</span></p></div>
+<h3 class="md-h">4단계 — 보기를 하나씩 검산</h3>
+<div class="table-wrap"><table><thead><tr><th>보기</th><th>판정</th><th>근거</th></tr></thead><tbody><tr><td>① 인스턴스(Instance)</td><td><strong>X</strong></td><td>엔터티의 실제 한 건(행)이다. 값의 범위가 아니다</td></tr><tr><td>② <strong>도메인(Domain)</strong></td><td><strong>O → 정답</strong></td><td>속성이 가질 수 있는 값의 범위 — 데이터 타입, 길이, 허용 값 목록</td></tr><tr><td>③ 카디널리티(Cardinality)</td><td><strong>X</strong></td><td>관계에서 한 인스턴스에 대응하는 상대 인스턴스의 수(1:1, 1:M, M:N)다</td></tr><tr><td>④ 옵셔널리티(Optionality)</td><td><strong>X</strong></td><td>관계에서 상대 엔터티가 반드시 있어야 하는지(필수/선택)를 나타낸다</td></tr></tbody></table></div>
+<p>문제 문장의 &quot;데이터 타입, 길이, 허용되는 값 목록&quot; 세 단어가 모두 도메인의 정의에 들어 있다. 정답은 ②다.</p>
+<aside class="callout callout-note"><div class="callout-label">한 줄 판별</div><div class="callout-body"><p><strong>&quot;속성 값의 울타리 = 도메인 · 엔터티의 한 건 = 인스턴스 · 상대 몇 개 = 카디널리티 · 반드시 있어야 하나 = 옵셔널리티.&quot;</strong></p></div></aside>
+<aside class="callout callout-note"><div class="callout-label">함께 보기</div><div class="callout-body"><ul class="md-list"><li><a href="/posts/2026-12-23-basic-designed-derived-attributes/">「현장에서 오는 속성, 설계자가 붙이는 속성, 계산해 나오는 속성 — 기본·설계·파생 속성」</a> — 속성을 값이 생기는 방식으로 나누기</li><li><a href="/posts/2026-12-22-primary-identifier-traits/">「열쇠에 빈칸은 없다 — 주식별자의 네 가지 특징과 존재성(Not Null)」</a> — 속성 중에서 키가 되는 것의 조건</li><li><a href="/posts/2026-12-20-surrogate-identifier/">「긴 열쇠를 번호표 하나로 — 인조식별자, 바꾸면 얻는 것과 잃는 것」</a> — 속성 값으로 키를 삼는 문제</li></ul></div></aside></div></section>
+<section class="sec sec-practice" id="practice"><header class="sec-head"><span class="sec-num">4</span><h2 class="sec-title">관련 연습문제<span class="sec-sub">같은 함정, 다른 옷</span></h2></header><div class="sec-body"><p>학생 테이블의 <code class="ic">성적</code> 컬럼은 값이 <code class="ic">&#x27;A&#x27;</code>, <code class="ic">&#x27;B&#x27;</code>, <code class="ic">&#x27;C&#x27;</code> 뿐이고, <code class="ic">이름</code> 컬럼은 최대 20자의 문자열이다. 이 테이블의 도메인에 대한 설명으로 <strong>옳지 않은</strong> 것은?</p>
+<div class="quiz" data-quiz="practice" data-answer="3" data-jump="reveal" data-quiz-id="2"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text"><code class="ic">성적</code> 속성의 도메인은 문자형 길이 1, 허용 값 목록 <code class="ic">{&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;}</code> 로 정의된다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text"><code class="ic">이름</code> 컬럼에 21자 문자열을 넣는 것은 도메인의 길이 조건을 벗어난 값이다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">관계에서 상대 엔터티가 반드시 있어야 하는지(필수/선택)도 도메인이 정한다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text"><code class="ic">성적</code> 컬럼에 <code class="ic">&#x27;D&#x27;</code> 를 넣으면 허용 값 목록에 없으므로 도메인을 벗어난 값이다.</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#practice">정답·풀이 보기 <span aria-hidden="true">→</span></a></div></div>
+<div class="reveal"><button class="reveal-btn" type="button" aria-expanded="false"><span class="reveal-label">정답 3번 · 풀이</span><span class="reveal-ico" aria-hidden="true"></span></button><div class="reveal-body" hidden><p><strong>관계에서 상대 엔터티가 반드시 있어야 하는지(필수/선택)도 도메인이 정한다</strong> — 이것은 도메인이 아니라 <strong>옵셔널리티(Optionality)</strong> 다.</p>
+<p>도메인은 <strong>속성 하나</strong>가 가질 수 있는 값의 범위다. 어느 엔터티와 어떤 관계로 이어지는지, 상대 인스턴스가 반드시 있어야 하는지는 관계의 성질(옵셔널리티)이지 속성 값의 범위가 아니다.</p>
+<div class="table-wrap"><table><thead><tr><th>보기</th><th>판정</th><th>근거</th></tr></thead><tbody><tr><td>① 성적 = CHAR(1) + {&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;}</td><td><strong>O</strong></td><td>타입·길이·허용 값 목록을 모두 합친 도메인이다</td></tr><tr><td>② 이름 21자 → 길이 조건 위반</td><td><strong>O</strong></td><td>최대 20자라는 도메인의 길이를 넘는다</td></tr><tr><td>③ <strong>필수/선택도 도메인이 정한다</strong></td><td><strong>✕ → 정답</strong></td><td>필수/선택은 관계의 <strong>옵셔널리티</strong>다. 도메인은 값의 범위만 정한다</td></tr><tr><td>④ 성적 &#x27;D&#x27; → 허용 값 목록 위반</td><td><strong>O</strong></td><td>목록 밖의 값이므로 도메인을 벗어난다</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>궁금한 것</th><th>답하는 개념</th></tr></thead><tbody><tr><td>어떤 값이 들어올 수 있나</td><td>도메인</td></tr><tr><td>한 건의 데이터가 무엇인가</td><td>인스턴스</td></tr><tr><td>상대가 몇 개와 이어지나</td><td>카디널리티</td></tr><tr><td>상대가 없어도 되나</td><td>옵셔널리티</td></tr></tbody></table></div>
+<aside class="callout callout-note"><div class="callout-label">출처</div><div class="callout-body"><p>59회 SQLD 복원 기출에서 다룬 속성·도메인 개념을 재구성한 학습용 문제입니다. 시험 주관 기관의 공식 기출이 아니며, 문장·보기·표·도해는 새로 만들었습니다.</p></div></aside></div></div></div></section>
+    <div class="ad-slot" data-ad-client="ca-pub-9360693700602883"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9360693700602883" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
+  </div>
+  <section class="related"><h2>같은 과목 문제</h2><ul class="archive-list"><li><a href="/posts/2026-12-26-transitive-dependency-3nf/"><time datetime="2026-12-26">2026-12-26</time><span class="row-title">신청번호 → 강사번호 → 강사명 — 사슬을 끊는 제3정규형</span></a></li><li><a href="/posts/2026-12-25-supertype-subtype-single-type/"><time datetime="2026-12-25">2026-12-25</time><span class="row-title">여러 서브타입을 한 상자에 — Single Type 변환과 세 가지 방법</span></a></li><li><a href="/posts/2026-12-24-denormalization-tradeoff/"><time datetime="2026-12-24">2026-12-24</time><span class="row-title">정규화를 되돌려 조회를 빠르게 — 반정규화와 그 대가</span></a></li></ul></section>
+  <nav class="post-nav"><a class="post-nav-item" href="/posts/2026-12-26-transitive-dependency-3nf/"><span class="pn-label">이전 문제</span><span class="pn-title">신청번호 → 강사번호 → 강사명 — 사슬을 끊는 제3정규형</span></a><a class="post-nav-item is-next" href="/posts/2026-12-27-data-governance/"><span class="pn-label">다음 문제</span><span class="pn-title">흩어진 기준을 하나로 모은다 — 데이터 거버넌스의 원칙·조직·프로세스</span></a><a class="post-nav-item is-home" href="/posts/"><span class="pn-label">목록</span><span class="pn-title">전체 글 보기</span></a></nav>
+</article>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <b>매일 1문제</b>
+      <p>오늘의 한 문제를, 그림으로 이해한다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/posts/">전체 글</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+      <a href="https://github.com/biblePark" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="footer-note">
+    <span>© biblePark · 매일 한 문제씩.</span>
+    <span class="footer-glyph" aria-hidden="true">∫</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+<script src="/assets/js/main.js?v=220e9828" defer></script>
+</body>
+</html>
