@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>선 하나가 몇 개와 이어지는가 — 관계의 차수(Cardinality) · 매일 1문제</title>
+<meta name="description" content="관계의 차수(Cardinality)는 한쪽 인스턴스 하나에 상대 인스턴스가 몇 개 대응하는지를 1:1, 1:N, M:N으로 나타낸다. 까마귀발 표기의 의미와 함께 차수·선택성(옵셔널리티)·방향성·식별성을 나란히 놓고, 네 보기를 하나씩 검산해 &#x27;몇 개&#x27;와 &#x27;반드시 있나&#x27;를 구분한다.">
+<meta name="author" content="biblePark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f19">
+<link rel="canonical" href="https://biblepark.github.io/posts/2026-12-28-relationship-cardinality/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="선 하나가 몇 개와 이어지는가 — 관계의 차수(Cardinality) · 매일 1문제">
+<meta property="og:description" content="관계의 차수(Cardinality)는 한쪽 인스턴스 하나에 상대 인스턴스가 몇 개 대응하는지를 1:1, 1:N, M:N으로 나타낸다. 까마귀발 표기의 의미와 함께 차수·선택성(옵셔널리티)·방향성·식별성을 나란히 놓고, 네 보기를 하나씩 검산해 &#x27;몇 개&#x27;와 &#x27;반드시 있나&#x27;를 구분한다.">
+<meta property="og:site_name" content="매일 1문제">
+<meta property="og:url" content="https://biblepark.github.io/posts/2026-12-28-relationship-cardinality/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="매일 1문제" href="/feed.xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/main.css?v=f9ea9d57">
+<script>document.documentElement.classList.add('js');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9360693700602883" crossorigin="anonymous"></script>
+
+</head>
+<body class="page-post">
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="11.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="3.4" fill="currentColor"/><path d="M14 2.5v5M14 20.5v5M2.5 14h5M20.5 14h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text"><b>매일 1문제</b><i>SQLD · ADsP · 정보보안기사</i></span>
+    </a>
+    <nav class="nav" aria-label="주제"><a class="nav-link" href="/">전체</a><a class="nav-link is-active" href="/sqld/">SQLD</a><a class="nav-link" href="/adsp/">ADsP</a><a class="nav-link" href="/security/">정보보안기사</a></nav>
+  </div>
+</header>
+<main id="main">
+<article class="post" style="--accent:#58c4dd">
+  <header class="post-head">
+    <div class="post-meta">
+      <a class="chip" href="/sqld/" style="--accent:#58c4dd">SQLD</a>
+      <time datetime="2026-12-28">2026년 12월 28일</time>
+      <span class="meta-sep">·</span>
+      <span>약 7분</span>
+      <span class="chip chip-ghost">하</span>
+    </div>
+    <h1 class="post-title">선 하나가 몇 개와 이어지는가 — 관계의 차수(Cardinality)</h1>
+    <p class="post-summary">관계의 차수(Cardinality)는 한쪽 인스턴스 하나에 상대 인스턴스가 몇 개 대응하는지를 1:1, 1:N, M:N으로 나타낸다. 까마귀발 표기의 의미와 함께 차수·선택성(옵셔널리티)·방향성·식별성을 나란히 놓고, 네 보기를 하나씩 검산해 &#x27;몇 개&#x27;와 &#x27;반드시 있나&#x27;를 구분한다.</p>
+    <div class="post-tags"><span class="tag">관계</span><span class="tag">차수</span><span class="tag">카디널리티</span><span class="tag">선택성</span><span class="tag">옵셔널리티</span><span class="tag">방향성</span><span class="tag">식별자 관계</span><span class="tag">데이터 모델링</span><span class="tag">까마귀발</span></div>
+    <nav class="sec-chips" aria-label="글 구성"><a class="sec-chip" href="#problem"><b>1</b>오늘의 문제</a><a class="sec-chip" href="#diagram"><b>2</b>핵심 원리 도해</a><a class="sec-chip" href="#explain"><b>3</b>단계별 해설 &amp; 함정 포인트</a><a class="sec-chip" href="#practice"><b>4</b>관련 연습문제</a></nav>
+  </header>
+  <div class="post-body">
+    <section class="sec sec-problem" id="problem"><header class="sec-head"><span class="sec-num">1</span><h2 class="sec-title">오늘의 문제<span class="sec-sub">기출 변형 · 1과목 데이터 모델링의 이해</span></h2></header><div class="sec-body"><p>한쪽 엔터티의 인스턴스 하나에 대응하는 상대 엔터티의 인스턴스 수를 1:1, 1:N, M:N으로 표현한 것을 무엇이라고 하는가?</p>
+<div class="quiz" data-quiz="problem" data-answer="3" data-jump="section" data-quiz-id="1"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">관계의 방향성</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">관계의 선택성(Optionality)</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">관계의 차수(Cardinality)</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">관계의 식별성</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#explain">해설 보기 <span aria-hidden="true">→</span></a></div></div></div></section>
+<section class="sec sec-diagram" id="diagram"><header class="sec-head"><span class="sec-num">2</span><h2 class="sec-title">핵심 원리 도해<span class="sec-sub">까마귀발은 &#x27;여러 개&#x27;를 뜻한다</span></h2></header><div class="sec-body"><p>두 엔터티를 잇는 선에는 <strong>세 가지 질문</strong>이 붙는다 — &quot;상대가 <strong>몇 개</strong>와 이어지나(차수)&quot;, &quot;상대가 <strong>반드시</strong> 있어야 하나(선택성)&quot;, &quot;부모 키가 자식 키로 <strong>들어가나(식별성)</strong>&quot;. 그림 1 왼쪽처럼 고객 한 명에서 주문 세 건으로 갈라지는 까마귀발 선이 바로 <strong>관계의 차수(Cardinality)</strong> 다. 한 인스턴스에 대응하는 상대 인스턴스의 수를 1:1, 1:N, M:N으로 표현한다. 정답은 ③ <strong>관계의 차수(Cardinality)</strong> 이다.</p>
+<figure class="fig">
+<svg viewBox="0 0 760 520" role="img" aria-labelledby="rc-t">
+  <title id="rc-t">관계의 차수 도해. 왼쪽 위에는 고객 1명 상자에서 세 개의 주문 상자로 갈라지는 까마귀발 선이 1대 다 관계를 나타내고, 오른쪽 위에는 1대1, 1대N, M대N 세 가지 차수 모양이 정리되어 있다. 가운데에는 방향성, 선택성, 차수, 식별성 네 개념 카드가 있고 3번 차수 카드가 초록색 정답이다. 아래에 정답 3번과 용어 참고가 적혀 있다.</title>
+  <defs>
+    <marker id="rc-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8fd8ea"/>
+    </marker>
+    <radialGradient id="rc-glow" cx="50%" cy="6%" r="80%">
+      <stop offset="0%" stop-color="#58c4dd" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#58c4dd" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="760" height="520" fill="url(#rc-glow)"/>
+  <text x="380" y="22" text-anchor="middle" style="fill:#8fd8ea;font-size:11px">관계의 차수(Cardinality) — 한 인스턴스에 대응하는 상대 인스턴스의 수 (1:1 · 1:N · M:N)</text>
+  <rect x="20" y="36" width="360" height="214" rx="12" fill="#58c4dd" fill-opacity="0.04" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.3"/>
+  <text x="34" y="58" style="fill:#8fd8ea;font-size:11.5px;font-weight:700">고객 1명 → 주문 여러 건</text>
+  <text x="34" y="75" style="fill:#9fb0c8;font-size:8.5px">까마귀발 쪽(주문)이 '여러 개'를 뜻한다</text>
+  <rect x="40" y="98" width="112" height="44" rx="8" fill="#58c4dd" fill-opacity="0.10" stroke="#58c4dd" stroke-opacity="0.7" stroke-width="1.2"/>
+  <text x="96" y="117" text-anchor="middle" style="fill:#d3e9f2;font-size:10px;font-weight:700">고객 1</text>
+  <text x="96" y="132" text-anchor="middle" style="fill:#9fb0c8;font-size:8px">C001 김철수</text>
+  <line x1="152" y1="120" x2="234" y2="120" stroke="#8fd8ea" stroke-width="1.6"/>
+  <text x="193" y="112" text-anchor="middle" style="fill:#f7e39a;font-size:9.5px;font-weight:700">1 : N</text>
+  <line x1="234" y1="120" x2="252" y2="98" stroke="#8fd8ea" stroke-width="1.4"/>
+  <line x1="234" y1="120" x2="252" y2="132" stroke="#8fd8ea" stroke-width="1.4"/>
+  <line x1="234" y1="120" x2="252" y2="166" stroke="#8fd8ea" stroke-width="1.4"/>
+  <rect x="252" y="84" width="112" height="28" rx="6" fill="#58c4dd" fill-opacity="0.07" stroke="#58c4dd" stroke-opacity="0.55" stroke-width="1.1"/>
+  <text x="262" y="102" style="fill:#d3e9f2;font-size:9px">주문 O-101</text>
+  <rect x="252" y="118" width="112" height="28" rx="6" fill="#58c4dd" fill-opacity="0.07" stroke="#58c4dd" stroke-opacity="0.55" stroke-width="1.1"/>
+  <text x="262" y="136" style="fill:#d3e9f2;font-size:9px">주문 O-102</text>
+  <rect x="252" y="152" width="112" height="28" rx="6" fill="#58c4dd" fill-opacity="0.07" stroke="#58c4dd" stroke-opacity="0.55" stroke-width="1.1"/>
+  <text x="262" y="170" style="fill:#d3e9f2;font-size:9px">주문 O-103</text>
+  <text x="34" y="204" style="fill:#c3ccdf;font-size:8.3px">· 주문 1건은 고객 1명에게만 속한다 → 주문 → 고객은 1:1</text>
+  <text x="34" y="220" style="fill:#c3ccdf;font-size:8.3px">· 고객 1명은 주문 여러 건과 이어진다 → 고객 → 주문은 1:N</text>
+  <text x="34" y="238" style="fill:#f7e39a;font-size:8.8px;font-weight:700">이 '몇 개'가 바로 관계의 차수(Cardinality)</text>
+  <rect x="396" y="36" width="344" height="214" rx="12" fill="#58c4dd" fill-opacity="0.04" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.3"/>
+  <text x="410" y="58" style="fill:#8fd8ea;font-size:11.5px;font-weight:700">차수의 세 가지 모양</text>
+  <rect x="408" y="70" width="320" height="50" rx="7" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.4" stroke-width="1.1"/>
+  <text x="424" y="100" style="fill:#f7e39a;font-size:12px;font-weight:700">1 : 1</text>
+  <text x="484" y="90" style="fill:#d3e9f2;font-size:9px;font-weight:700">사원 한 명 ↔ 사원증 한 개</text>
+  <text x="484" y="107" style="fill:#c3ccdf;font-size:8.3px">양쪽 모두 최대 1개씩 대응한다</text>
+  <rect x="408" y="126" width="320" height="50" rx="7" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.4" stroke-width="1.1"/>
+  <text x="424" y="156" style="fill:#f7e39a;font-size:12px;font-weight:700">1 : N</text>
+  <text x="484" y="146" style="fill:#d3e9f2;font-size:9px;font-weight:700">고객 한 명 ↔ 주문 여러 건</text>
+  <text x="484" y="163" style="fill:#c3ccdf;font-size:8.3px">한쪽만 여러 개 — 문제의 그림</text>
+  <rect x="408" y="182" width="320" height="50" rx="7" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.4" stroke-width="1.1"/>
+  <text x="424" y="212" style="fill:#f7e39a;font-size:12px;font-weight:700">M : N</text>
+  <text x="484" y="202" style="fill:#d3e9f2;font-size:9px;font-weight:700">학생 여러 명 ↔ 강좌 여러 개</text>
+  <text x="484" y="219" style="fill:#c3ccdf;font-size:8.3px">양쪽 모두 여러 개와 대응한다</text>
+  <rect x="20" y="270" width="171" height="96" rx="9" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="34" y="292" style="fill:#8fd8ea;font-size:10.5px;font-weight:700">① 관계의 방향성</text>
+  <text x="34" y="310" style="fill:#9fb0c8;font-size:8.3px">어느 쪽을 가리키나</text>
+  <text x="34" y="332" style="fill:#c3ccdf;font-size:8.5px">관계가 읽히는 방향</text>
+  <text x="34" y="349" style="fill:#c3ccdf;font-size:8.5px">예: 주문 → 고객</text>
+  <rect x="203" y="270" width="171" height="96" rx="9" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="217" y="292" style="fill:#8fd8ea;font-size:10.5px;font-weight:700">② 관계의 선택성</text>
+  <text x="217" y="310" style="fill:#9fb0c8;font-size:8.3px">상대가 반드시 있나</text>
+  <text x="217" y="332" style="fill:#c3ccdf;font-size:8.5px">필수(Mandatory)</text>
+  <text x="217" y="349" style="fill:#c3ccdf;font-size:8.5px">선택(Optional)</text>
+  <rect x="386" y="270" width="171" height="96" rx="9" fill="#83c167" fill-opacity="0.10" stroke="#83c167" stroke-opacity="0.8" stroke-width="1.5"/>
+  <text x="400" y="292" style="fill:#b9dcab;font-size:10.5px;font-weight:700">③ 관계의 차수</text>
+  <text x="547" y="292" text-anchor="end" style="fill:#b9dcab;font-size:8.5px;font-weight:700">정답</text>
+  <text x="400" y="310" style="fill:#9fb0c8;font-size:8.3px">상대가 몇 개인가</text>
+  <text x="400" y="332" style="fill:#c3ccdf;font-size:8.5px">1:1 · 1:N · M:N</text>
+  <text x="400" y="349" style="fill:#c3ccdf;font-size:8.5px">Cardinality</text>
+  <rect x="569" y="270" width="171" height="96" rx="9" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="583" y="292" style="fill:#8fd8ea;font-size:10.5px;font-weight:700">④ 관계의 식별성</text>
+  <text x="583" y="310" style="fill:#9fb0c8;font-size:8.3px">부모 키가 자식 키로?</text>
+  <text x="583" y="332" style="fill:#c3ccdf;font-size:8.5px">식별 / 비식별 관계</text>
+  <text x="583" y="349" style="fill:#c3ccdf;font-size:8.5px">주식별자 상속 여부</text>
+  <rect x="20" y="382" width="720" height="44" rx="10" fill="#83c167" fill-opacity="0.08" stroke="#83c167" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="36" y="409" style="fill:#b9dcab;font-size:10.5px;font-weight:700">정답 ③ 관계의 차수(Cardinality) — 한 인스턴스에 대응하는 상대 인스턴스의 수(1:1 · 1:N · M:N)</text>
+  <rect x="20" y="438" width="720" height="34" rx="9" fill="#f4d03f" fill-opacity="0.05" stroke="#f4d03f" stroke-opacity="0.45" stroke-width="1.1"/>
+  <text x="36" y="459" style="fill:#f7e39a;font-size:8.5px">용어 참고 — 문헌에 따라 '차수(Degree)'를 관계에 참여하는 엔터티 수로 쓰기도 하지만, SQLD의 관계 차수(Cardinality)는 인스턴스 대응 수다.</text>
+  <text x="380" y="500" text-anchor="middle" style="fill:#7c8aa8;font-size:9.5px">보기 ① 방향성 ✕ · ② 선택성 ✕ · ③ 차수 ○ (정답) · ④ 식별성 ✕</text>
+</svg>
+<figcaption>그림 1 — 고객 하나에서 주문 셋으로 갈라지는 까마귀발이 <b>1:N</b>. 선에 붙는 "몇 개인가"라는 질문이 <b>관계의 차수</b>이고, "반드시 있어야 하나"는 별개의 질문(선택성)이다.</figcaption>
+</figure>
+<ul class="legend">
+<li><i style="--c:#58c4dd"></i><b>관계의 차수 — 상대가 몇 개</b> 한 인스턴스에 대응하는 상대 인스턴스의 수를 1:1 · 1:N · M:N으로 표현한다.</li>
+<li><i style="--c:#f4d03f"></i><b>까마귀발 표기</b> 선 끝이 세 갈래로 갈라진 모양이 "여러 개(多)"를 뜻한다.</li>
+<li><i style="--c:#83c167"></i><b>정답 ③ 관계의 차수(Cardinality)</b> "1:1, 1:N, M:N으로 표현"이 차수의 정의 그 자체다.</li>
+</ul></div></section>
+<section class="sec sec-explain" id="explain"><header class="sec-head"><span class="sec-num">3</span><h2 class="sec-title">단계별 해설 &amp; 함정 포인트<span class="sec-sub">네 단계로 따라가기</span></h2></header><div class="sec-body"><h3 class="md-h">1단계 — 엔터티 사이의 선, 그 선에 붙는 질문</h3>
+<p>관계(Relationship)는 엔터티 사이의 업무적 연관이다. &quot;고객이 주문한다&quot;에서 고객과 주문을 잇는 선 하나를 그으면, 그 선에는 세 가지 질문이 붙는다.</p>
+<div class="table-wrap"><table><thead><tr><th>질문</th><th>이름</th><th>답의 모양</th></tr></thead><tbody><tr><td>상대가 <strong>몇 개</strong>와 이어지나?</td><td><strong>관계의 차수(Cardinality)</strong></td><td>1:1 · 1:N · M:N</td></tr><tr><td>상대가 <strong>반드시</strong> 있어야 하나?</td><td>선택성(Optionality)</td><td>필수(Mandatory) · 선택(Optional)</td></tr><tr><td>부모의 키가 자식의 키로 <strong>들어가나?</strong></td><td>식별성</td><td>식별 관계 · 비식별 관계</td></tr></tbody></table></div>
+<p>문제가 묻는 &quot;1:1, 1:N, M:N으로 표현한 것&quot;이 바로 첫 번째, <strong>관계의 차수(Cardinality)</strong> 다.</p>
+<div class="formula-box"><p><span class="math-block">\[a \in A \text{ 하나에 대응하는 } B \text{ 인스턴스의 수} \;=\; \bigl|\{\, b \in B : (a, b) \in R \,\}\bigr| \;\in\; \{\,1,\; N\,\}\]</span></p></div>
+<h3 class="md-h">2단계 — 1:1 · 1:N · M:N을 읽는 법</h3>
+<div class="table-wrap"><table><thead><tr><th>차수</th><th>뜻</th><th>예</th><th>읽는 방향</th></tr></thead><tbody><tr><td><strong>1:1</strong></td><td>한 인스턴스가 상대 <strong>최대 1개</strong>와 대응</td><td>사원 ↔ 사원증</td><td>양쪽 모두 1</td></tr><tr><td><strong>1:N</strong></td><td>한쪽은 <strong>1개</strong>, 다른 쪽은 <strong>여러 개</strong>와 대응</td><td>고객 1 ↔ 주문 N</td><td>고객에서 주문으로 가면 1:N</td></tr><tr><td><strong>M:N</strong></td><td><strong>양쪽 모두 여러 개</strong>와 대응</td><td>학생 M ↔ 강좌 N</td><td>양쪽 다 多</td></tr></tbody></table></div>
+<p>세 번째, M:N 관계는 관계형 데이터베이스에서 그대로 테이블 두 개로 표현할 수 없다. 그래서 <strong>교차(매핑) 엔터티</strong>를 하나 끼워 M:N을 1:N 두 개로 풀어낸다 — &quot;수강&quot; 엔터티가 학생과 강좌 사이에 들어가는 식이다.</p>
+<p>집합으로 말하면, <span class="math-inline">\(a \in A\)</span> 하나에 대응하는 <span class="math-inline">\(B\)</span> 인스턴스의 수가 <span class="math-inline">\(1\)</span> 이면 1:1, <span class="math-inline">\(N\)</span> 이면 1:N이다.</p>
+<aside class="callout callout-note"><div class="callout-label">고객 → 주문, 주문 → 고객: 어느 쪽에서 읽는지가 중요하다</div><div class="callout-body"><p>같은 1:N 관계도 <strong>고객에서 주문을 볼 때는 1:N</strong>, <strong>주문에서 고객을 볼 때는 N:1</strong> 이다. 문제에서 &quot;한쪽 인스턴스 하나에 대응하는 상대 인스턴스의 수&quot;라는 표현은 이 <strong>대응하는 쪽의 수</strong>를 묻는다. 고객 한 명에 주문이 세 개 매달렸으므로 고객에서 본 차수는 1:N이다.</p></div></aside>
+<h3 class="md-h">3단계 — 헷갈리는 네 단어를 나란히 놓는다</h3>
+<div class="table-wrap"><table><thead><tr><th>용어</th><th>묻는 질문</th><th>이 표에서</th></tr></thead><tbody><tr><td><strong>방향성</strong></td><td>관계를 어느 쪽에서 읽는가</td><td>주문 → 고객처럼 한쪽 방향으로 참조</td></tr><tr><td><strong>선택성(Optionality)</strong></td><td>상대 인스턴스가 <strong>반드시</strong> 있어야 하나?</td><td>&quot;주문은 반드시 고객이 있다(필수)&quot; / &quot;고객은 주문이 없어도 된다(선택)&quot;</td></tr><tr><td><strong>차수(Cardinality)</strong></td><td>상대 인스턴스가 <strong>몇 개</strong>와 이어지나?</td><td>고객 1명 ↔ 주문 여러 건 → 1:N</td></tr><tr><td><strong>식별성</strong></td><td>부모의 주식별자가 자식의 주식별자로 <strong>상속</strong>되나?</td><td>상속 → 식별 관계, 아니면 → 비식별 관계</td></tr></tbody></table></div>
+<aside class="callout callout-trap"><div class="callout-label">&quot;1:M의 M은 &#x27;최대 M개&#x27;일 뿐, 반드시 있어야 한다는 뜻이 아니다&quot;</div><div class="callout-body"><p>차수는 대응 수의 <strong>최댓값</strong>(<span class="math-inline">\(1\)</span> 또는 <span class="math-inline">\(N\)</span>)을 말한다. 주문이 <strong>하나도 없는 고객</strong>을 허용할지는 차수가 아니라 대응 수의 <strong>최솟값</strong>(<span class="math-inline">\(0\)</span> 인지 <span class="math-inline">\(1\)</span> 인지)을 정하는 <strong>선택성(옵셔널리티)</strong> 이 정한다. &quot;고객은 주문이 반드시 하나 이상 있어야 한다&quot;는 문장은 옵셔널리티(필수) 문제이지 차수 문제가 아니다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">&quot;선택성(Optionality)과 헷갈리지 않는다&quot;</div><div class="callout-body"><p>선택성은 &quot;상대가 <strong>반드시</strong> 있어야 하나?&quot;의 질문이고, 차수는 &quot;상대가 <strong>몇 개</strong>와 대응하나?&quot;의 질문이다. 교재에 따라 선택성을 <strong>선택사양(Optionality)</strong> 으로 표기하기도 하는데 같은 말이다. 선택성은 관계를 맺는 두 엔터티 중 어느 쪽이 <strong>필수</strong>인지(예: 주문이 있으면 고객은 반드시 있어야 한다)를 따진다.</p>
+<div class="formula-box"><p><span class="math-block">\[\underbrace{\text{상대가 몇 개?}}_{\text{차수(Cardinality)}} \;\neq\; \underbrace{\text{없어도 되나?}}_{\text{선택성(Optionality)}} \;\neq\; \underbrace{\text{부모 키를 물려받나?}}_{\text{식별성}}\]</span></p></div></div></aside>
+<aside class="callout callout-note"><div class="callout-label">&#x27;차수&#x27;라는 말이 두 가지로 쓰이는 문헌</div><div class="callout-body"><p>ER 모델링 문헌에는 관계에 <strong>참여하는 엔터티 수</strong>를 차수(Degree)라 부르거나(둘이면 이항 관계), 인스턴스 대응 수를 차수(Cardinality)라 부르는 경우가 섞여 있다. SQLD의 <strong>관계의 차수(Cardinality)</strong> 는 문제의 문장 그대로 <strong>인스턴스 간 대응 수(1:1, 1:N, M:N)</strong> 를 뜻한다 — 시험은 이 뜻으로 묻는다.</p></div></aside>
+<h3 class="md-h">4단계 — 보기를 하나씩 검산</h3>
+<div class="table-wrap"><table><thead><tr><th>보기</th><th>판정</th><th>근거</th></tr></thead><tbody><tr><td>① 관계의 방향성</td><td><strong>X</strong></td><td>관계가 가리키는 방향(어느 쪽에서 읽는지)이다. 대응 인스턴스의 수가 아니다</td></tr><tr><td>② 관계의 선택성(Optionality)</td><td><strong>X</strong></td><td>상대가 반드시 있어야 하는지(필수/선택)를 나타낸다</td></tr><tr><td>③ <strong>관계의 차수(Cardinality)</strong></td><td><strong>O → 정답</strong></td><td>한 인스턴스에 대응하는 상대 인스턴스의 수 — 1:1, 1:N, M:N</td></tr><tr><td>④ 관계의 식별성</td><td><strong>X</strong></td><td>부모의 주식별자가 자식의 주식별자로 상속되는지(식별/비식별)를 가른다</td></tr></tbody></table></div>
+<p>문제 문장의 &quot;1:1, 1:N, M:N으로 표현&quot;이 차수의 표기법 그 자체다. 정답은 ③이다.</p>
+<aside class="callout callout-note"><div class="callout-label">한 줄 판별</div><div class="callout-body"><p><strong>&quot;상대가 몇 개? = 차수(Cardinality) · 없어도 되나? = 선택성(Optionality) · 부모 키를 물려받나? = 식별성.&quot;</strong></p></div></aside>
+<aside class="callout callout-note"><div class="callout-label">함께 보기</div><div class="callout-body"><ul class="md-list"><li><a href="/posts/2026-12-17-identifying-vs-nonidentifying-relationship/">「부모의 키가 자식의 키 안으로 들어가는가 — 식별자 관계와 비식별자 관계」</a> — 네 번째 질문(식별성)을 그림으로</li><li><a href="/posts/2026-12-27-attribute-domain/">「값이 설 자리를 미리 정해 둔다 — 속성과 도메인(Domain)」</a> — 인스턴스·카디널리티·옵셔널리티·도메인 네 이름을 나란히 비교</li><li><a href="/posts/2026-12-18-three-level-data-modeling/">「동그라미에서 인덱스까지 — 개념·논리·물리 3단계 모델링」</a> — 관계가 어느 단계에서 그려지는지</li></ul></div></aside></div></section>
+<section class="sec sec-practice" id="practice"><header class="sec-head"><span class="sec-num">4</span><h2 class="sec-title">관련 연습문제<span class="sec-sub">같은 함정, 다른 옷</span></h2></header><div class="sec-body"><p>다음 중 관계의 차수(Cardinality)에 대한 설명으로 <strong>옳지 않은</strong> 것은?</p>
+<div class="quiz" data-quiz="practice" data-answer="2" data-jump="reveal" data-quiz-id="2"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">한 고객이 여러 주문을 낼 수 있으면 고객과 주문의 관계는 1:N이다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">상대 엔터티의 인스턴스가 반드시 존재해야 하는지 여부를 나타낸다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">1:1, 1:N, M:N으로 표현한다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">한 인스턴스에 대응하는 상대 인스턴스의 수를 나타낸다.</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#practice">정답·풀이 보기 <span aria-hidden="true">→</span></a></div></div>
+<div class="reveal"><button class="reveal-btn" type="button" aria-expanded="false"><span class="reveal-label">정답 2번 · 풀이</span><span class="reveal-ico" aria-hidden="true"></span></button><div class="reveal-body" hidden><p><strong>상대 엔터티의 인스턴스가 반드시 존재해야 하는지 여부를 나타낸다</strong> — 이것은 차수가 아니라 <strong>선택성(Optionality)</strong> 이다.</p>
+<p>차수는 <strong>몇 개</strong>와 대응하는지(1:1 · 1:N · M:N), 선택성은 <strong>반드시</strong> 있어야 하는지(필수 · 선택)를 말한다. 두 질문을 바꿔 놓은 보기가 정답이다.</p>
+<div class="table-wrap"><table><thead><tr><th>보기</th><th>판정</th><th>근거</th></tr></thead><tbody><tr><td>① 고객 1명 ↔ 주문 여러 건 → 1:N</td><td><strong>O</strong></td><td>한 인스턴스에 상대 여러 인스턴스가 대응하는 대표적인 1:N</td></tr><tr><td>② <strong>반드시 존재해야 하는지 여부</strong></td><td><strong>✕ → 정답</strong></td><td>선택성(Optionality)의 정의다. 차수는 대응 수를 본다</td></tr><tr><td>③ 1:1, 1:N, M:N으로 표현</td><td><strong>O</strong></td><td>차수의 표기법 그 자체다</td></tr><tr><td>④ 대응하는 상대 인스턴스의 수</td><td><strong>O</strong></td><td>차수의 정의 그대로다</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>궁금한 것</th><th>답하는 개념</th></tr></thead><tbody><tr><td>상대가 몇 개와 이어지나</td><td>차수(Cardinality)</td></tr><tr><td>상대가 없어도 되나</td><td>선택성(Optionality)</td></tr><tr><td>부모 키를 물려받나</td><td>식별성</td></tr><tr><td>어느 쪽에서 읽나</td><td>방향성</td></tr></tbody></table></div>
+<aside class="callout callout-note"><div class="callout-label">출처</div><div class="callout-body"><p>55회 SQLD 복원 기출에서 다룬 관계의 차수 개념을 재구성한 학습용 문제입니다. 시험 주관 기관의 공식 기출이 아니며, 문장·보기·표·도해는 새로 만들었습니다.</p></div></aside></div></div></div></section>
+    <div class="ad-slot" data-ad-client="ca-pub-9360693700602883"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9360693700602883" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
+  </div>
+  <section class="related"><h2>같은 과목 문제</h2><ul class="archive-list"><li><a href="/posts/2026-12-27-attribute-domain/"><time datetime="2026-12-27">2026-12-27</time><span class="row-title">값이 설 자리를 미리 정해 둔다 — 속성과 도메인(Domain)</span></a></li><li><a href="/posts/2026-12-26-transitive-dependency-3nf/"><time datetime="2026-12-26">2026-12-26</time><span class="row-title">신청번호 → 강사번호 → 강사명 — 사슬을 끊는 제3정규형</span></a></li><li><a href="/posts/2026-12-25-supertype-subtype-single-type/"><time datetime="2026-12-25">2026-12-25</time><span class="row-title">여러 서브타입을 한 상자에 — Single Type 변환과 세 가지 방법</span></a></li></ul></section>
+  <nav class="post-nav"><a class="post-nav-item" href="/posts/2026-12-28-bottom-up-approach/"><span class="pn-label">이전 문제</span><span class="pn-title">바닥의 문제에서 솟는 화살표 — 상향식 접근법(Bottom-Up)과 하향식</span></a><a class="post-nav-item is-next" href="/posts/2026-12-28-tftp-udp69/"><span class="pn-label">다음 문제</span><span class="pn-title">인사도 없이 파일만 던진다 — TFTP, UDP 69번의 단순함과 그 대가</span></a><a class="post-nav-item is-home" href="/posts/"><span class="pn-label">목록</span><span class="pn-title">전체 글 보기</span></a></nav>
+</article>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <b>매일 1문제</b>
+      <p>오늘의 한 문제를, 그림으로 이해한다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/posts/">전체 글</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+      <a href="https://github.com/biblePark" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="footer-note">
+    <span>© biblePark · 매일 한 문제씩.</span>
+    <span class="footer-glyph" aria-hidden="true">∫</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+<script src="/assets/js/main.js?v=220e9828" defer></script>
+</body>
+</html>

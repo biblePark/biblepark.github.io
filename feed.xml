@@ -7,6 +7,30 @@
   <language>ko</language>
   <atom:link href="https://biblepark.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>인사도 없이 파일만 던진다 — TFTP, UDP 69번의 단순함과 그 대가</title>
+    <link>https://biblepark.github.io/posts/2026-12-28-tftp-udp69/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-28-tftp-udp69/</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:00 +0900</pubDate>
+    <category>정보보안기사</category>
+    <description>TFTP(Trivial File Transfer Protocol)는 UDP 69번 포트로 파일을 읽고 쓰는 단순한 전송 프로토콜이다. FTP처럼 TCP 21번 제어 연결과 세션을 유지하지 않고, 계정 인증 절차도 없다. TFTP가 하는 일과 하지 않는 일을 FTP의 두 갈래 배관과 나란히 놓고, 보기를 하나씩 검산한다.</description>
+  </item>
+  <item>
+    <title>선 하나가 몇 개와 이어지는가 — 관계의 차수(Cardinality)</title>
+    <link>https://biblepark.github.io/posts/2026-12-28-relationship-cardinality/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-28-relationship-cardinality/</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:00 +0900</pubDate>
+    <category>SQLD</category>
+    <description>관계의 차수(Cardinality)는 한쪽 인스턴스 하나에 상대 인스턴스가 몇 개 대응하는지를 1:1, 1:N, M:N으로 나타낸다. 까마귀발 표기의 의미와 함께 차수·선택성(옵셔널리티)·방향성·식별성을 나란히 놓고, 네 보기를 하나씩 검산해 &#x27;몇 개&#x27;와 &#x27;반드시 있나&#x27;를 구분한다.</description>
+  </item>
+  <item>
+    <title>바닥의 문제에서 솟는 화살표 — 상향식 접근법(Bottom-Up)과 하향식</title>
+    <link>https://biblepark.github.io/posts/2026-12-28-bottom-up-approach/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-28-bottom-up-approach/</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:00 +0900</pubDate>
+    <category>ADsP</category>
+    <description>분석 과제를 찾는 길은 두 방향이다. 상향식(Bottom-Up)은 현업의 문제에서 출발해 가설과 프로토타이핑, 시행착오를 거치며 과제를 구체화하고, 하향식(Top-Down)은 전사 전략·비전에서 출발해 과제를 하위로 나눈다. 상향식에 대한 설명 중 하향식을 서술한 보기를 골라내는 문제를 도해와 함께 정리한다.</description>
+  </item>
+  <item>
     <title>봉투에 찍는 전자 도장 — DNSSEC은 무결성을 증명하고 내용은 숨기지 않는다</title>
     <link>https://biblepark.github.io/posts/2026-12-27-dnssec-integrity/</link>
     <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-27-dnssec-integrity/</guid>
@@ -141,30 +165,6 @@
     <pubDate>Tue, 22 Dec 2026 00:00:00 +0900</pubDate>
     <category>SQLD</category>
     <description>주식별자는 엔터티의 행을 가리키는 열쇠다. 열쇠가 갖춰야 할 특징은 유일성·최소성·불변성·존재성(Not Null) 넷이다. &#x27;NULL 값을 가질 수 없고 반드시 값이 존재해야 한다&#x27;는 문장이 왜 존재성을 가리키는지, 네 관문을 세운 도해와 PRIMARY KEY = UNIQUE + NOT NULL 제약으로 검산한다.</description>
-  </item>
-  <item>
-    <title>계정을 만들 때 읽는 규칙 상자 — /etc/login.defs와 계정 파일 네 형제</title>
-    <link>https://biblepark.github.io/posts/2026-12-22-login-defs-account-policy/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-22-login-defs-account-policy/</guid>
-    <pubDate>Tue, 22 Dec 2026 00:00:00 +0900</pubDate>
-    <category>정보보안기사</category>
-    <description>리눅스에서 UID 범위나 패스워드 사용 기간 같은 &#x27;계정 생성 기본 정책&#x27;이 모여 있는 파일은 /etc/login.defs다. /etc/passwd는 계정 정보, /etc/shadow는 패스워드 해시와 만료 정보, /etc/group은 그룹 정보를 담는 파일이라 역할이 다르다. useradd가 login.defs를 읽어 새 계정의 기본값을 채우는 흐름을 도해로 따라가고, 네 파일의 칸과 적용 시점을 비교한다.</description>
-  </item>
-  <item>
-    <title>4755의 맨 앞 4는 어디에 붙나 — 네 글자 권한을 표기 문자열로 해부</title>
-    <link>https://biblepark.github.io/posts/2026-12-21-permission-4755-setuid/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-21-permission-4755-setuid/</guid>
-    <pubDate>Mon, 21 Dec 2026 00:00:00 +0900</pubDate>
-    <category>정보보안기사</category>
-    <description>리눅스에서 파일 권한 4755는 네 글자다. 맨 앞 4는 rwx가 아니라 특수 권한으로, 4가 setuid, 2가 setgid, 1이 sticky bit다. 뒤의 7·5·5는 소유자 rwx, 그룹 r-x, 기타 r-x. 합치면 -rwsr-xr-x가 되고 소유자 실행 자리의 s가 setuid가 켜졌음을 알린다. 4755·2755·1755·0755를 직접 chmod해 확인한 표기와 함께 보기를 검산한다.</description>
-  </item>
-  <item>
-    <title>같은 업무, 세 개의 렌즈 — 데이터·프로세스·상관 관점</title>
-    <link>https://biblepark.github.io/posts/2026-12-21-modeling-three-perspectives/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-21-modeling-three-perspectives/</guid>
-    <pubDate>Mon, 21 Dec 2026 00:00:00 +0900</pubDate>
-    <category>SQLD</category>
-    <description>데이터 모델링은 업무를 한 방향에서만 보지 않는다. 무엇이 저장되는지를 묻는 데이터 관점(What), 어떻게 처리되는지를 묻는 프로세스 관점(How), 처리 방식이 데이터에 어떤 영향을 주는지 함께 보는 상관 관점(Interaction)이 있다. 같은 도서관 대출 업무를 세 렌즈로 나눠 보고, 보기의 &#x27;객체 관점&#x27;이 왜 이 분류에 없는지 검산한다.</description>
   </item>
 </channel>
 </rss>
