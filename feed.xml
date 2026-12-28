@@ -7,6 +7,30 @@
   <language>ko</language>
   <atom:link href="https://biblepark.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>사용자마다 다른 창, 하나의 통합 지도 — 3단계 스키마와 데이터 독립성</title>
+    <link>https://biblepark.github.io/posts/2026-12-29-three-level-schema/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-29-three-level-schema/</guid>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <category>SQLD</category>
+    <description>데이터베이스 스키마는 보는 사람에 따라 세 층으로 나뉜다. 사용자·응용마다 다른 외부 스키마, 조직 전체를 통합한 개념 스키마, 데이터가 물리적으로 저장되는 구조와 접근 경로를 정의하는 내부 스키마다. 두 개의 사상(mapping)이 각각 논리적·물리적 독립성을 만든다. 네 보기 중 내부 스키마에 해당하는 설명을 골라낸다.</description>
+  </item>
+  <item>
+    <title>악수는 절반만 — SYN 스캔(하프 오픈)과 포트 상태 판별</title>
+    <link>https://biblepark.github.io/posts/2026-12-29-syn-half-open-scan/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-29-syn-half-open-scan/</guid>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <category>정보보안기사</category>
+    <description>포트 스캔은 대상 포트가 열려 있는지 응답 패킷으로 알아내는 일이다. TCP Connect 스캔은 3-way 핸드셰이크를 끝까지 맺어 응용 프로그램 로그에 남기 쉽고, SYN 스캔(하프 오픈)은 SYN에 대한 응답만 보고 마지막 ACK 없이 RST로 끊는다. 응답별 판정과 다른 플래그 스캔을 나란히 놓고 네 보기를 검산한다.</description>
+  </item>
+  <item>
+    <title>대상이 먼저인가, 방법이 먼저인가 — 분석 주제 유형 2×2</title>
+    <link>https://biblepark.github.io/posts/2026-12-29-analysis-topic-types/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-29-analysis-topic-types/</guid>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0900</pubDate>
+    <category>ADsP</category>
+    <description>분석 주제 유형은 &#x27;무엇을 분석할지(대상)&#x27;와 &#x27;어떻게 분석할지(방법)&#x27;를 알고 있는지에 따라 최적화·통찰·솔루션·발견 네 가지로 나뉜다. 대상과 방법을 두 축으로 놓은 2×2 격자에서 &#x27;방법은 알지만 대상이 명확하지 않은&#x27; 칸을 찾고, 네 보기를 하나씩 검산한다.</description>
+  </item>
+  <item>
     <title>인사도 없이 파일만 던진다 — TFTP, UDP 69번의 단순함과 그 대가</title>
     <link>https://biblepark.github.io/posts/2026-12-28-tftp-udp69/</link>
     <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-28-tftp-udp69/</guid>
@@ -141,30 +165,6 @@
     <pubDate>Wed, 23 Dec 2026 00:00:00 +0900</pubDate>
     <category>ADsP</category>
     <description>EDA는 데이터를 열어 보며 구조·패턴·관계·이상값을 탐색해 가설을 발견하는 분석이다. 시각화와 요약통계량이 핵심 도구고, 상관관계와 이상값을 찾는 것도 모두 EDA다. 반면 미리 세운 가설을 통계적 검정으로 확증하는 것은 CDA(확증적 데이터 분석)다. 두 태도를 한 장의 도해로 대비하고, &#x27;해당하지 않는 것&#x27;을 묻는 문제에서 ④가 왜 CDA인지 검산한다.</description>
-  </item>
-  <item>
-    <title>현장에서 오는 속성, 설계자가 붙이는 속성, 계산해 나오는 속성 — 기본·설계·파생 속성</title>
-    <link>https://biblepark.github.io/posts/2026-12-23-basic-designed-derived-attributes/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-23-basic-designed-derived-attributes/</guid>
-    <pubDate>Wed, 23 Dec 2026 00:00:00 +0900</pubDate>
-    <category>SQLD</category>
-    <description>속성은 어디서 왔는가에 따라 기본·설계·파생 셋으로 나뉜다. 업무 현장 문서에서 그대로 뽑히면 기본 속성, 모델링 과정에서 규칙을 반영해 새로 부여한 코드·일련번호면 설계 속성, 다른 속성 값을 계산해 나오면 파생 속성이다. 세 갈래가 태어나는 곳을 한 장의 도해로 놓고, &#x27;새로 만들어 내는 속성&#x27;이라는 말에 숨은 설계 속성과 파생 속성의 함정을 검산한다.</description>
-  </item>
-  <item>
-    <title>문장으로 온 데이터, 숫자로 온 데이터 — 정성적 데이터와 정량적 데이터</title>
-    <link>https://biblepark.github.io/posts/2026-12-22-qualitative-vs-quantitative-data/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-22-qualitative-vs-quantitative-data/</guid>
-    <pubDate>Tue, 22 Dec 2026 00:00:00 +0900</pubDate>
-    <category>ADsP</category>
-    <description>같은 데이터라도 어떤 모습으로 오느냐에 따라 두 갈래로 나뉜다. 언어·문자로 오면 정성적 데이터 — 비정형 비중이 높고 주관적 해석이 개입될 수 있다. 수치·도형으로 오면 정량적 데이터 — 정형이 많고 계량·통계 분석이 가능하다. 두 유형을 한 장의 도해로 나란히 놓고, 서로의 정의를 바꿔 놓는 보기와 &#x27;항상·반드시&#x27; 같은 절대어 함정을 검산한다.</description>
-  </item>
-  <item>
-    <title>열쇠에 빈칸은 없다 — 주식별자의 네 가지 특징과 존재성(Not Null)</title>
-    <link>https://biblepark.github.io/posts/2026-12-22-primary-identifier-traits/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-22-primary-identifier-traits/</guid>
-    <pubDate>Tue, 22 Dec 2026 00:00:00 +0900</pubDate>
-    <category>SQLD</category>
-    <description>주식별자는 엔터티의 행을 가리키는 열쇠다. 열쇠가 갖춰야 할 특징은 유일성·최소성·불변성·존재성(Not Null) 넷이다. &#x27;NULL 값을 가질 수 없고 반드시 값이 존재해야 한다&#x27;는 문장이 왜 존재성을 가리키는지, 네 관문을 세운 도해와 PRIMARY KEY = UNIQUE + NOT NULL 제약으로 검산한다.</description>
   </item>
 </channel>
 </rss>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>악수는 절반만 — SYN 스캔(하프 오픈)과 포트 상태 판별 · 매일 1문제</title>
+<meta name="description" content="포트 스캔은 대상 포트가 열려 있는지 응답 패킷으로 알아내는 일이다. TCP Connect 스캔은 3-way 핸드셰이크를 끝까지 맺어 응용 프로그램 로그에 남기 쉽고, SYN 스캔(하프 오픈)은 SYN에 대한 응답만 보고 마지막 ACK 없이 RST로 끊는다. 응답별 판정과 다른 플래그 스캔을 나란히 놓고 네 보기를 검산한다.">
+<meta name="author" content="biblePark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f19">
+<link rel="canonical" href="https://biblepark.github.io/posts/2026-12-29-syn-half-open-scan/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="악수는 절반만 — SYN 스캔(하프 오픈)과 포트 상태 판별 · 매일 1문제">
+<meta property="og:description" content="포트 스캔은 대상 포트가 열려 있는지 응답 패킷으로 알아내는 일이다. TCP Connect 스캔은 3-way 핸드셰이크를 끝까지 맺어 응용 프로그램 로그에 남기 쉽고, SYN 스캔(하프 오픈)은 SYN에 대한 응답만 보고 마지막 ACK 없이 RST로 끊는다. 응답별 판정과 다른 플래그 스캔을 나란히 놓고 네 보기를 검산한다.">
+<meta property="og:site_name" content="매일 1문제">
+<meta property="og:url" content="https://biblepark.github.io/posts/2026-12-29-syn-half-open-scan/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="매일 1문제" href="/feed.xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/main.css?v=f9ea9d57">
+<script>document.documentElement.classList.add('js');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9360693700602883" crossorigin="anonymous"></script>
+
+</head>
+<body class="page-post">
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="11.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="3.4" fill="currentColor"/><path d="M14 2.5v5M14 20.5v5M2.5 14h5M20.5 14h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text"><b>매일 1문제</b><i>SQLD · ADsP · 정보보안기사</i></span>
+    </a>
+    <nav class="nav" aria-label="주제"><a class="nav-link" href="/">전체</a><a class="nav-link" href="/sqld/">SQLD</a><a class="nav-link" href="/adsp/">ADsP</a><a class="nav-link is-active" href="/security/">정보보안기사</a></nav>
+  </div>
+</header>
+<main id="main">
+<article class="post" style="--accent:#fc6255">
+  <header class="post-head">
+    <div class="post-meta">
+      <a class="chip" href="/security/" style="--accent:#fc6255">정보보안기사</a>
+      <time datetime="2026-12-29">2026년 12월 29일</time>
+      <span class="meta-sep">·</span>
+      <span>약 7분</span>
+      <span class="chip chip-ghost">중</span>
+    </div>
+    <h1 class="post-title">악수는 절반만 — SYN 스캔(하프 오픈)과 포트 상태 판별</h1>
+    <p class="post-summary">포트 스캔은 대상 포트가 열려 있는지 응답 패킷으로 알아내는 일이다. TCP Connect 스캔은 3-way 핸드셰이크를 끝까지 맺어 응용 프로그램 로그에 남기 쉽고, SYN 스캔(하프 오픈)은 SYN에 대한 응답만 보고 마지막 ACK 없이 RST로 끊는다. 응답별 판정과 다른 플래그 스캔을 나란히 놓고 네 보기를 검산한다.</p>
+    <div class="post-tags"><span class="tag">SYN 스캔</span><span class="tag">하프 오픈</span><span class="tag">포트 스캔</span><span class="tag">TCP Connect</span><span class="tag">FIN 스캔</span><span class="tag">XMAS 스캔</span><span class="tag">3-way 핸드셰이크</span><span class="tag">스텔스 스캔</span><span class="tag">네트워크 보안</span></div>
+    <nav class="sec-chips" aria-label="글 구성"><a class="sec-chip" href="#problem"><b>1</b>오늘의 문제</a><a class="sec-chip" href="#diagram"><b>2</b>핵심 원리 도해</a><a class="sec-chip" href="#explain"><b>3</b>단계별 해설 &amp; 함정 포인트</a><a class="sec-chip" href="#practice"><b>4</b>관련 연습문제</a></nav>
+  </header>
+  <div class="post-body">
+    <section class="sec sec-problem" id="problem"><header class="sec-head"><span class="sec-num">1</span><h2 class="sec-title">오늘의 문제<span class="sec-sub">기출 변형 · 2과목 네트워크 보안</span></h2></header><div class="sec-body"><p>TCP 연결을 완전히 맺지 않고 SYN 패킷에 대한 응답으로 대상 포트의 상태를 확인하는 스캔 방식은 무엇인가?</p>
+<div class="quiz" data-quiz="problem" data-answer="2" data-jump="section" data-quiz-id="1"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">TCP Connect 스캔</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">SYN 스캔(하프 오픈)</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">FIN 스캔</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">XMAS 스캔</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#explain">해설 보기 <span aria-hidden="true">→</span></a></div></div></div></section>
+<section class="sec sec-diagram" id="diagram"><header class="sec-head"><span class="sec-num">2</span><h2 class="sec-title">핵심 원리 도해<span class="sec-sub">악수 세 번, 그리고 두 번만 하는 스캔</span></h2></header><div class="sec-body"><p>포트가 열려 있는지 볼 때 <strong>TCP Connect 스캔</strong>은 그림 1 왼쪽처럼 SYN → SYN/ACK → ACK로 악수를 끝까지 맺는다. 그래서 서버의 응용 프로그램이 연결을 알아차린다. <strong>SYN 스캔(하프 오픈)</strong> 은 오른쪽처럼 SYN을 보내고 돌아온 응답만 본다 — SYN/ACK면 열림, RST/ACK면 닫힘, 무응답이면 필터링이다. 연결을 완성하지 않는 이 방식이 정답 ②다.</p>
+<figure class="fig">
+<svg viewBox="0 0 760 580" role="img" aria-labelledby="sy-t">
+  <title id="sy-t">SYN 스캔 도해. 왼쪽에는 SYN, SYN/ACK, ACK를 모두 주고받아 연결을 완성하는 TCP Connect 스캔, 오른쪽에는 SYN, SYN/ACK 뒤에 마지막 ACK 대신 RST를 보내 끊는 SYN 스캔이 있다. 그 아래에는 SYN 스캔의 응답 판정 세 칸과 네 보기 카드가 있고 2번 SYN 스캔 카드가 초록색 정답이다.</title>
+  <defs>
+    <marker id="sy-ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8fd8ea"/>
+    </marker>
+    <marker id="sy-ar-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ff9b91"/>
+    </marker>
+    <radialGradient id="sy-glow" cx="50%" cy="6%" r="80%">
+      <stop offset="0%" stop-color="#fc6255" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#fc6255" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="760" height="580" fill="url(#sy-glow)"/>
+  <text x="380" y="22" text-anchor="middle" style="fill:#ff9b91;font-size:11px">포트 스캔 — 악수를 끝까지 맺는 Connect, 절반만 하는 SYN</text>
+  <rect x="20" y="36" width="352" height="270" rx="12" fill="#58c4dd" fill-opacity="0.04" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.3"/>
+  <text x="34" y="56" style="fill:#8fd8ea;font-size:11.5px;font-weight:700">TCP Connect 스캔 — 악수를 끝까지 맺는다</text>
+  <text x="34" y="72" style="fill:#9fb0c8;font-size:8.5px">SYN → SYN/ACK → ACK, 세 번 모두 주고받는다</text>
+  <rect x="38" y="88" width="96" height="36" rx="8" fill="#58c4dd" fill-opacity="0.10" stroke="#58c4dd" stroke-opacity="0.7" stroke-width="1.2"/>
+  <text x="86" y="104" text-anchor="middle" style="fill:#d3e9f2;font-size:9.5px;font-weight:700">스캐너</text>
+  <text x="86" y="117" text-anchor="middle" style="fill:#9fb0c8;font-size:7.5px">클라이언트</text>
+  <rect x="258" y="88" width="96" height="36" rx="8" fill="#58c4dd" fill-opacity="0.10" stroke="#58c4dd" stroke-opacity="0.7" stroke-width="1.2"/>
+  <text x="306" y="104" text-anchor="middle" style="fill:#d3e9f2;font-size:9.5px;font-weight:700">대상 서버</text>
+  <text x="306" y="117" text-anchor="middle" style="fill:#9fb0c8;font-size:7.5px">포트 22 · 열려 있음</text>
+  <line x1="86" y1="124" x2="86" y2="232" stroke="#7c8aa8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="306" y1="124" x2="306" y2="232" stroke="#7c8aa8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="90" y1="148" x2="298" y2="148" stroke="#8fd8ea" stroke-width="1.4" marker-end="url(#sy-ar-b)"/>
+  <text x="194" y="142" text-anchor="middle" style="fill:#d3e9f2;font-size:8.5px;font-weight:700">① SYN</text>
+  <line x1="302" y1="184" x2="94" y2="184" stroke="#8fd8ea" stroke-width="1.4" marker-end="url(#sy-ar-b)"/>
+  <text x="194" y="178" text-anchor="middle" style="fill:#d3e9f2;font-size:8.5px;font-weight:700">② SYN/ACK</text>
+  <line x1="90" y1="220" x2="298" y2="220" stroke="#8fd8ea" stroke-width="1.4" marker-end="url(#sy-ar-b)"/>
+  <text x="194" y="214" text-anchor="middle" style="fill:#d3e9f2;font-size:8.5px;font-weight:700">③ ACK — 연결 완성</text>
+  <text x="36" y="258" style="fill:#c3ccdf;font-size:8.3px">→ 3-way 핸드셰이크가 끝까지 맺어진다</text>
+  <text x="36" y="275" style="fill:#c3ccdf;font-size:8.3px">→ 응용 프로그램 접속 기록·로그에 남기 쉽다</text>
+  <text x="36" y="292" style="fill:#9fb0c8;font-size:8.3px">OS의 connect()로 연결을 요청한다</text>
+  <rect x="388" y="36" width="352" height="270" rx="12" fill="#fc6255" fill-opacity="0.04" stroke="#fc6255" stroke-opacity="0.45" stroke-width="1.3"/>
+  <text x="402" y="56" style="fill:#ff9b91;font-size:11.5px;font-weight:700">SYN 스캔(하프 오픈) — 악수를 절반만 한다</text>
+  <text x="402" y="72" style="fill:#9fb0c8;font-size:8.5px">SYN → SYN/ACK → RST, 마지막 ACK를 생략한다</text>
+  <rect x="406" y="88" width="96" height="36" rx="8" fill="#fc6255" fill-opacity="0.08" stroke="#fc6255" stroke-opacity="0.65" stroke-width="1.2"/>
+  <text x="454" y="104" text-anchor="middle" style="fill:#d3e9f2;font-size:9.5px;font-weight:700">스캐너</text>
+  <text x="454" y="117" text-anchor="middle" style="fill:#9fb0c8;font-size:7.5px">클라이언트</text>
+  <rect x="626" y="88" width="96" height="36" rx="8" fill="#fc6255" fill-opacity="0.08" stroke="#fc6255" stroke-opacity="0.65" stroke-width="1.2"/>
+  <text x="674" y="104" text-anchor="middle" style="fill:#d3e9f2;font-size:9.5px;font-weight:700">대상 서버</text>
+  <text x="674" y="117" text-anchor="middle" style="fill:#9fb0c8;font-size:7.5px">포트 80 · 443</text>
+  <line x1="454" y1="124" x2="454" y2="232" stroke="#7c8aa8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="674" y1="124" x2="674" y2="232" stroke="#7c8aa8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="458" y1="148" x2="666" y2="148" stroke="#ff9b91" stroke-width="1.4" marker-end="url(#sy-ar-r)"/>
+  <text x="562" y="142" text-anchor="middle" style="fill:#d3e9f2;font-size:8.5px;font-weight:700">① SYN (포트로 보냄)</text>
+  <line x1="670" y1="184" x2="462" y2="184" stroke="#ff9b91" stroke-width="1.4" marker-end="url(#sy-ar-r)"/>
+  <text x="562" y="178" text-anchor="middle" style="fill:#d3e9f2;font-size:8.5px;font-weight:700">② SYN/ACK → 열림(open)</text>
+  <line x1="458" y1="220" x2="666" y2="220" stroke="#ff9b91" stroke-width="1.4" marker-end="url(#sy-ar-r)"/>
+  <text x="562" y="214" text-anchor="middle" style="fill:#d3e9f2;font-size:8.5px;font-weight:700">③ RST — 연결을 끊는다 (ACK 대신)</text>
+  <text x="404" y="258" style="fill:#c3ccdf;font-size:8.3px">→ 3-way를 완성하지 않아 응용 연결이 아니다</text>
+  <text x="404" y="275" style="fill:#c3ccdf;font-size:8.3px">→ '스텔스 스캔'이라 불리지만 방화벽·IDS엔 남는다</text>
+  <text x="404" y="292" style="fill:#9fb0c8;font-size:8.3px">→ 포트 상태는 돌아온 응답 패킷으로 판단한다</text>
+  <text x="34" y="322" style="fill:#8fd8ea;font-size:9.5px;font-weight:700">SYN 스캔의 응답 판정 — 응답 패킷의 종류가 곧 포트 상태다</text>
+  <rect x="20" y="330" width="232" height="66" rx="8" fill="#83c167" fill-opacity="0.08" stroke="#83c167" stroke-opacity="0.65" stroke-width="1.2"/>
+  <text x="34" y="350" style="fill:#b9dcab;font-size:10px;font-weight:700">SYN/ACK가 돌아오면</text>
+  <text x="34" y="368" style="fill:#d3e9f2;font-size:8.5px">→ 포트 열림 (open)</text>
+  <text x="34" y="384" style="fill:#9fb0c8;font-size:8.3px">서비스가 듣고 있다</text>
+  <rect x="264" y="330" width="232" height="66" rx="8" fill="#58c4dd" fill-opacity="0.06" stroke="#58c4dd" stroke-opacity="0.5" stroke-width="1.2"/>
+  <text x="278" y="350" style="fill:#8fd8ea;font-size:10px;font-weight:700">RST/ACK가 돌아오면</text>
+  <text x="278" y="368" style="fill:#d3e9f2;font-size:8.5px">→ 포트 닫힘 (closed)</text>
+  <text x="278" y="384" style="fill:#9fb0c8;font-size:8.3px">듣고 있지 않다</text>
+  <rect x="508" y="330" width="232" height="66" rx="8" fill="#f4d03f" fill-opacity="0.06" stroke="#f4d03f" stroke-opacity="0.5" stroke-width="1.2"/>
+  <text x="522" y="350" style="fill:#f7e39a;font-size:10px;font-weight:700">응답이 없으면</text>
+  <text x="522" y="368" style="fill:#d3e9f2;font-size:8.5px">→ 필터링 (filtered)</text>
+  <text x="522" y="384" style="fill:#9fb0c8;font-size:8.3px">방화벽이 막거나 버렸다</text>
+  <rect x="20" y="410" width="171" height="80" rx="9" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="34" y="431" style="fill:#8fd8ea;font-size:10.5px;font-weight:700">① TCP Connect</text>
+  <text x="34" y="450" style="fill:#c3ccdf;font-size:8.3px">연결을 끝까지 맺는다</text>
+  <text x="34" y="467" style="fill:#9fb0c8;font-size:8.3px">→ 응용 로그에 남기 쉽다</text>
+  <rect x="203" y="410" width="171" height="80" rx="9" fill="#83c167" fill-opacity="0.10" stroke="#83c167" stroke-opacity="0.8" stroke-width="1.5"/>
+  <text x="217" y="431" style="fill:#b9dcab;font-size:10.5px;font-weight:700">② SYN 스캔(하프 오픈)</text>
+  <text x="360" y="431" text-anchor="end" style="fill:#b9dcab;font-size:8.5px;font-weight:700">정답</text>
+  <text x="217" y="450" style="fill:#c3ccdf;font-size:8.3px">SYN 응답만 보고 판단</text>
+  <text x="217" y="467" style="fill:#b9dcab;font-size:8.3px">→ 마지막 ACK를 생략</text>
+  <rect x="386" y="410" width="171" height="80" rx="9" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="400" y="431" style="fill:#8fd8ea;font-size:10.5px;font-weight:700">③ FIN 스캔</text>
+  <text x="400" y="450" style="fill:#c3ccdf;font-size:8.3px">FIN만 보내 RST로 판정</text>
+  <text x="400" y="467" style="fill:#9fb0c8;font-size:8.3px">→ 닫힌 포트가 RST로 답한다</text>
+  <rect x="569" y="410" width="171" height="80" rx="9" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="583" y="431" style="fill:#8fd8ea;font-size:10.5px;font-weight:700">④ XMAS 스캔</text>
+  <text x="583" y="450" style="fill:#c3ccdf;font-size:8.3px">FIN·PSH·URG 조합</text>
+  <text x="583" y="467" style="fill:#9fb0c8;font-size:8.3px">→ 트리 불빛 같은 플래그</text>
+  <rect x="20" y="502" width="720" height="44" rx="10" fill="#83c167" fill-opacity="0.08" stroke="#83c167" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="36" y="529" style="fill:#b9dcab;font-size:10.5px;font-weight:700">정답 ② SYN 스캔(하프 오픈) — SYN에 SYN/ACK이면 열림, 마지막 ACK 없이 RST로 끊는다</text>
+  <text x="380" y="564" text-anchor="middle" style="fill:#7c8aa8;font-size:9.5px">보기 ②만 '연결을 완성하지 않고 응답만 본다' — ①은 완성, ③·④는 플래그 조합 스캔</text>
+</svg>
+<figcaption>그림 1 — <b>TCP Connect 스캔</b>은 3-way 핸드셰이크를 완성해 응용 프로그램이 연결을 안다. <b>SYN 스캔</b>은 SYN의 응답만 보고 <b>마지막 ACK 대신 RST</b>로 끊어, 연결을 완성하지 않는다.</figcaption>
+</figure>
+<ul class="legend">
+<li><i style="--c:#58c4dd"></i><b>TCP Connect 스캔</b> SYN → SYN/ACK → ACK를 모두 주고받는다. 연결이 성립해 응용 로그에 남기 쉽다.</li>
+<li><i style="--c:#fc6255"></i><b>SYN 스캔(하프 오픈) — 정답 ②</b> SYN에 SYN/ACK이면 열림, RST/ACK이면 닫힘. 마지막 ACK를 보내지 않는다.</li>
+<li><i style="--c:#83c167"></i><b>응답 판정</b> SYN/ACK → open · RST/ACK → closed · 무응답 → filtered.</li>
+</ul></div></section>
+<section class="sec sec-explain" id="explain"><header class="sec-head"><span class="sec-num">3</span><h2 class="sec-title">단계별 해설 &amp; 함정 포인트<span class="sec-sub">악수의 어디까지가 &#x27;연결&#x27;인가</span></h2></header><div class="sec-body"><h3 class="md-h">1단계 — 포트 스캔이 묻는 것</h3>
+<p>포트 스캔은 대상 서버의 TCP 포트마다 <strong>&quot;이 포트에서 무언가 듣고 있나?&quot;</strong> 를 묻는 일이다. 답은 패킷의 종류로 온다.</p>
+<div class="table-wrap"><table><thead><tr><th>포트 상태</th><th>의미</th></tr></thead><tbody><tr><td><strong>open(열림)</strong></td><td>해당 포트에서 서비스가 연결을 기다리고 있다</td></tr><tr><td><strong>closed(닫힘)</strong></td><td>호스트는 살아 있지만 그 포트에서 듣는 서비스는 없다</td></tr><tr><td><strong>filtered(필터링)</strong></td><td>방화벽·ACL이 패킷을 막거나 버려 응답이 오지 않는다</td></tr></tbody></table></div>
+<h3 class="md-h">2단계 — 연결을 끝까지 맺는 스캔: TCP Connect</h3>
+<p>정상적인 TCP 연결은 <strong>3-way 핸드셰이크</strong>로 시작한다.</p>
+<div class="formula-box"><p><span class="math-block">\[\text{TCP Connect}:\quad \text{SYN} \;\longrightarrow\; \text{SYN/ACK} \;\longrightarrow\; \text{ACK} \qquad(\text{3-way 완성} \;\Rightarrow\; \text{응용 프로그램이 연결을 안다})\]</span></p></div>
+<p><strong>TCP Connect 스캔</strong>은 운영체제의 <code class="ic">connect()</code>를 그대로 호출해 이 악수를 <strong>끝까지</strong> 맺는다. 연결이 성립하면 서버의 응용 프로그램이 접속을 인식하고 <strong>로그를 남긴다.</strong> 모든 운영체제에서 동작하고 결과가 정확하지만, &quot;스캔했다&quot;는 흔적이 남기 쉽다.</p>
+<h3 class="md-h">3단계 — 절반만 맺는 스캔: SYN 스캔(하프 오픈)</h3>
+<p><strong>SYN 스캔</strong>은 SYN을 보내고 <strong>돌아오는 응답만</strong> 본다. 3-way의 마지막 ACK를 보내지 않으므로 연결은 <strong>완성되지 않고</strong>, 서버의 응용 프로그램은 연결을 받지 않는다. 보내는 쪽이 응답을 받은 뒤 RST를 보내 흔적을 정리한다.</p>
+<div class="formula-box"><p><span class="math-block">\[\text{SYN 스캔}:\quad \text{SYN} \;\longrightarrow\; \begin{cases} \text{SYN/ACK} & \Rightarrow \text{open} \;\to\; \text{RST로 끊음}\\ \text{RST/ACK} & \Rightarrow \text{closed}\\ \text{응답 없음} & \Rightarrow \text{filtered} \end{cases}\]</span></p></div>
+<p>&quot;악수를 하다 말고 끊었다&quot;는 뜻에서 <strong>하프 오픈(half-open)</strong> 스캔, 연결을 완성하지 않아 흔적이 적다는 뜻에서 <strong>스텔스 스캔</strong>이라고도 부른다. 다만 SYN 패킷 자체는 방화벽·IDS에 보이므로 <strong>절대 탐지되지 않는 것은 아니다.</strong></p>
+<div class="table-wrap"><table><thead><tr><th>스캔</th><th>보내는 패킷</th><th>열림 판정</th><th>닫힘 판정</th><th>특징</th></tr></thead><tbody><tr><td><strong>TCP Connect</strong></td><td>SYN → ACK까지 완성</td><td>SYN/ACK 후 연결 성립</td><td>RST</td><td>3-way 완성 · 응용 로그에 남음</td></tr><tr><td><strong>SYN (하프 오픈)</strong></td><td>SYN</td><td><strong>SYN/ACK</strong></td><td><strong>RST/ACK</strong></td><td>마지막 ACK 생략 · 스텔스 스캔</td></tr><tr><td><strong>FIN</strong></td><td>FIN</td><td><strong>무응답</strong></td><td>RST</td><td>RFC 793 규칙 이용 · 주로 비Windows 계열</td></tr><tr><td><strong>XMAS</strong></td><td>FIN·PSH·URG</td><td>무응답</td><td>RST</td><td>플래그를 켜 크리스마스 불빛처럼</td></tr><tr><td><strong>NULL</strong></td><td>플래그 없음</td><td>무응답</td><td>RST</td><td>모든 플래그를 끈 채로 보냄</td></tr></tbody></table></div>
+<aside class="callout callout-note"><div class="callout-label">FIN·XMAS는 왜 무응답이 &#x27;열림&#x27;인가</div><div class="callout-body"><p>RFC 793에 따르면 <strong>닫힌 포트는 들어온 플래그 패킷에 RST로 답하고, 열린 포트는 무시</strong>한다. FIN·XMAS·NULL 스캔은 이 규칙을 이용한다. 반면 <strong>SYN 스캔에서 무응답은 &#x27;filtered&#x27;</strong> — SYN을 막는 방화벽이 있다는 뜻이다. 같은 &quot;무응답&quot;이라도 스캔 방식에 따라 해석이 다르다.</p></div></aside>
+<h3 class="md-h">4단계 — 보기를 하나씩 검산</h3>
+<div class="table-wrap"><table><thead><tr><th>보기</th><th>판정</th><th>근거</th></tr></thead><tbody><tr><td>① TCP Connect 스캔</td><td><strong>✕</strong></td><td>3-way 핸드셰이크를 <strong>완전히</strong> 맺는다</td></tr><tr><td>② <strong>SYN 스캔(하프 오픈)</strong></td><td><strong>O → 정답</strong></td><td>SYN에 대한 응답만 보고 연결을 완성하지 않는다</td></tr><tr><td>③ FIN 스캔</td><td><strong>✕</strong></td><td>FIN 플래그만 보내 RST 유무로 판단하는 다른 방식이다</td></tr><tr><td>④ XMAS 스캔</td><td><strong>✕</strong></td><td>FIN·PSH·URG 세 플래그를 함께 세운다</td></tr></tbody></table></div>
+<p>&quot;TCP 연결을 완전히 맺지 않고, SYN 패킷에 대한 <strong>응답</strong>으로 포트 상태를 확인&quot; — SYN을 보내는 스캔 중 연결을 완성하지 않는 것은 <strong>SYN 스캔(하프 오픈)</strong> 이다. 정답은 ②.</p>
+<aside class="callout callout-trap"><div class="callout-label">&quot;SYN 스캔은 연결을 끝까지 맺는다&quot;</div><div class="callout-body"><p>SYN 스캔은 <strong>SYN/ACK를 받은 뒤 ACK 대신 RST</strong>를 보낸다. 3-way를 완성하지 않기 때문에 응용 프로그램 입장에서는 연결이 아니다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">&quot;SYN 스캔은 탐지할 수 없다&quot;</div><div class="callout-body"><p><strong>스텔스 스캔</strong>이라는 별명은 &quot;응용 프로그램 로그에 안 남는다&quot;는 뜻에 가깝다. SYN 패킷은 방화벽·IDS·IPS에 그대로 보이므로 <strong>탐지가 불가능하다</strong>고 단정하면 안 된다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">&quot;무응답이면 열린 포트다&quot;</div><div class="callout-body"><p><strong>SYN 스캔의 무응답은 filtered</strong>(방화벽이 응답을 막음)다. 무응답을 열림으로 보는 것은 <strong>FIN·XMAS·NULL</strong> 스캔의 규칙이다. 같은 무응답을 스캔 종류에 따라 다르게 읽는다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">&quot;RST/ACK가 오면 열림이다&quot;</div><div class="callout-body"><p>SYN 스캔에서 <strong>SYN/ACK → 열림</strong>, <strong>RST/ACK → 닫힘</strong>이다. SYN/ACK와 RST/ACK를 바꿔 놓는 것이 가장 흔한 함정이다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">&quot;FIN 스캔도 SYN 스캔의 다른 이름이다&quot;</div><div class="callout-body"><p>FIN 스캔은 <strong>FIN 플래그 하나만</strong> 보내는 별개 방식이고, XMAS는 FIN·PSH·URG를 함께 세운다. 셋 다 &quot;연결을 맺지 않는다&quot;는 점은 같지만 보내는 패킷과 판정 규칙이 다르다.</p></div></aside>
+<aside class="callout callout-note"><div class="callout-label">한 줄 판별</div><div class="callout-body"><p><strong>&quot;SYN 스캔 = SYN → SYN/ACK(열림) / RST/ACK(닫힘) / 무응답(필터) · 마지막 ACK 생략 · 하프 오픈.&quot;</strong></p></div></aside>
+<aside class="callout callout-note"><div class="callout-label">함께 보기</div><div class="callout-body"><ul class="md-list"><li><a href="/posts/2026-12-28-tftp-udp69/">「인사도 없이 파일만 던진다 — TFTP, UDP 69번의 단순함과 그 대가」</a> — TCP와 UDP, 연결의 유무가 만드는 차이</li><li><a href="/posts/2026-12-25-stateful-inspection-firewall/">「방화벽이 기억하는 것 — 상태 기반(Stateful) 검사와 연결 상태 테이블」</a> — 완성되지 않은 절반의 연결을 방화벽은 어떻게 보나</li><li><a href="/posts/2026-12-26-arp-spoofing-mitm/">「IP는 그대로, MAC만 바꾼다 — ARP 스푸핑과 중간자 공격」</a> — 같은 네트워크 계층에서 위조 패킷을 다루는 또 하나의 공격</li></ul></div></aside></div></section>
+<section class="sec sec-practice" id="practice"><header class="sec-head"><span class="sec-num">4</span><h2 class="sec-title">관련 연습문제<span class="sec-sub">같은 함정, 다른 옷</span></h2></header><div class="sec-body"><p>다음 중 <strong>SYN 스캔(하프 오픈)</strong> 에 대한 설명으로 <strong>옳은</strong> 것은?</p>
+<div class="quiz" data-quiz="practice" data-answer="4" data-jump="reveal" data-quiz-id="2"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">3-way 핸드셰이크를 끝까지 완료하므로 응용 프로그램 로그에 남기 쉽다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">FIN 플래그만 보내 닫힌 포트가 RST로 답한다는 규칙을 이용한다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">SYN에 대한 응답이 없으면 포트가 열려 있다고 판단한다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">SYN에 SYN/ACK가 돌아오면 열려 있다고 판단하고, 마지막 ACK 없이 RST로 끊는다.</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#practice">정답·풀이 보기 <span aria-hidden="true">→</span></a></div></div>
+<div class="reveal"><button class="reveal-btn" type="button" aria-expanded="false"><span class="reveal-label">정답 4번 · 풀이</span><span class="reveal-ico" aria-hidden="true"></span></button><div class="reveal-body" hidden><p><strong>SYN에 SYN/ACK가 돌아오면 열려 있다고 판단하고, 마지막 ACK 없이 RST로 끊는다.</strong></p>
+<div class="table-wrap"><table><thead><tr><th>보기</th><th>판정</th><th>근거</th></tr></thead><tbody><tr><td>① 3-way를 끝까지 완료해 로그에 남음</td><td>X</td><td><strong>TCP Connect 스캔</strong>의 설명이다</td></tr><tr><td>② FIN만 보내 RST 응답으로 판단</td><td>X</td><td><strong>FIN 스캔</strong>의 설명이다</td></tr><tr><td>③ 응답이 없으면 열림</td><td>X</td><td>SYN 스캔에서 무응답은 <strong>filtered(방화벽이 막음)</strong></td></tr><tr><td>④ <strong>SYN/ACK면 열림, 마지막 ACK 없이 RST로 끊음</strong></td><td><strong>O → 정답</strong></td><td>연결을 완성하지 않는 하프 오픈 방식이다</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>스캔</th><th>보내는 패킷</th><th>열림</th><th>닫힘</th><th>무응답</th></tr></thead><tbody><tr><td>TCP Connect</td><td>SYN → ACK까지 완성</td><td>SYN/ACK</td><td>RST</td><td>(연결 실패)</td></tr><tr><td>SYN(하프 오픈)</td><td>SYN</td><td>SYN/ACK</td><td>RST/ACK</td><td>filtered</td></tr><tr><td>FIN</td><td>FIN</td><td>무응답</td><td>RST</td><td>open 또는 filtered</td></tr><tr><td>XMAS</td><td>FIN·PSH·URG</td><td>무응답</td><td>RST</td><td>open 또는 filtered</td></tr></tbody></table></div>
+<aside class="callout callout-note"><div class="callout-label">출처</div><div class="callout-body"><p>2026년 4회 정보보안기사 복원 기출에서 다룬 SYN 스캔 개념을 재구성한 학습용 문제입니다. 시험 주관 기관의 공식 기출이 아니며, 문장·보기·표·도해는 새로 만들었습니다.</p></div></aside></div></div></div></section>
+    <div class="ad-slot" data-ad-client="ca-pub-9360693700602883"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9360693700602883" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
+  </div>
+  <section class="related"><h2>같은 과목 문제</h2><ul class="archive-list"><li><a href="/posts/2026-12-28-tftp-udp69/"><time datetime="2026-12-28">2026-12-28</time><span class="row-title">인사도 없이 파일만 던진다 — TFTP, UDP 69번의 단순함과 그 대가</span></a></li><li><a href="/posts/2026-12-27-dnssec-integrity/"><time datetime="2026-12-27">2026-12-27</time><span class="row-title">봉투에 찍는 전자 도장 — DNSSEC은 무결성을 증명하고 내용은 숨기지 않는다</span></a></li><li><a href="/posts/2026-12-26-arp-spoofing-mitm/"><time datetime="2026-12-26">2026-12-26</time><span class="row-title">IP는 그대로, MAC만 바꾼다 — ARP 스푸핑과 중간자 공격</span></a></li></ul></section>
+  <nav class="post-nav"><a class="post-nav-item" href="/posts/2026-12-29-analysis-topic-types/"><span class="pn-label">이전 문제</span><span class="pn-title">대상이 먼저인가, 방법이 먼저인가 — 분석 주제 유형 2×2</span></a><a class="post-nav-item is-next" href="/posts/2026-12-29-three-level-schema/"><span class="pn-label">다음 문제</span><span class="pn-title">사용자마다 다른 창, 하나의 통합 지도 — 3단계 스키마와 데이터 독립성</span></a><a class="post-nav-item is-home" href="/posts/"><span class="pn-label">목록</span><span class="pn-title">전체 글 보기</span></a></nav>
+</article>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <b>매일 1문제</b>
+      <p>오늘의 한 문제를, 그림으로 이해한다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/posts/">전체 글</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+      <a href="https://github.com/biblePark" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="footer-note">
+    <span>© biblePark · 매일 한 문제씩.</span>
+    <span class="footer-glyph" aria-hidden="true">∫</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+<script src="/assets/js/main.js?v=220e9828" defer></script>
+</body>
+</html>
