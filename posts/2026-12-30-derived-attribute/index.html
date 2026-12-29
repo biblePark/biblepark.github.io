@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계산해서 나오는 값에는 주인이 따로 있다 — 파생 속성(Derived Attribute) · 매일 1문제</title>
+<meta name="description" content="파생 속성은 다른 속성 값을 계산·집계해 얻어지는 속성이다. 주문 단가와 수량, 할인액에서 결제 금액이 나오는 것처럼 원천 값이 바뀌면 결과도 따라 움직이므로 정합성 관리가 필요하다. 발생 시점에 따른 세 갈래(기본·설계·파생) 속에서 파생 속성만 골라내고, 네 보기를 하나씩 검산한다.">
+<meta name="author" content="biblePark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f19">
+<link rel="canonical" href="https://biblepark.github.io/posts/2026-12-30-derived-attribute/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="계산해서 나오는 값에는 주인이 따로 있다 — 파생 속성(Derived Attribute) · 매일 1문제">
+<meta property="og:description" content="파생 속성은 다른 속성 값을 계산·집계해 얻어지는 속성이다. 주문 단가와 수량, 할인액에서 결제 금액이 나오는 것처럼 원천 값이 바뀌면 결과도 따라 움직이므로 정합성 관리가 필요하다. 발생 시점에 따른 세 갈래(기본·설계·파생) 속에서 파생 속성만 골라내고, 네 보기를 하나씩 검산한다.">
+<meta property="og:site_name" content="매일 1문제">
+<meta property="og:url" content="https://biblepark.github.io/posts/2026-12-30-derived-attribute/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="매일 1문제" href="/feed.xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/main.css?v=f9ea9d57">
+<script>document.documentElement.classList.add('js');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9360693700602883" crossorigin="anonymous"></script>
+
+</head>
+<body class="page-post">
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="11.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="3.4" fill="currentColor"/><path d="M14 2.5v5M14 20.5v5M2.5 14h5M20.5 14h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text"><b>매일 1문제</b><i>SQLD · ADsP · 정보보안기사</i></span>
+    </a>
+    <nav class="nav" aria-label="주제"><a class="nav-link" href="/">전체</a><a class="nav-link is-active" href="/sqld/">SQLD</a><a class="nav-link" href="/adsp/">ADsP</a><a class="nav-link" href="/security/">정보보안기사</a></nav>
+  </div>
+</header>
+<main id="main">
+<article class="post" style="--accent:#58c4dd">
+  <header class="post-head">
+    <div class="post-meta">
+      <a class="chip" href="/sqld/" style="--accent:#58c4dd">SQLD</a>
+      <time datetime="2026-12-30">2026년 12월 30일</time>
+      <span class="meta-sep">·</span>
+      <span>약 6분</span>
+      <span class="chip chip-ghost">하</span>
+    </div>
+    <h1 class="post-title">계산해서 나오는 값에는 주인이 따로 있다 — 파생 속성(Derived Attribute)</h1>
+    <p class="post-summary">파생 속성은 다른 속성 값을 계산·집계해 얻어지는 속성이다. 주문 단가와 수량, 할인액에서 결제 금액이 나오는 것처럼 원천 값이 바뀌면 결과도 따라 움직이므로 정합성 관리가 필요하다. 발생 시점에 따른 세 갈래(기본·설계·파생) 속에서 파생 속성만 골라내고, 네 보기를 하나씩 검산한다.</p>
+    <div class="post-tags"><span class="tag">파생 속성</span><span class="tag">속성의 분류</span><span class="tag">기본 속성</span><span class="tag">설계 속성</span><span class="tag">데이터 모델링</span><span class="tag">정합성</span><span class="tag">반정규화</span></div>
+    <nav class="sec-chips" aria-label="글 구성"><a class="sec-chip" href="#problem"><b>1</b>오늘의 문제</a><a class="sec-chip" href="#diagram"><b>2</b>핵심 원리 도해</a><a class="sec-chip" href="#explain"><b>3</b>단계별 해설 &amp; 함정 포인트</a><a class="sec-chip" href="#practice"><b>4</b>관련 연습문제</a></nav>
+  </header>
+  <div class="post-body">
+    <section class="sec sec-problem" id="problem"><header class="sec-head"><span class="sec-num">1</span><h2 class="sec-title">오늘의 문제<span class="sec-sub">기출 변형 · 1과목 데이터 모델링의 이해</span></h2></header><div class="sec-body"><p>온라인 서점의 주문 시스템을 모델링한다. 다음 중 다른 속성 값을 계산하거나 집계해 얻는 <strong>파생 속성</strong>에 해당하는 것은?</p>
+<div class="quiz" data-quiz="problem" data-answer="4" data-jump="section" data-quiz-id="1"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">고객이 회원가입 화면에서 직접 입력한 생년월일</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">상품을 구분하려고 모델링 과정에서 새로 부여한 상품 일련번호</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">배송을 맡은 택배 기사 성명</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">주문 단가 × 주문 수량 − 할인액으로 구해지는 주문 결제 금액</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#explain">해설 보기 <span aria-hidden="true">→</span></a></div></div></div></section>
+<section class="sec sec-diagram" id="diagram"><header class="sec-head"><span class="sec-num">2</span><h2 class="sec-title">핵심 원리 도해<span class="sec-sub">다른 속성에서 계산되어 흘러 들어오는 칸</span></h2></header><div class="sec-body"><p>속성은 <strong>어디서 왔는가</strong>에 따라 기본·설계·파생 셋으로 나뉜다. 그중 파생 속성은 현장 문서에 적혀 있던 값도, 설계자가 규칙으로 붙인 코드도 아니라 <strong>다른 속성 값을 계산·집계해 만들어 낸 값</strong>이다. 그림 1 위쪽처럼 주문 단가 12,000원 · 수량 3개 · 할인액 2,000원 세 칸에서 화살표가 모여 결제 금액 34,000원 칸이 만들어진다. 네 보기 가운데 이 구조에 들어가는 것은 ④ 주문 결제 금액뿐이다.</p>
+<figure class="fig">
+<svg viewBox="0 0 760 540" role="img" aria-labelledby="da-t">
+  <title id="da-t">파생 속성 도해. 왼쪽 원천 속성 세 칸(주문 단가 12,000원, 주문 수량 3개, 할인액 2,000원)에서 화살표가 모여 오른쪽 파생 속성 칸인 결제 금액 34,000원이 계산된다. 아래에는 기본·설계·파생 세 갈래 분류와 정합성 안내가 있고, 맨 아래 네 보기 카드 가운데 4번 주문 결제 금액 카드가 초록색 정답이다.</title>
+  <defs>
+    <marker id="da-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8fd8ea"/>
+    </marker>
+    <radialGradient id="da-glow" cx="50%" cy="6%" r="80%">
+      <stop offset="0%" stop-color="#58c4dd" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#58c4dd" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="760" height="540" fill="url(#da-glow)"/>
+  <text x="380" y="22" text-anchor="middle" style="fill:#8fd8ea;font-size:11px">파생 속성 — 다른 칸의 값에서 계산되어 흘러 들어오는 속성</text>
+  <text x="24" y="48" style="fill:#8fd8ea;font-size:11.5px;font-weight:700">원천 속성 (기본 속성) — 업무 현장에서 그대로 온 값</text>
+  <rect x="24" y="58" width="210" height="56" rx="9" fill="#58c4dd" fill-opacity="0.07" stroke="#58c4dd" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="38" y="80" style="fill:#d3e9f2;font-size:10px;font-weight:700">주문 단가</text>
+  <text x="38" y="102" style="fill:#c3ccdf;font-size:13px;font-weight:700">12,000원</text>
+  <rect x="24" y="128" width="210" height="56" rx="9" fill="#58c4dd" fill-opacity="0.07" stroke="#58c4dd" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="38" y="150" style="fill:#d3e9f2;font-size:10px;font-weight:700">주문 수량</text>
+  <text x="38" y="172" style="fill:#c3ccdf;font-size:13px;font-weight:700">3개</text>
+  <rect x="24" y="198" width="210" height="56" rx="9" fill="#58c4dd" fill-opacity="0.07" stroke="#58c4dd" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="38" y="220" style="fill:#d3e9f2;font-size:10px;font-weight:700">할인액</text>
+  <text x="38" y="242" style="fill:#c3ccdf;font-size:13px;font-weight:700">2,000원</text>
+  <line x1="234" y1="86" x2="396" y2="118" stroke="#8fd8ea" stroke-width="1.4" marker-end="url(#da-ar)"/>
+  <line x1="234" y1="156" x2="396" y2="156" stroke="#8fd8ea" stroke-width="1.4" marker-end="url(#da-ar)"/>
+  <line x1="234" y1="226" x2="396" y2="196" stroke="#8fd8ea" stroke-width="1.4" marker-end="url(#da-ar)"/>
+  <text x="316" y="148" text-anchor="middle" style="fill:#9fb0c8;font-size:8.5px">계산</text>
+  <rect x="400" y="88" width="336" height="150" rx="12" fill="#83c167" fill-opacity="0.10" stroke="#83c167" stroke-opacity="0.85" stroke-width="1.6"/>
+  <text x="416" y="112" style="fill:#b9dcab;font-size:11.5px;font-weight:700">파생 속성 (Derived Attribute)</text>
+  <text x="722" y="112" text-anchor="end" style="fill:#b9dcab;font-size:8.5px;font-weight:700">정답 · 보기 ④</text>
+  <text x="416" y="158" style="fill:#d3e9f2;font-size:26px;font-weight:700">34,000원</text>
+  <text x="416" y="184" style="fill:#c3ccdf;font-size:9.5px">단가 × 수량 − 할인액 = 12,000 × 3 − 2,000</text>
+  <text x="416" y="206" style="fill:#9fb0c8;font-size:8.6px">원천 값이 바뀌면 이 칸도 다시 계산해야 한다</text>
+  <text x="416" y="224" style="fill:#9fb0c8;font-size:8.6px">→ 저장해 두면 값이 어긋날 수 있다 (정합성)</text>
+  <text x="24" y="272" style="fill:#8fd8ea;font-size:11px;font-weight:700">발생 시점으로 보면 세 갈래 — 기본 · 설계 · 파생</text>
+  <rect x="24" y="282" width="228" height="52" rx="9" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="38" y="303" style="fill:#8fd8ea;font-size:10px;font-weight:700">기본 속성</text>
+  <text x="38" y="322" style="fill:#c3ccdf;font-size:8.3px">업무 현장 문서에 이미 적힌 값</text>
+  <rect x="266" y="282" width="228" height="52" rx="9" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="280" y="303" style="fill:#8fd8ea;font-size:10px;font-weight:700">설계 속성</text>
+  <text x="280" y="322" style="fill:#c3ccdf;font-size:8.3px">모델링에서 규칙으로 새로 부여한 코드</text>
+  <rect x="508" y="282" width="228" height="52" rx="9" fill="#83c167" fill-opacity="0.10" stroke="#83c167" stroke-opacity="0.8" stroke-width="1.4"/>
+  <text x="522" y="303" style="fill:#b9dcab;font-size:10px;font-weight:700">파생 속성 — 정답</text>
+  <text x="522" y="322" style="fill:#c3ccdf;font-size:8.3px">다른 속성 값을 계산·집계한 값</text>
+  <rect x="24" y="348" width="720" height="58" rx="10" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.4" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="40" y="371" style="fill:#d3e9f2;font-size:8.8px">할인액이 3,000원으로 바뀌면? 12,000 × 3 − 3,000 = 33,000원 — 파생 값도 따라 움직여야 한다</text>
+  <text x="40" y="391" style="fill:#9fb0c8;font-size:8.8px">그래서 파생 속성은 원천과 어긋나지 않게 다시 계산·검증하는 '정합성' 관리가 필요하다</text>
+  <rect x="20" y="420" width="171" height="78" rx="9" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="34" y="443" style="fill:#8fd8ea;font-size:10px;font-weight:700">① 고객 생년월일</text>
+  <text x="34" y="462" style="fill:#c3ccdf;font-size:8.3px">회원가입 화면에 직접 입력</text>
+  <text x="34" y="479" style="fill:#9fb0c8;font-size:8.3px">→ 기본 속성</text>
+  <rect x="203" y="420" width="171" height="78" rx="9" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="217" y="443" style="fill:#8fd8ea;font-size:10px;font-weight:700">② 상품 일련번호</text>
+  <text x="217" y="462" style="fill:#c3ccdf;font-size:8.3px">구분하려고 모델링에서 부여</text>
+  <text x="217" y="479" style="fill:#9fb0c8;font-size:8.3px">→ 설계 속성</text>
+  <rect x="386" y="420" width="171" height="78" rx="9" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="400" y="443" style="fill:#8fd8ea;font-size:10px;font-weight:700">③ 택배 기사 성명</text>
+  <text x="400" y="462" style="fill:#c3ccdf;font-size:8.3px">현장에서 그대로 확인하는 값</text>
+  <text x="400" y="479" style="fill:#9fb0c8;font-size:8.3px">→ 기본 속성</text>
+  <rect x="569" y="420" width="171" height="78" rx="9" fill="#83c167" fill-opacity="0.10" stroke="#83c167" stroke-opacity="0.8" stroke-width="1.5"/>
+  <text x="583" y="443" style="fill:#b9dcab;font-size:10px;font-weight:700">④ 주문 결제 금액</text>
+  <text x="726" y="443" text-anchor="end" style="fill:#b9dcab;font-size:8.5px;font-weight:700">정답</text>
+  <text x="583" y="462" style="fill:#c3ccdf;font-size:8.3px">단가 × 수량 − 할인액</text>
+  <text x="583" y="479" style="fill:#b9dcab;font-size:8.3px">→ 파생 속성 (정답)</text>
+  <text x="380" y="521" text-anchor="middle" style="fill:#7c8aa8;font-size:9.5px">정답 ④ — 다른 속성 값을 계산·집계해 얻는 값이 파생 속성이다</text>
+</svg>
+<figcaption>그림 1 — 왼쪽 위 세 칸은 <b>업무 현장에서 그대로 오는 기본 속성</b>, 오른쪽 초록 칸은 그 값들을 계산해 만든 <b>파생 속성</b>이다. 원천 값이 바뀌면 파생 값도 다시 맞춰야 한다.</figcaption>
+</figure>
+<ul class="legend">
+<li><i style="--c:#58c4dd"></i><b>기본 속성</b> 업무 현장 문서·화면에 이미 적혀 있는 값. 생년월일, 기사 성명.</li>
+<li><i style="--c:#58c4dd"></i><b>설계 속성</b> 모델링 과정에서 규칙을 반영해 새로 부여한 코드·일련번호. 상품 일련번호.</li>
+<li><i style="--c:#83c167"></i><b>파생 속성 — 정답 ④</b> 다른 속성 값을 계산·집계해 얻는 값. 결제 금액 = 단가 × 수량 − 할인액.</li>
+</ul></div></section>
+<section class="sec sec-explain" id="explain"><header class="sec-head"><span class="sec-num">3</span><h2 class="sec-title">단계별 해설 &amp; 함정 포인트<span class="sec-sub">계산식이 있는 칸에는 주인이 따로 있다</span></h2></header><div class="sec-body"><h3 class="md-h">1단계 — 속성은 &#x27;어디서 왔는가&#x27;로 세 갈래다</h3>
+<p>속성은 업무에서 <strong>발생하는 시점</strong>에 따라 기본·설계·파생 셋으로 나뉜다. 시험에서 자주 묻는 것은 &quot;이 속성이 어느 갈래에 들어가나&quot;이고, 가르는 기준은 모양이 아니라 <strong>값이 태어난 곳</strong>이다.</p>
+<div class="table-wrap"><table><thead><tr><th>갈래</th><th>값이 태어나는 곳</th><th>판별 질문</th><th>대표 예</th></tr></thead><tbody><tr><td><strong>기본 속성</strong></td><td>업무 현장(문서·화면·영수증)</td><td>&quot;업무 담당자가 이미 적고 있나?&quot;</td><td>고객명, 생년월일, 주문일자, 배송지</td></tr><tr><td><strong>설계 속성</strong></td><td>모델링 과정의 업무 규칙</td><td>&quot;시스템이 구분하려고 새로 붙였나?&quot;</td><td>상품 일련번호, 고객 코드, 주문 번호</td></tr><tr><td><strong>파생 속성</strong></td><td>다른 속성의 계산·집계</td><td>&quot;다른 칸을 더하거나 곱해서 나오나?&quot;</td><td>결제 금액, 잔액, 평균, 누적 합계</td></tr></tbody></table></div>
+<div class="formula-box"><p><span class="math-block">\[\text{결제 금액} = \text{단가} \times \text{수량} - \text{할인액} = 12{,}000 \times 3 - 2{,}000 = 34{,}000\]</span></p></div>
+<h3 class="md-h">2단계 — 파생 속성은 &#x27;계산 결과&#x27;를 담는 칸이다</h3>
+<p>파생 속성은 다른 속성에 <strong>영향을 받아</strong> 발생한 값이다. 그림 1처럼 단가 12,000원·수량 3개·할인액 2,000원이라는 원천 값이 정해지면 결제 금액은 34,000원으로 따라 나온다. 할인액이 3,000원으로 오르면 결제 금액은 33,000원이 되어야 한다.</p>
+<p>문제는 이 값을 <strong>데이터베이스에 저장해 둘 때</strong> 생긴다. 원천 값만 고치고 파생 값을 다시 계산하지 않으면 같은 주문인데 두 값이 서로 어긋난다. 이른바 <strong>정합성</strong> 문제다. 그래서 파생 속성은 다른 속성보다 관리 부담이 크다.</p>
+<div class="table-wrap"><table><thead><tr><th>저장 방식</th><th>장점</th><th>대가</th></tr></thead><tbody><tr><td><strong>조회할 때마다 계산</strong>(뷰·계산식)</td><td>항상 원천과 맞는다</td><td>조회마다 계산 비용, 느린 조회</td></tr><tr><td><strong>칼럼으로 저장</strong></td><td>조회가 빠르다</td><td>원천이 바뀔 때마다 재계산·검증 필요 (반정규화)</td></tr></tbody></table></div>
+<p>(조회 성능을 위해 계산 값을 칼럼으로 저장해 두는 것은 <strong>반정규화</strong>의 한 형태다.)</p>
+<aside class="callout callout-note"><div class="callout-label">&#x27;새로 만든 값&#x27;이라고 다 파생 속성은 아니다</div><div class="callout-body"><p><strong>설계 속성</strong>도 현장에 없던 값을 새로 만든다. 갈림길은 <strong>어디서 나왔는가</strong>다. 업무 규칙으로 부여한 일련번호·코드는 설계 속성, 다른 속성에서 계산해 나온 값은 파생 속성이다.</p></div></aside>
+<h3 class="md-h">3단계 — 보기를 하나씩 검산</h3>
+<div class="table-wrap"><table><thead><tr><th>보기</th><th>판정</th><th>근거</th></tr></thead><tbody><tr><td>① 회원가입 화면에서 직접 입력한 생년월일</td><td><strong>✕</strong></td><td>현장에서 그대로 온 <strong>기본 속성</strong></td></tr><tr><td>② 모델링 과정에서 새로 부여한 상품 일련번호</td><td><strong>✕</strong></td><td>규칙으로 부여한 <strong>설계 속성</strong></td></tr><tr><td>③ 배송을 맡은 택배 기사 성명</td><td><strong>✕</strong></td><td>현장에서 그대로 오는 <strong>기본 속성</strong></td></tr><tr><td>④ <strong>단가 × 수량 − 할인액으로 구해지는 주문 결제 금액</strong></td><td><strong>O → 정답</strong></td><td>다른 속성에서 계산해 나온 <strong>파생 속성</strong></td></tr></tbody></table></div>
+<p>&quot;파생 속성&quot;을 묻고 있고, 보기 가운데 다른 칸의 값을 계산해 만드는 것은 ④뿐이다. 정답은 ④.</p>
+<aside class="callout callout-trap"><div class="callout-label">&quot;새로 만드는 값이면 다 파생 속성이다&quot;</div><div class="callout-body"><p><strong>설계 속성</strong>(일련번호·코드)과 <strong>파생 속성</strong>(계산값)을 뒤섞는 것이 단골 함정이다. 설계 속성은 &quot;규칙으로 부여&quot;, 파생 속성은 &quot;다른 값에서 계산&quot;이다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">&quot;파생 속성은 저장할 수 없다&quot;</div><div class="callout-body"><p>파생 속성도 칼럼으로 저장할 수 있다. 다만 원천이 바뀌면 <strong>다시 계산해 정합성을 맞춰야</strong> 한다. &quot;저장 불가&quot;라는 보기는 틀린 설명이다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">&quot;이름만 보고 고른다&quot;</div><div class="callout-body"><p>이름보다 <strong>계산 과정</strong>을 봐야 한다. &quot;총액·합계·잔액·평균·누적&quot;처럼 다른 값을 더하거나 곱해서 나온다는 표지가 있으면 파생 속성이다. &quot;이름·일자·주소·코드&quot;처럼 현장에 그대로 적히는 값은 기본 속성이다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">&quot;회원 번호·주문 번호는 파생 속성이다&quot;</div><div class="callout-body"><p>번호·코드처럼 시스템이 붙인 것은 <strong>설계 속성</strong>이다. 계산한 것이 아니라 규칙으로 부여한 것이다.</p></div></aside>
+<aside class="callout callout-note"><div class="callout-label">한 줄 판별</div><div class="callout-body"><p><strong>&quot;현장에서 그대로 → 기본 · 규칙으로 새로 부여 → 설계 · 다른 칸을 계산 → 파생.&quot;</strong></p></div></aside>
+<aside class="callout callout-note"><div class="callout-label">함께 보기</div><div class="callout-body"><ul class="md-list"><li><a href="/posts/2026-12-23-basic-designed-derived-attributes/">「현장에서 오는 속성, 설계자가 붙이는 속성, 계산해 나오는 속성 — 기본·설계·파생 속성」</a> — 세 갈래를 한 장에 놓고 본 글</li><li><a href="/posts/2026-12-27-attribute-domain/">「값이 설 자리를 미리 정해 둔다 — 속성과 도메인(Domain)」</a> — 속성이 담을 수 있는 값의 범위</li><li><a href="/posts/2026-12-24-denormalization-tradeoff/">「정규화를 되돌려 조회를 빠르게 — 반정규화와 그 대가」</a> — 파생 값을 저장해 두는 설계의 대가</li></ul></div></aside></div></section>
+<section class="sec sec-practice" id="practice"><header class="sec-head"><span class="sec-num">4</span><h2 class="sec-title">관련 연습문제<span class="sec-sub">같은 함정, 다른 옷</span></h2></header><div class="sec-body"><p>다음 중 <strong>파생 속성</strong>에 대한 설명으로 <strong>옳은</strong> 것은?</p>
+<div class="quiz" data-quiz="practice" data-answer="2" data-jump="reveal" data-quiz-id="2"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">업무 현장 문서에 이미 적혀 있어 그대로 뽑아 쓰는 속성이다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">원천 값이나 계산 규칙이 바뀌면 값이 달라지므로 정합성 관리가 필요하다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">다른 속성에서 유도된 값이므로 데이터베이스 테이블에 칼럼으로 저장할 수 없다.</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">일련번호나 코드처럼 모델링 과정에서 새로 부여하는 속성이다.</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#practice">정답·풀이 보기 <span aria-hidden="true">→</span></a></div></div>
+<div class="reveal"><button class="reveal-btn" type="button" aria-expanded="false"><span class="reveal-label">정답 2번 · 풀이</span><span class="reveal-ico" aria-hidden="true"></span></button><div class="reveal-body" hidden><p><strong>원천 값이나 계산 규칙이 바뀌면 값이 달라지므로 정합성 관리가 필요하다.</strong></p>
+<div class="table-wrap"><table><thead><tr><th>보기</th><th>판정</th><th>근거</th></tr></thead><tbody><tr><td>① 현장 문서에 이미 적혀 그대로 뽑아 쓴다</td><td>X</td><td><strong>기본 속성</strong>의 설명이다</td></tr><tr><td>② <strong>바뀌면 값이 달라지므로 정합성 관리가 필요</strong></td><td><strong>O → 정답</strong></td><td>파생 속성은 원천에 영향을 받아 다시 계산해야 한다</td></tr><tr><td>③ 유도된 값이라 칼럼으로 저장할 수 없다</td><td>X</td><td>저장할 수 있다. 다만 재계산·검증이 필요하다</td></tr><tr><td>④ 일련번호·코드처럼 새로 부여한다</td><td>X</td><td><strong>설계 속성</strong>의 설명이다</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>갈래</th><th>어디서 오나</th><th>예</th></tr></thead><tbody><tr><td>기본 속성</td><td>업무 현장 문서·화면</td><td>고객명, 생년월일, 주문일자</td></tr><tr><td>설계 속성</td><td>모델링의 업무 규칙</td><td>상품 일련번호, 고객 코드</td></tr><tr><td>파생 속성</td><td>다른 속성의 계산·집계</td><td>결제 금액, 잔액, 누적 합계</td></tr></tbody></table></div>
+<aside class="callout callout-note"><div class="callout-label">출처</div><div class="callout-body"><p>47회 SQLD 복원 기출에서 다룬 파생 속성 개념을 재구성한 학습용 문제입니다. 시험 주관 기관의 공식 기출이 아니며, 문장·보기·표·도해는 새로 만들었습니다.</p></div></aside></div></div></div></section>
+    <div class="ad-slot" data-ad-client="ca-pub-9360693700602883"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9360693700602883" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
+  </div>
+  <section class="related"><h2>같은 과목 문제</h2><ul class="archive-list"><li><a href="/posts/2026-12-29-three-level-schema/"><time datetime="2026-12-29">2026-12-29</time><span class="row-title">사용자마다 다른 창, 하나의 통합 지도 — 3단계 스키마와 데이터 독립성</span></a></li><li><a href="/posts/2026-12-28-relationship-cardinality/"><time datetime="2026-12-28">2026-12-28</time><span class="row-title">선 하나가 몇 개와 이어지는가 — 관계의 차수(Cardinality)</span></a></li><li><a href="/posts/2026-12-27-attribute-domain/"><time datetime="2026-12-27">2026-12-27</time><span class="row-title">값이 설 자리를 미리 정해 둔다 — 속성과 도메인(Domain)</span></a></li></ul></section>
+  <nav class="post-nav"><a class="post-nav-item" href="/posts/2026-12-30-crisp-dm-data-preparation/"><span class="pn-label">이전 문제</span><span class="pn-title">여섯 단계의 바퀴 위에서 — CRISP-DM과 &#x27;데이터 준비&#x27; 단계의 태스크</span></a><a class="post-nav-item is-next" href="/posts/2026-12-30-ids-vs-ips/"><span class="pn-label">다음 문제</span><span class="pn-title">옆에서 지켜보는 카메라와 길을 막는 검문소 — IDS와 IPS</span></a><a class="post-nav-item is-home" href="/posts/"><span class="pn-label">목록</span><span class="pn-title">전체 글 보기</span></a></nav>
+</article>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <b>매일 1문제</b>
+      <p>오늘의 한 문제를, 그림으로 이해한다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/posts/">전체 글</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+      <a href="https://github.com/biblePark" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="footer-note">
+    <span>© biblePark · 매일 한 문제씩.</span>
+    <span class="footer-glyph" aria-hidden="true">∫</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+<script src="/assets/js/main.js?v=220e9828" defer></script>
+</body>
+</html>

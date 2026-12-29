@@ -5,6 +5,9 @@
   <url><loc>https://biblepark.github.io/sqld/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://biblepark.github.io/adsp/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://biblepark.github.io/security/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://biblepark.github.io/posts/2026-12-30-ids-vs-ips/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://biblepark.github.io/posts/2026-12-30-derived-attribute/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://biblepark.github.io/posts/2026-12-30-crisp-dm-data-preparation/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://biblepark.github.io/posts/2026-12-29-three-level-schema/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://biblepark.github.io/posts/2026-12-29-syn-half-open-scan/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://biblepark.github.io/posts/2026-12-29-analysis-topic-types/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
