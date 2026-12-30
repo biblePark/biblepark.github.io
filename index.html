@@ -51,13 +51,13 @@
     <h1 class="hero-title">오늘의 한 문제를,<br><span class="grad">그림으로 이해한다.</span></h1>
     <p class="hero-lede">SQLD·ADsP·정보보안기사 자격증 공부를 매일 한 문제씩, 3Blue1Brown 스타일의 도해와 함께 정리하는 기록.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="/posts/2026-12-30-ids-vs-ips/">최신 글 읽기 <span aria-hidden="true">→</span></a>
+      <a class="btn btn-primary" href="/posts/2026-12-31-sql-injection-prepared-statement/">최신 글 읽기 <span aria-hidden="true">→</span></a>
       <a class="btn btn-ghost" href="/posts/">전체 글 보기</a>
     </div>
     <dl class="hero-stats">
-      <div><dt>정리한 문제</dt><dd>48</dd></div>
+      <div><dt>정리한 문제</dt><dd>51</dd></div>
       <div><dt>다루는 과목</dt><dd>3</dd></div>
-      <div><dt>업데이트</dt><dd>2026-12-30</dd></div>
+      <div><dt>업데이트</dt><dd>2026-12-31</dd></div>
     </dl>
   </div>
 </section>
@@ -65,9 +65,52 @@
   <section class="lane">
   <div class="lane-head">
     <h2>최신 문제</h2>
-    <a class="lane-more" href="/posts/2026-12-30-ids-vs-ips/">2026년 12월 30일 <span aria-hidden="true">→</span></a>
+    <a class="lane-more" href="/posts/2026-12-31-sql-injection-prepared-statement/">2026년 12월 31일 <span aria-hidden="true">→</span></a>
   </div>
-  <a class="card is-featured" href="/posts/2026-12-30-ids-vs-ips/" style="--accent:#fc6255">
+  <a class="card is-featured" href="/posts/2026-12-31-sql-injection-prepared-statement/" style="--accent:#fc6255">
+  <div class="card-top">
+    <span class="chip" style="--accent:#fc6255">정보보안기사</span>
+    <time datetime="2026-12-31">2026-12-31</time>
+    <span class="chip chip-ghost">하</span>
+  </div>
+  <h3 class="card-title">입력칸의 따옴표 하나가 조건절을 바꾼다 — SQL 인젝션과 준비된 구문</h3>
+  <p class="card-summary">SQL 인젝션은 입력값이 데이터 자리가 아니라 SQL 문법으로 해석되어 질의의 구조를 바꾸는 공격이다. 로그인 아이디 칸에 &#x27; OR 1=1 -- 을 넣으면 WHERE 절이 언제나 참이 되고 주석 기호가 비밀번호 비교를 지워 인증이 뚫린다. XSS·CSRF·LDAP 인젝션과 가르는 기준을 세우고, 준비된 구문(바인드 변수)이 구조와 값을 어떻게 갈라 두는지 네 보기를 검산한다.</p>
+  <div class="card-bottom">
+    <div class="card-tags"><span class="tag">SQL 인젝션</span><span class="tag">SQLi</span><span class="tag">준비된 구문</span></div>
+    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+  </div>
+</a>
+</section>
+  <section class="lane">
+  <div class="lane-head">
+    <h2>지난 문제</h2>
+    <a class="lane-more" href="/posts/">전체 글 <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="card-grid"><a class="card" href="/posts/2026-12-31-residual-normality-diagnostics/" style="--accent:#f4d03f">
+  <div class="card-top">
+    <span class="chip" style="--accent:#f4d03f">ADsP</span>
+    <time datetime="2026-12-31">2026-12-31</time>
+    <span class="chip chip-ghost">상</span>
+  </div>
+  <h3 class="card-title">잔차가 종 모양인가 — 정규성을 묻는 세 도구, 자기상관을 묻는 더빈-왓슨</h3>
+  <p class="card-summary">회귀모형의 잔차가 정규분포를 따르는지 보는 도구는 히스토그램, 정규 Q-Q 플롯, 샤피로-윌크(콜모고로프-스미르노프) 검정이다. 더빈-왓슨 통계량은 정규성이 아니라 잔차의 자기상관 곧 독립성을 재는 값으로 0~4 사이에서 2에 가까우면 자기상관이 없다. 회귀의 네 가지 가정 위에서 각 도구가 무엇을 묻는지 가르고, &#x27;적절하지 않은 것&#x27;을 고르는 보기를 검산한다.</p>
+  <div class="card-bottom">
+    <div class="card-tags"><span class="tag">잔차 진단</span><span class="tag">정규성</span><span class="tag">Q-Q 플롯</span></div>
+    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+  </div>
+</a><a class="card" href="/posts/2026-12-31-active-entity-ledger/" style="--accent:#58c4dd">
+  <div class="card-top">
+    <span class="chip" style="--accent:#58c4dd">SQLD</span>
+    <time datetime="2026-12-31">2026-12-31</time>
+    <span class="chip chip-ghost">중</span>
+  </div>
+  <h3 class="card-title">일이 일어날 때마다 한 줄씩 쌓인다 — 행위 엔터티, 두 부모가 만나는 기록의 장부</h3>
+  <p class="card-summary">행위 엔터티는 두 개 이상의 부모 엔터티가 만나는 자리에서 업무가 처리될 때마다 한 행씩 쌓이는 기록의 장부다. 도서관 대출이력처럼 같은 회원이 같은 책을 다시 빌리면 대출일자까지 키에 들어가 복합 식별자가 되고, 행이 쌓일수록 이력·통계 분석의 원천이 된다. &#x27;코드만 담는 참조 표&#x27;, &#x27;속성을 묶은 가상의 것(뷰)&#x27; 같은 오답과 가르며 네 보기를 검산한다.</p>
+  <div class="card-bottom">
+    <div class="card-tags"><span class="tag">행위 엔터티</span><span class="tag">Active Entity</span><span class="tag">엔터티 분류</span></div>
+    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+  </div>
+</a><a class="card" href="/posts/2026-12-30-ids-vs-ips/" style="--accent:#fc6255">
   <div class="card-top">
     <span class="chip" style="--accent:#fc6255">정보보안기사</span>
     <time datetime="2026-12-30">2026-12-30</time>
@@ -79,14 +122,7 @@
     <div class="card-tags"><span class="tag">IDS</span><span class="tag">IPS</span><span class="tag">침입 탐지 시스템</span></div>
     <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
   </div>
-</a>
-</section>
-  <section class="lane">
-  <div class="lane-head">
-    <h2>지난 문제</h2>
-    <a class="lane-more" href="/posts/">전체 글 <span aria-hidden="true">→</span></a>
-  </div>
-  <div class="card-grid"><a class="card" href="/posts/2026-12-30-derived-attribute/" style="--accent:#58c4dd">
+</a><a class="card" href="/posts/2026-12-30-derived-attribute/" style="--accent:#58c4dd">
   <div class="card-top">
     <span class="chip" style="--accent:#58c4dd">SQLD</span>
     <time datetime="2026-12-30">2026-12-30</time>
@@ -122,42 +158,6 @@
     <div class="card-tags"><span class="tag">스키마</span><span class="tag">3단계 스키마</span><span class="tag">외부 스키마</span></div>
     <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
   </div>
-</a><a class="card" href="/posts/2026-12-29-syn-half-open-scan/" style="--accent:#fc6255">
-  <div class="card-top">
-    <span class="chip" style="--accent:#fc6255">정보보안기사</span>
-    <time datetime="2026-12-29">2026-12-29</time>
-    <span class="chip chip-ghost">중</span>
-  </div>
-  <h3 class="card-title">악수는 절반만 — SYN 스캔(하프 오픈)과 포트 상태 판별</h3>
-  <p class="card-summary">포트 스캔은 대상 포트가 열려 있는지 응답 패킷으로 알아내는 일이다. TCP Connect 스캔은 3-way 핸드셰이크를 끝까지 맺어 응용 프로그램 로그에 남기 쉽고, SYN 스캔(하프 오픈)은 SYN에 대한 응답만 보고 마지막 ACK 없이 RST로 끊는다. 응답별 판정과 다른 플래그 스캔을 나란히 놓고 네 보기를 검산한다.</p>
-  <div class="card-bottom">
-    <div class="card-tags"><span class="tag">SYN 스캔</span><span class="tag">하프 오픈</span><span class="tag">포트 스캔</span></div>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
-  </div>
-</a><a class="card" href="/posts/2026-12-29-analysis-topic-types/" style="--accent:#f4d03f">
-  <div class="card-top">
-    <span class="chip" style="--accent:#f4d03f">ADsP</span>
-    <time datetime="2026-12-29">2026-12-29</time>
-    <span class="chip chip-ghost">상</span>
-  </div>
-  <h3 class="card-title">대상이 먼저인가, 방법이 먼저인가 — 분석 주제 유형 2×2</h3>
-  <p class="card-summary">분석 주제 유형은 &#x27;무엇을 분석할지(대상)&#x27;와 &#x27;어떻게 분석할지(방법)&#x27;를 알고 있는지에 따라 최적화·통찰·솔루션·발견 네 가지로 나뉜다. 대상과 방법을 두 축으로 놓은 2×2 격자에서 &#x27;방법은 알지만 대상이 명확하지 않은&#x27; 칸을 찾고, 네 보기를 하나씩 검산한다.</p>
-  <div class="card-bottom">
-    <div class="card-tags"><span class="tag">분석 주제 유형</span><span class="tag">최적화</span><span class="tag">통찰</span></div>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
-  </div>
-</a><a class="card" href="/posts/2026-12-28-tftp-udp69/" style="--accent:#fc6255">
-  <div class="card-top">
-    <span class="chip" style="--accent:#fc6255">정보보안기사</span>
-    <time datetime="2026-12-28">2026-12-28</time>
-    <span class="chip chip-ghost">하</span>
-  </div>
-  <h3 class="card-title">인사도 없이 파일만 던진다 — TFTP, UDP 69번의 단순함과 그 대가</h3>
-  <p class="card-summary">TFTP(Trivial File Transfer Protocol)는 UDP 69번 포트로 파일을 읽고 쓰는 단순한 전송 프로토콜이다. FTP처럼 TCP 21번 제어 연결과 세션을 유지하지 않고, 계정 인증 절차도 없다. TFTP가 하는 일과 하지 않는 일을 FTP의 두 갈래 배관과 나란히 놓고, 보기를 하나씩 검산한다.</p>
-  <div class="card-bottom">
-    <div class="card-tags"><span class="tag">TFTP</span><span class="tag">FTP</span><span class="tag">UDP 69</span></div>
-    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
-  </div>
 </a></div>
 </section>
   <section class="lane">
@@ -166,21 +166,21 @@
   <div class="cat-card-head">
     <span class="cat-dot"></span>
     <h3>SQLD</h3>
-    <span class="cat-count">16</span>
+    <span class="cat-count">17</span>
   </div>
   <p>SQL 기본·활용, 데이터 모델링의 이해. 조인, 집합 연산, 서브쿼리, 윈도우 함수, 실행 순서, 정규화와 식별자까지 — SQLD 1·2과목을 도해로 정리한다.</p>
 </a><a class="cat-card" href="/adsp/" style="--accent:#f4d03f">
   <div class="cat-card-head">
     <span class="cat-dot"></span>
     <h3>ADsP</h3>
-    <span class="cat-count">16</span>
+    <span class="cat-count">17</span>
   </div>
   <p>데이터 분석 준전문가 3과목. 데이터의 이해, 분석 기획, R 기반 분석 기법을 개념 지도와 함께 정리한다.</p>
 </a><a class="cat-card" href="/security/" style="--accent:#fc6255">
   <div class="cat-card-head">
     <span class="cat-dot"></span>
     <h3>정보보안기사</h3>
-    <span class="cat-count">16</span>
+    <span class="cat-count">17</span>
   </div>
   <p>정보보안기사 필기·실기. 네트워크, 시스템, 애플리케이션, 법규까지 — 출제 포인트를 그림과 표로 압축한다.</p>
 </a></div>
