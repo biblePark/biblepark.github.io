@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>얼마나 올랐는지는 묻지 않는다 — 부호검정, +와 −의 개수만 세는 비모수 검정 · 매일 1문제</title>
+<meta name="description" content="짝지은 두 표본에서 각 쌍의 차이가 +인지 −인지만 세어, 그 개수가 우연이라 보기 어려운지 이항분포로 묻는 검정이 부호검정(Sign Test)이다. 차이 0인 쌍은 빼고 n=10 중 9쌍이 +라면 단측 유의확률은 (10+1)/2^10 ≈ 0.0107. 차이의 크기를 버리는 대신 계산이 단순하고 정규성 가정·이상치에 흔들리지 않는다. 윌콕슨 부호순위·순위합, 맨-휘트니 U, 크루스칼-왈리스와 무엇이 다른지 네 보기를 검산한다.">
+<meta name="author" content="biblePark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f19">
+<link rel="canonical" href="https://biblepark.github.io/posts/2027-01-01-sign-test/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="얼마나 올랐는지는 묻지 않는다 — 부호검정, +와 −의 개수만 세는 비모수 검정 · 매일 1문제">
+<meta property="og:description" content="짝지은 두 표본에서 각 쌍의 차이가 +인지 −인지만 세어, 그 개수가 우연이라 보기 어려운지 이항분포로 묻는 검정이 부호검정(Sign Test)이다. 차이 0인 쌍은 빼고 n=10 중 9쌍이 +라면 단측 유의확률은 (10+1)/2^10 ≈ 0.0107. 차이의 크기를 버리는 대신 계산이 단순하고 정규성 가정·이상치에 흔들리지 않는다. 윌콕슨 부호순위·순위합, 맨-휘트니 U, 크루스칼-왈리스와 무엇이 다른지 네 보기를 검산한다.">
+<meta property="og:site_name" content="매일 1문제">
+<meta property="og:url" content="https://biblepark.github.io/posts/2027-01-01-sign-test/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="매일 1문제" href="/feed.xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="/assets/css/main.css?v=f9ea9d57">
+<script>document.documentElement.classList.add('js');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9360693700602883" crossorigin="anonymous"></script>
+
+</head>
+<body class="page-post">
+<a class="skip" href="#main">본문으로</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="11.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="3.4" fill="currentColor"/><path d="M14 2.5v5M14 20.5v5M2.5 14h5M20.5 14h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text"><b>매일 1문제</b><i>SQLD · ADsP · 정보보안기사</i></span>
+    </a>
+    <nav class="nav" aria-label="주제"><a class="nav-link" href="/">전체</a><a class="nav-link" href="/sqld/">SQLD</a><a class="nav-link is-active" href="/adsp/">ADsP</a><a class="nav-link" href="/security/">정보보안기사</a></nav>
+  </div>
+</header>
+<main id="main">
+<article class="post" style="--accent:#f4d03f">
+  <header class="post-head">
+    <div class="post-meta">
+      <a class="chip" href="/adsp/" style="--accent:#f4d03f">ADsP</a>
+      <time datetime="2027-01-01">2027년 1월 1일</time>
+      <span class="meta-sep">·</span>
+      <span>약 8분</span>
+      <span class="chip chip-ghost">중</span>
+    </div>
+    <h1 class="post-title">얼마나 올랐는지는 묻지 않는다 — 부호검정, +와 −의 개수만 세는 비모수 검정</h1>
+    <p class="post-summary">짝지은 두 표본에서 각 쌍의 차이가 +인지 −인지만 세어, 그 개수가 우연이라 보기 어려운지 이항분포로 묻는 검정이 부호검정(Sign Test)이다. 차이 0인 쌍은 빼고 n=10 중 9쌍이 +라면 단측 유의확률은 (10+1)/2^10 ≈ 0.0107. 차이의 크기를 버리는 대신 계산이 단순하고 정규성 가정·이상치에 흔들리지 않는다. 윌콕슨 부호순위·순위합, 맨-휘트니 U, 크루스칼-왈리스와 무엇이 다른지 네 보기를 검산한다.</p>
+    <div class="post-tags"><span class="tag">부호검정</span><span class="tag">Sign Test</span><span class="tag">비모수 검정</span><span class="tag">대응표본</span><span class="tag">윌콕슨 부호순위 검정</span><span class="tag">맨-휘트니 U</span><span class="tag">크루스칼-왈리스</span><span class="tag">이항분포</span><span class="tag">가설검정</span></div>
+    <nav class="sec-chips" aria-label="글 구성"><a class="sec-chip" href="#problem"><b>1</b>오늘의 문제</a><a class="sec-chip" href="#diagram"><b>2</b>핵심 원리 도해</a><a class="sec-chip" href="#explain"><b>3</b>단계별 해설 &amp; 함정 포인트</a><a class="sec-chip" href="#practice"><b>4</b>관련 연습문제</a></nav>
+  </header>
+  <div class="post-body">
+    <section class="sec sec-problem" id="problem"><header class="sec-head"><span class="sec-num">1</span><h2 class="sec-title">오늘의 문제<span class="sec-sub">기출 변형 · 3과목 데이터 분석</span></h2></header><div class="sec-body"><p>짝을 이루는 두 표본에서 <strong>관측값 차이의 부호만</strong>을 이용해 검정하는 비모수 검정 방법은 무엇인가?</p>
+<div class="quiz" data-quiz="problem" data-answer="1" data-jump="section" data-quiz-id="1"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">부호검정(Sign Test)</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">윌콕슨 순위합 검정</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">맨-휘트니 U 검정</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">크루스칼-왈리스 검정</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#explain">해설 보기 <span aria-hidden="true">→</span></a></div></div></div></section>
+<section class="sec sec-diagram" id="diagram"><header class="sec-head"><span class="sec-num">2</span><h2 class="sec-title">핵심 원리 도해<span class="sec-sub">차이의 크기를 지우고 +와 −만 남긴다</span></h2></header><div class="sec-body"><p>그림 1 왼쪽은 12명의 교육 전·후 점수를 한 사람씩 선으로 이은 것이다. 초록 선은 후가 높은 사람(+), 코랄 선은 낮아진 사람(−), 회색 평선은 차이가 0인 사람이다. 부호검정은 <strong>선이 얼마나 기울었는지(차이의 크기)는 보지 않고</strong>, 오르내린 선의 개수만 센다: <code class="ic">+ 9개, − 1개</code>, 동점 2명은 정보가 없으니 뺀다. 오른쪽 위처럼 귀무가설(부호가 반반) 아래에서 <code class="ic">+</code>의 개수는 이항분포를 따르고, 10쌍 중 9개가 +일 확률은 약 0.0107 — 우연이라 보기 어렵다. 보기 넷 중 &quot;차이의 부호만&quot;에 해당하는 것은 <strong>① 부호검정</strong>뿐이다.</p>
+<figure class="fig">
+<svg viewBox="0 0 760 504" role="img" aria-labelledby="sg-t">
+  <title id="sg-t">부호검정 도해. 왼쪽 패널에는 짝지은 12명의 교육 전후 점수가 점 두 개와 선으로 그려져 있고, 초록 상승선이 9개, 코랄 하강선이 1개, 회색 평선 2개다. 오른쪽 패널에는 상승 9, 하락 1, 동점 2 제외를 세어 유효한 쌍 n은 10, 검정통계량 S+는 9, P(S+가 9 이상)는 11 나누기 2의 10제곱 약 0.0107, 양측 약 0.0215로 귀무가설을 기각한다고 적혀 있다. 아래 네 보기 카드 가운데 1번 부호검정이 초록색 정답이다.</title>
+  <defs>
+    <radialGradient id="sg-glow" cx="50%" cy="5%" r="85%">
+      <stop offset="0%" stop-color="#58c4dd" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#58c4dd" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="760" height="504" fill="url(#sg-glow)"/>
+  <text x="380" y="22" text-anchor="middle" style="fill:#8fd8ea;font-size:11px">부호검정(Sign Test) — 짝지은 두 값의 차이에서 +와 −의 개수만 센다</text>
+  <rect x="20" y="38" width="400" height="330" rx="10" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="34" y="57" style="fill:#8fd8ea;font-size:9.2px;font-weight:700">짝지은 12명의 교육 전 → 후 점수 (선 하나가 한 사람)</text>
+  <text x="112" y="78" text-anchor="middle" style="fill:#9fb0c8;font-size:8px">교육 전</text>
+  <text x="236" y="78" text-anchor="middle" style="fill:#9fb0c8;font-size:8px">교육 후</text>
+  <text x="312" y="78" text-anchor="middle" style="fill:#9fb0c8;font-size:8px">부호</text>
+  <line x1="112" y1="96" x2="236" y2="91" stroke="#83c167" stroke-width="1.5"/>
+  <circle cx="112" cy="96" r="4.5" fill="#c3ccdf" fill-opacity="0.5"/>
+  <circle cx="236" cy="91" r="4.5" fill="#83c167"/>
+  <text x="312" y="101" text-anchor="middle" style="fill:#b9dcab;font-size:9.5px;font-weight:700">+</text>
+  <line x1="112" y1="118" x2="236" y2="113" stroke="#83c167" stroke-width="1.5"/>
+  <circle cx="112" cy="118" r="4.5" fill="#c3ccdf" fill-opacity="0.5"/>
+  <circle cx="236" cy="113" r="4.5" fill="#83c167"/>
+  <text x="312" y="123" text-anchor="middle" style="fill:#b9dcab;font-size:9.5px;font-weight:700">+</text>
+  <line x1="112" y1="140" x2="236" y2="145" stroke="#fc6255" stroke-width="1.5"/>
+  <circle cx="112" cy="140" r="4.5" fill="#c3ccdf" fill-opacity="0.5"/>
+  <circle cx="236" cy="145" r="4.5" fill="#fc6255"/>
+  <text x="312" y="149" text-anchor="middle" style="fill:#ff9b91;font-size:9.5px;font-weight:700">−</text>
+  <line x1="112" y1="162" x2="236" y2="157" stroke="#83c167" stroke-width="1.5"/>
+  <circle cx="112" cy="162" r="4.5" fill="#c3ccdf" fill-opacity="0.5"/>
+  <circle cx="236" cy="157" r="4.5" fill="#83c167"/>
+  <text x="312" y="171" text-anchor="middle" style="fill:#b9dcab;font-size:9.5px;font-weight:700">+</text>
+  <line x1="112" y1="184" x2="236" y2="184" stroke="#7c8aa8" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <circle cx="112" cy="184" r="4.5" fill="#c3ccdf" fill-opacity="0.5"/>
+  <circle cx="236" cy="184" r="4.5" fill="#7c8aa8"/>
+  <text x="312" y="188" text-anchor="middle" style="fill:#9fb0c8;font-size:8px">0 제외</text>
+  <line x1="112" y1="206" x2="236" y2="201" stroke="#83c167" stroke-width="1.5"/>
+  <circle cx="112" cy="206" r="4.5" fill="#c3ccdf" fill-opacity="0.5"/>
+  <circle cx="236" cy="201" r="4.5" fill="#83c167"/>
+  <text x="312" y="215" text-anchor="middle" style="fill:#b9dcab;font-size:9.5px;font-weight:700">+</text>
+  <line x1="112" y1="228" x2="236" y2="223" stroke="#83c167" stroke-width="1.5"/>
+  <circle cx="112" cy="228" r="4.5" fill="#c3ccdf" fill-opacity="0.5"/>
+  <circle cx="236" cy="223" r="4.5" fill="#83c167"/>
+  <text x="312" y="237" text-anchor="middle" style="fill:#b9dcab;font-size:9.5px;font-weight:700">+</text>
+  <line x1="112" y1="250" x2="236" y2="245" stroke="#83c167" stroke-width="1.5"/>
+  <circle cx="112" cy="250" r="4.5" fill="#c3ccdf" fill-opacity="0.5"/>
+  <circle cx="236" cy="245" r="4.5" fill="#83c167"/>
+  <text x="312" y="259" text-anchor="middle" style="fill:#b9dcab;font-size:9.5px;font-weight:700">+</text>
+  <line x1="112" y1="272" x2="236" y2="267" stroke="#83c167" stroke-width="1.5"/>
+  <circle cx="112" cy="272" r="4.5" fill="#c3ccdf" fill-opacity="0.5"/>
+  <circle cx="236" cy="267" r="4.5" fill="#83c167"/>
+  <text x="312" y="281" text-anchor="middle" style="fill:#b9dcab;font-size:9.5px;font-weight:700">+</text>
+  <line x1="112" y1="294" x2="236" y2="294" stroke="#7c8aa8" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <circle cx="112" cy="294" r="4.5" fill="#c3ccdf" fill-opacity="0.5"/>
+  <circle cx="236" cy="294" r="4.5" fill="#7c8aa8"/>
+  <text x="312" y="298" text-anchor="middle" style="fill:#9fb0c8;font-size:8px">0 제외</text>
+  <line x1="112" y1="316" x2="236" y2="311" stroke="#83c167" stroke-width="1.5"/>
+  <circle cx="112" cy="316" r="4.5" fill="#c3ccdf" fill-opacity="0.5"/>
+  <circle cx="236" cy="311" r="4.5" fill="#83c167"/>
+  <text x="312" y="325" text-anchor="middle" style="fill:#b9dcab;font-size:9.5px;font-weight:700">+</text>
+  <line x1="112" y1="338" x2="236" y2="333" stroke="#83c167" stroke-width="1.5"/>
+  <circle cx="112" cy="338" r="4.5" fill="#c3ccdf" fill-opacity="0.5"/>
+  <circle cx="236" cy="333" r="4.5" fill="#83c167"/>
+  <text x="312" y="347" text-anchor="middle" style="fill:#b9dcab;font-size:9.5px;font-weight:700">+</text>
+  <text x="34" y="358" style="fill:#7c8aa8;font-size:7.8px">선의 기울기(차이의 크기)는 세지 않는다 — 오르내린 개수만</text>
+  <rect x="436" y="38" width="304" height="330" rx="10" fill="#83c167" fill-opacity="0.05" stroke="#83c167" stroke-opacity="0.5" stroke-width="1.2"/>
+  <text x="450" y="57" style="fill:#b9dcab;font-size:9.2px;font-weight:700">부호만 세어 저울에 건다</text>
+  <rect x="450" y="66" width="84" height="58" rx="7" fill="#83c167" fill-opacity="0.12" stroke="#83c167" stroke-opacity="0.7" stroke-width="1.2"/>
+  <text x="492" y="94" text-anchor="middle" style="fill:#b9dcab;font-size:16px;font-weight:700">+ 9</text>
+  <text x="492" y="114" text-anchor="middle" style="fill:#9fb0c8;font-size:8px">상승</text>
+  <rect x="540" y="66" width="84" height="58" rx="7" fill="#fc6255" fill-opacity="0.10" stroke="#fc6255" stroke-opacity="0.65" stroke-width="1.2"/>
+  <text x="582" y="94" text-anchor="middle" style="fill:#ff9b91;font-size:16px;font-weight:700">− 1</text>
+  <text x="582" y="114" text-anchor="middle" style="fill:#9fb0c8;font-size:8px">하락</text>
+  <rect x="630" y="66" width="94" height="58" rx="7" fill="#7c8aa8" fill-opacity="0.12" stroke="#7c8aa8" stroke-opacity="0.6" stroke-width="1.2"/>
+  <text x="677" y="94" text-anchor="middle" style="fill:#c3ccdf;font-size:16px;font-weight:700">0 · 2</text>
+  <text x="677" y="114" text-anchor="middle" style="fill:#9fb0c8;font-size:7.6px">동점 → 제외</text>
+  <text x="450" y="150" style="fill:#d3e9f2;font-size:8.3px">동점은 정보가 없어 빼면 유효한 쌍 n = 10</text>
+  <text x="450" y="170" style="fill:#d3e9f2;font-size:8.3px">H0: 부호가 +와 −로 반반 (p = 1/2 = 0.5)</text>
+  <text x="450" y="190" style="fill:#d3e9f2;font-size:8.3px">검정통계량 S+ = +가 나온 개수 = 9</text>
+  <text x="450" y="210" style="fill:#d3e9f2;font-size:8.3px;font-family:ui-monospace,monospace">P(S+ ≥ 9) = (10+1) / 2^10 ≈ 0.0107</text>
+  <text x="450" y="230" style="fill:#d3e9f2;font-size:8.3px;font-family:ui-monospace,monospace">양측 p = 2 × 0.0107 = 0.0215 &lt; 0.05</text>
+  <text x="450" y="250" style="fill:#b9dcab;font-size:8.3px;font-weight:700">→ H0 기각: '교육 후가 더 높다'고 볼 근거</text>
+  <text x="450" y="276" style="fill:#9fb0c8;font-size:8px">※ +1점 상승도 +50점 상승도 똑같이 + 한 표</text>
+  <text x="450" y="294" style="fill:#9fb0c8;font-size:8px">※ 크기 정보를 버리는 대신 계산이 단순하고</text>
+  <text x="450" y="310" style="fill:#9fb0c8;font-size:8px">   정규성 가정·이상치에 흔들리지 않는다</text>
+  <text x="450" y="336" style="fill:#f7e39a;font-size:8.2px">H0: 차이의 중앙값 0 ↔ P(+) = P(−)</text>
+  <rect x="20" y="386" width="171" height="80" rx="9" fill="#83c167" fill-opacity="0.10" stroke="#83c167" stroke-opacity="0.8" stroke-width="1.5"/>
+  <text x="34" y="408" style="fill:#b9dcab;font-size:9px;font-weight:700">① 부호검정(Sign Test)</text>
+  <text x="34" y="427" style="fill:#c3ccdf;font-size:8px">차이의 부호(+/−)만 센다</text>
+  <text x="34" y="442" style="fill:#c3ccdf;font-size:8px">짝지은 두 표본 · 비모수</text>
+  <text x="34" y="458" style="fill:#b9dcab;font-size:8px">→ 정답</text>
+  <rect x="203" y="386" width="171" height="80" rx="9" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="217" y="408" style="fill:#8fd8ea;font-size:9px;font-weight:700">② 윌콕슨 순위합 검정</text>
+  <text x="217" y="427" style="fill:#c3ccdf;font-size:8px">부호 + 차이의 순위까지 본다</text>
+  <text x="217" y="442" style="fill:#c3ccdf;font-size:8px">독립 2표본의 순위합 검정</text>
+  <text x="217" y="458" style="fill:#9fb0c8;font-size:8px">→ '부호만'이 아니다</text>
+  <rect x="386" y="386" width="171" height="80" rx="9" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="400" y="408" style="fill:#8fd8ea;font-size:9px;font-weight:700">③ 맨-휘트니 U 검정</text>
+  <text x="400" y="427" style="fill:#c3ccdf;font-size:8px">독립 두 집단의 순위를 비교</text>
+  <text x="400" y="442" style="fill:#c3ccdf;font-size:8px">윌콕슨 순위합과 같은 검정</text>
+  <text x="400" y="458" style="fill:#9fb0c8;font-size:8px">→ 독립 표본용, 순위 사용</text>
+  <rect x="569" y="386" width="171" height="80" rx="9" fill="#58c4dd" fill-opacity="0.05" stroke="#58c4dd" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="583" y="408" style="fill:#8fd8ea;font-size:9px;font-weight:700">④ 크루스칼-왈리스</text>
+  <text x="583" y="427" style="fill:#c3ccdf;font-size:8px">독립 3집단 이상을 순위 비교</text>
+  <text x="583" y="442" style="fill:#c3ccdf;font-size:8px">비모수 분산분석에 해당</text>
+  <text x="583" y="458" style="fill:#9fb0c8;font-size:8px">→ 짝지은 표본이 아니다</text>
+  <text x="380" y="490" text-anchor="middle" style="fill:#7c8aa8;font-size:9.5px">정답 ① — 짝지은 두 표본에서 차이의 부호만 세는 비모수 검정이 부호검정이다</text>
+</svg>
+<figcaption>그림 1 — 왼쪽: 12명의 <b>전 → 후</b> 짝지은 관측. 부호검정은 기울기가 아니라 <b>오르내림의 개수</b>만 센다. 오른쪽: 동점을 뺀 10쌍 중 <code>+</code> 9개가 우연인지 이항분포로 묻는다.</figcaption>
+</figure>
+<ul class="legend">
+<li><i style="--c:#83c167"></i><b>+, −, 0</b> 세 부호. 0(차이 없음)은 정보가 없으므로 검정에서 빼고 n을 줄인다.</li>
+<li><i style="--c:#58c4dd"></i><b>이항분포 Binomial(n, 1/2)</b> 부호가 반반이라면 <code>+</code>의 개수는 동전 던지기 횟수와 같다.</li>
+<li><i style="--c:#83c167"></i><b>정답 ①</b> "차이의 부호만" 이용하는 대응표본 비모수 검정은 부호검정뿐이다.</li>
+</ul></div></section>
+<section class="sec sec-explain" id="explain"><header class="sec-head"><span class="sec-num">3</span><h2 class="sec-title">단계별 해설 &amp; 함정 포인트<span class="sec-sub">차이를 부호 하나로 줄이는 순간 — 부호검정의 원리</span></h2></header><div class="sec-body"><h3 class="md-h">1단계 — 비모수 검정은 &#x27;숫자의 크기&#x27; 대신 &#x27;순위와 부호&#x27;를 쓴다</h3>
+<p>모수 검정(대응 t검정, 분산분석)은 차이나 모집단이 <strong>정규분포를 따른다</strong>고 가정한다. 표본이 아주 작거나, 자료가 순서형(설문 척도·만족도 등급)이거나, 이상치가 커서 정규성 가정이 흔들릴 때는 이 가정을 내려놓은 검정이 필요하다 — 이것이 <strong>비모수 검정</strong>이다. 비모수 검정은 원래 값 대신 <strong>순위(rank)</strong> 나 <strong>부호(sign)</strong> 라는 약한 정보만 사용한다.</p>
+<div class="table-wrap"><table><thead><tr><th>상황</th><th>모수 검정</th><th>비모수 대응</th></tr></thead><tbody><tr><td>같은 대상의 전·후 비교 (대응표본)</td><td>대응 t검정</td><td><strong>부호검정</strong>, 윌콕슨 부호순위 검정</td></tr><tr><td>서로 다른 두 집단 (독립표본)</td><td>독립 t검정</td><td>맨-휘트니 U 검정 (= 윌콕슨 순위합 검정)</td></tr><tr><td>서로 다른 세 집단 이상</td><td>일원분산분석</td><td>크루스칼-왈리스 검정</td></tr></tbody></table></div>
+<h3 class="md-h">2단계 — 차이를 부호 하나로 지운다</h3>
+<p>짝지은 12명의 교육 전·후 점수가 이렇다고 하자. 각 사람의 차이 <span class="math-inline">\(d_i = \text{후}_i - \text{전}_i\)</span> 를 구하고, 그 <strong>부호</strong>만 남긴다.</p>
+<div class="table-wrap"><table><thead><tr><th>쌍</th><th>교육 전</th><th>교육 후</th><th>차이 <span class="math-inline">\(d_i\)</span></th><th>부호</th></tr></thead><tbody><tr><td>1</td><td>62</td><td>70</td><td>+8</td><td>+</td></tr><tr><td>2</td><td>55</td><td>61</td><td>+6</td><td>+</td></tr><tr><td>3</td><td>78</td><td>74</td><td>−4</td><td>−</td></tr><tr><td>4</td><td>60</td><td>68</td><td>+8</td><td>+</td></tr><tr><td>5</td><td>71</td><td>71</td><td>0</td><td>제외</td></tr><tr><td>6</td><td>49</td><td>58</td><td>+9</td><td>+</td></tr><tr><td>7</td><td>66</td><td>80</td><td>+14</td><td>+</td></tr><tr><td>8</td><td>58</td><td>59</td><td><strong>+1</strong></td><td><strong>+</strong></td></tr><tr><td>9</td><td>83</td><td>95</td><td>+12</td><td>+</td></tr><tr><td>10</td><td>64</td><td>64</td><td>0</td><td>제외</td></tr><tr><td>11</td><td>52</td><td>60</td><td>+8</td><td>+</td></tr><tr><td>12</td><td>70</td><td>77</td><td>+7</td><td>+</td></tr></tbody></table></div>
+<ul class="md-list"><li><strong>차이 0인 쌍(5번, 10번)</strong> 은 어느 쪽 부호도 줄 수 없으므로 <strong>검정에서 빼고</strong>, 유효한 쌍은 <span class="math-inline">\(n = 10\)</span> 이 된다.</li><li>7번의 <code class="ic">+14</code> 와 8번의 <code class="ic">+1</code> 은 크기가 14배 차이지만 부호검정에서는 <strong>똑같이 <code class="ic">+</code> 한 표</strong>다. 크기 정보를 버리는 대신, 이상치가 아무리 커도 <code class="ic">+</code> 한 표 이상의 영향은 주지 못한다.</li></ul>
+<p><span class="math-block">\[S_+ = \#\{\, i : d_i \gt 0 \,\} = 9, \qquad S_- = \#\{\, i : d_i \lt 0 \,\} = 1, \qquad n = S_+ + S_- = 10\]</span></p>
+<h3 class="md-h">3단계 — 귀무가설 아래에서 S+는 이항분포를 따른다</h3>
+<p>부호검정의 귀무가설은 &quot;<strong>차이의 부호가 +와 −로 반반</strong>&quot;이다. 즉 차이의 중앙값이 0이다.</p>
+<p><span class="math-block">\[H_0 : P(d_i \gt 0) = P(d_i \lt 0) = \tfrac{1}{2} \qquad \text{vs} \qquad H_1 : P(d_i \gt 0) \neq \tfrac{1}{2}\;(\text{양측})\]</span></p>
+<p>귀무가설 아래에서 유효한 쌍 하나의 부호는 공정한 동전 던지기와 같으므로, <code class="ic">+</code>의 개수 <span class="math-inline">\(S_+\)</span> 는 <strong>이항분포</strong> <span class="math-inline">\(\text{Binomial}(n, 1/2)\)</span> 를 따른다.</p>
+<div class="formula-box"><p><span class="math-block">\[P(S_+ = k) = \binom{n}{k}\left(\frac{1}{2}\right)^{n}, \qquad E[S_+] = \frac{n}{2}, \qquad \mathrm{Var}(S_+) = \frac{n}{4}\]</span></p></div>
+<p><span class="math-inline">\(n = 10\)</span> 에서 <span class="math-inline">\(S_+ \ge 9\)</span> 가 나올 확률은 이렇게 계산한다.</p>
+<p><span class="math-block">\[P(S_+ \ge 9) = \frac{\binom{10}{9} + \binom{10}{10}}{2^{10}} = \frac{10 + 1}{1024} \approx 0.0107\]</span></p>
+<ul class="md-list"><li><strong>단측 검정</strong>(&quot;교육 후가 더 높다&quot;)이라면 <span class="math-inline">\(p \approx 0.0107 \lt 0.05\)</span> 로 <span class="math-inline">\(H_0\)</span> 를 기각한다.</li><li><strong>양측 검정</strong>이라면 반대쪽 꼬리(<span class="math-inline">\(S_+ \le 1\)</span>)도 더해 <span class="math-inline">\(p \approx 2 \times 0.0107 = 0.0215\)</span> 다. 그래도 <span class="math-inline">\(0.05\)</span> 보다 작다.</li><li><span class="math-inline">\(n\)</span> 이 클 때는 정규근사 <span class="math-inline">\(Z = \dfrac{S_+ - n/2}{\sqrt{n/4}}\)</span> 를 쓴다. <span class="math-inline">\(n=10\)</span> 이면 <span class="math-inline">\(Z = (9-5)/\sqrt{2.5} \approx 2.53\)</span> (연속성 수정을 하면 <span class="math-inline">\((8.5-5)/\sqrt{2.5} \approx 2.21\)</span>)지만, <strong>표본이 작을 때는 정확한 이항분포 계산이 우선</strong>이다.</li></ul>
+<aside class="callout callout-trap"><div class="callout-label">&quot;차이의 평균이 0인지 보는 검정이다&quot;</div><div class="callout-body"><p>부호검정은 차이의 <strong>크기</strong>를 아예 버리므로 평균을 쓸 수 없다. 부호의 개수, 곧 <strong>차이의 중앙값이 0인지</strong>(+)와 (−)가 반반인지)를 본다. 평균을 쓰려면 차이의 크기를 살려야 하고, 그때는 대응 t검정이나 윌콕슨 부호순위 검정 쪽이다.</p></div></aside>
+<h3 class="md-h">4단계 — 무엇을 버리고 무엇을 얻나: 다른 비모수 검정과 가르기</h3>
+<div class="table-wrap"><table><thead><tr><th>검정</th><th>사용하는 정보</th><th>표본 구조</th><th>기억할 점</th></tr></thead><tbody><tr><td><strong>부호검정(Sign Test)</strong></td><td>차이의 <strong>부호만</strong></td><td>대응(짝지음)</td><td>가장 단순. 크기 정보를 버려 검정력은 낮은 편, 이상치·정규성에 강함</td></tr><tr><td><strong>윌콕슨 부호순위 검정</strong></td><td>부호 <strong>+</strong> 차이 절댓값의 순위</td><td>대응(짝지음)</td><td>크기를 살려 부호검정보다 검정력이 높다 (차이의 대칭 가정)</td></tr><tr><td><strong>윌콕슨 순위합 검정</strong></td><td>두 집단을 합친 <strong>순위의 합</strong></td><td>독립 2집단</td><td><strong>맨-휘트니 U 검정과 같은 검정</strong>. 대응표본용이 아니다</td></tr><tr><td><strong>맨-휘트니 U 검정</strong></td><td>두 집단의 순위</td><td>독립 2집단</td><td>윌콕슨 순위합의 다른 이름</td></tr><tr><td><strong>크루스칼-왈리스 검정</strong></td><td>순위</td><td>독립 3집단 이상</td><td>비모수 분산분석. H 통계량이 <span class="math-inline">\(\chi^2\)</span> 분포를 따른다</td></tr></tbody></table></div>
+<aside class="callout callout-trap"><div class="callout-label">&quot;윌콕슨 검정도 부호를 쓰니 답이 될 수 있다&quot;</div><div class="callout-body"><p>부호를 <strong>쓰는</strong> 것과 부호<strong>만</strong> 쓰는 것은 다르다. 윌콕슨 <strong>부호순위</strong> 검정은 부호에 더해 차이의 크기(순위)까지 사용한다. 게다가 보기 ②의 <strong>윌콕슨 순위합 검정</strong>은 이름이 비슷한 다른 검정으로, 독립 2표본용(맨-휘트니 U 와 같음)이다. &quot;부호만·짝지음&quot;이라는 두 조건을 모두 만족하는 것은 부호검정이다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">&quot;동점(차이 0)도 +나 −로 센다&quot;</div><div class="callout-body"><p>차이가 0이면 방향이 없다. 부호검정에서는 <strong>0을 제외</strong>하고 유효한 쌍으로 <span class="math-inline">\(n\)</span> 을 다시 센다. 12명이었는데 0이 2명이면 <span class="math-inline">\(n = 10\)</span> 이다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">&quot;짝지은 표본이니까 대응 t검정을 쓰면 된다&quot;</div><div class="callout-body"><p>대응 t검정은 <strong>모수 검정</strong>이다. 차이의 정규성을 가정하므로, &quot;비모수 검정&quot;을 묻는 이 문제의 답이 아니다. t검정의 비모수 대응물이 부호검정·윌콕슨 부호순위 검정이다.</p></div></aside>
+<aside class="callout callout-trap"><div class="callout-label">&quot;부호검정이 크기 정보까지 살려서 검정력이 더 높다&quot;</div><div class="callout-body"><p>반대다. 부호검정은 차이의 크기(+1점인지 +50점인지)를 버리므로, 크기 정보를 살리는 윌콕슨 부호순위 검정보다 <strong>보통 검정력이 낮다</strong>. 대신 계산이 단순하고 이상치의 영향을 받지 않는다.</p></div></aside>
+<h3 class="md-h">5단계 — 보기를 하나씩 검산</h3>
+<div class="table-wrap"><table><thead><tr><th>보기</th><th>판정</th><th>근거</th></tr></thead><tbody><tr><td>① <strong>부호검정(Sign Test)</strong></td><td><strong>O → 정답</strong></td><td>짝지은 두 값의 <strong>차이 부호</strong>만 세어 (+)와 (−)의 개수가 반반인지 이항분포로 검정한다</td></tr><tr><td>② 윌콕슨 순위합 검정</td><td><strong>✕</strong></td><td>독립 2표본에서 <strong>순위</strong>를 사용(맨-휘트니 U 와 같은 검정). 대응표본에서 크기까지 쓰는 것은 윌콕슨 <strong>부호순위</strong> 검정</td></tr><tr><td>③ 맨-휘트니 U 검정</td><td><strong>✕</strong></td><td>독립 두 집단의 <strong>순위합</strong>을 비교한다. 짝지은 표본·부호만이 아니다</td></tr><tr><td>④ 크루스칼-왈리스 검정</td><td><strong>✕</strong></td><td>독립 <strong>3개 이상</strong> 집단의 순위를 비교하는 비모수 분산분석이다</td></tr></tbody></table></div>
+<p>문제의 두 열쇠말은 &quot;<strong>짝을 이루는 두 표본</strong>&quot;과 &quot;<strong>차이의 부호만</strong>&quot;이다. 두 조건을 모두 만족하는 보기는 <strong>① 부호검정</strong> 하나다.</p>
+<aside class="callout callout-note"><div class="callout-label">한 줄 판별</div><div class="callout-body"><p><strong>&quot;짝지음 + 부호만 → 부호검정 · 짝지음 + 부호·순위 → 윌콕슨 부호순위 · 독립 2집단 → 맨-휘트니 U (= 윌콕슨 순위합) · 독립 3집단 이상 → 크루스칼-왈리스.&quot;</strong></p></div></aside>
+<aside class="callout callout-note"><div class="callout-label">함께 보기</div><div class="callout-body"><ul class="md-list"><li><a href="/posts/2026-12-31-residual-normality-diagnostics/">「잔차가 종 모양인가 — 정규성을 묻는 세 도구, 자기상관을 묻는 더빈-왓슨」</a> — 모수 검정이 기대는 정규성 가정을 어떻게 진단하는가</li><li><a href="/posts/2026-12-23-eda-vs-cda/">「손전등을 여러 각도로 비춰 지도를 그린다 — 탐색적 데이터 분석(EDA)과 확증적 분석(CDA)」</a> — 가설 검정이 놓이는 자리</li><li><a href="/posts/2026-12-28-relationship-cardinality/">「선 하나가 몇 개와 이어지는가 — 관계의 차수(Cardinality)」</a> — 같은 말 &#x27;대응&#x27;을 데이터 모델에서 쓰는 다른 뜻</li></ul></div></aside></div></section>
+<section class="sec sec-practice" id="practice"><header class="sec-head"><span class="sec-num">4</span><h2 class="sec-title">관련 연습문제<span class="sec-sub">같은 계산, 다른 숫자</span></h2></header><div class="sec-body"><p>개편 전후 앱 체류시간을 12명에게서 짝지어 측정했더니, <strong>차이 0인 2명을 빼고 10쌍</strong>이 남았고 그중 <strong>9쌍이 증가(+)</strong>했다. 부호검정으로 &quot;개편 후가 더 길다&quot;를 주장할 때의 <strong>단측 유의확률</strong> <span class="math-inline">\(P(S_+ \ge 9)\)</span> 에 가장 가까운 값은?</p>
+<div class="quiz" data-quiz="practice" data-answer="1" data-jump="reveal" data-quiz-id="2"><p class="quiz-hint">보기를 눌러 정답을 바로 확인할 수 있습니다</p><ol class="choices"><li><button class="choice" type="button" data-choice="1"><span class="choice-num">1</span><span class="choice-text">0.0107</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="2"><span class="choice-num">2</span><span class="choice-text">0.0215</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="3"><span class="choice-num">3</span><span class="choice-text">0.0547</span><span class="choice-mark" aria-hidden="true"></span></button></li><li><button class="choice" type="button" data-choice="4"><span class="choice-num">4</span><span class="choice-text">0.1719</span><span class="choice-mark" aria-hidden="true"></span></button></li></ol><div class="quiz-feedback" role="status" aria-live="polite" hidden><p class="quiz-msg"><span class="quiz-ico" aria-hidden="true"></span><span class="quiz-msg-text"></span></p><p class="quiz-sub"></p><a class="quiz-jump" href="#practice">정답·풀이 보기 <span aria-hidden="true">→</span></a></div></div>
+<div class="reveal"><button class="reveal-btn" type="button" aria-expanded="false"><span class="reveal-label">정답 1번 · 풀이</span><span class="reveal-ico" aria-hidden="true"></span></button><div class="reveal-body" hidden><p><strong>0.0107</strong> — 귀무가설 아래 <span class="math-inline">\(S_+ \sim \text{Binomial}(10,\, 1/2)\)</span> 이므로</p>
+<p><span class="math-block">\[P(S_+ \ge 9) = \frac{\binom{10}{9} + \binom{10}{10}}{2^{10}} = \frac{10 + 1}{1024} = \frac{11}{1024} \approx 0.01074\]</span></p>
+<div class="table-wrap"><table><thead><tr><th>보기</th><th>정체</th><th>값</th></tr></thead><tbody><tr><td>① <strong>0.0107</strong></td><td><span class="math-inline">\(P(S_+ \ge 9)\)</span> — <strong>단측</strong> 유의확률</td><td><strong>정답</strong></td></tr><tr><td>② 0.0215</td><td>양측 검정의 <span class="math-inline">\(p\)</span> 값 (<span class="math-inline">\(2 \times 0.0107\)</span>)</td><td>✕</td></tr><tr><td>③ 0.0547</td><td>한 칸 더 넓은 <span class="math-inline">\(P(S_+ \ge 8) = 56/1024\)</span></td><td>✕</td></tr><tr><td>④ 0.1719</td><td><span class="math-inline">\(P(S_+ \ge 7) = 176/1024\)</span></td><td>✕</td></tr></tbody></table></div>
+<ul class="md-list"><li><strong>동점 2명은 이미 뺐으므로</strong> <span class="math-inline">\(n = 10\)</span> 이다. 12로 계산하면 안 된다.</li><li>문제가 &quot;개편 후가 더 길다&quot;는 <strong>한쪽 방향</strong>만 묻는 단측 검정이므로 꼬리 하나만 센다. 양측이었다면 0.0215다.</li><li><span class="math-inline">\(0.0107 \lt 0.05\)</span> 이므로 유의수준 5%에서 <span class="math-inline">\(H_0\)</span> 를 기각하고 &quot;개편 후가 더 길다&quot;고 볼 수 있다.</li></ul>
+<aside class="callout callout-note"><div class="callout-label">출처</div><div class="callout-body"><p>ADsP 51회 복원 기출에서 다룬 부호검정 개념을 재구성한 학습용 문제입니다. 시험 주관 기관의 공식 기출이 아니며, 문장·보기·표·도해는 새로 만들었습니다. 유의확률 값은 파이썬 <code class="ic">math.comb</code> 로 정확한 이항분포 확률을 계산해 확인했습니다.</p></div></aside></div></div></div></section>
+    <div class="ad-slot" data-ad-client="ca-pub-9360693700602883"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9360693700602883" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
+  </div>
+  <section class="related"><h2>같은 과목 문제</h2><ul class="archive-list"><li><a href="/posts/2026-12-31-residual-normality-diagnostics/"><time datetime="2026-12-31">2026-12-31</time><span class="row-title">잔차가 종 모양인가 — 정규성을 묻는 세 도구, 자기상관을 묻는 더빈-왓슨</span></a></li><li><a href="/posts/2026-12-30-crisp-dm-data-preparation/"><time datetime="2026-12-30">2026-12-30</time><span class="row-title">여섯 단계의 바퀴 위에서 — CRISP-DM과 &#x27;데이터 준비&#x27; 단계의 태스크</span></a></li><li><a href="/posts/2026-12-29-analysis-topic-types/"><time datetime="2026-12-29">2026-12-29</time><span class="row-title">대상이 먼저인가, 방법이 먼저인가 — 분석 주제 유형 2×2</span></a></li></ul></section>
+  <nav class="post-nav"><a class="post-nav-item" href="/posts/2027-01-01-cumulative-identifying-relationship/"><span class="pn-label">이전 문제</span><span class="pn-title">조인은 줄고 열쇠는 길어진다 — 식별자 관계를 A→B→C로 이어 붙이면</span></a><a class="post-nav-item is-home" href="/posts/"><span class="pn-label">목록</span><span class="pn-title">전체 글 보기</span></a></nav>
+</article>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <b>매일 1문제</b>
+      <p>오늘의 한 문제를, 그림으로 이해한다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/posts/">전체 글</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+      <a href="https://github.com/biblePark" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="footer-note">
+    <span>© biblePark · 매일 한 문제씩.</span>
+    <span class="footer-glyph" aria-hidden="true">∫</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+<script src="/assets/js/main.js?v=220e9828" defer></script>
+</body>
+</html>

@@ -7,6 +7,30 @@
   <language>ko</language>
   <atom:link href="https://biblepark.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>얼마나 올랐는지는 묻지 않는다 — 부호검정, +와 −의 개수만 세는 비모수 검정</title>
+    <link>https://biblepark.github.io/posts/2027-01-01-sign-test/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2027-01-01-sign-test/</guid>
+    <pubDate>Fri, 01 Jan 2027 00:00:00 +0900</pubDate>
+    <category>ADsP</category>
+    <description>짝지은 두 표본에서 각 쌍의 차이가 +인지 −인지만 세어, 그 개수가 우연이라 보기 어려운지 이항분포로 묻는 검정이 부호검정(Sign Test)이다. 차이 0인 쌍은 빼고 n=10 중 9쌍이 +라면 단측 유의확률은 (10+1)/2^10 ≈ 0.0107. 차이의 크기를 버리는 대신 계산이 단순하고 정규성 가정·이상치에 흔들리지 않는다. 윌콕슨 부호순위·순위합, 맨-휘트니 U, 크루스칼-왈리스와 무엇이 다른지 네 보기를 검산한다.</description>
+  </item>
+  <item>
+    <title>조인은 줄고 열쇠는 길어진다 — 식별자 관계를 A→B→C로 이어 붙이면</title>
+    <link>https://biblepark.github.io/posts/2027-01-01-cumulative-identifying-relationship/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2027-01-01-cumulative-identifying-relationship/</guid>
+    <pubDate>Fri, 01 Jan 2027 00:00:00 +0900</pubDate>
+    <category>SQLD</category>
+    <description>고객 A → 주문 B → 주문상세 C가 모두 1:N 식별자 관계로 이어지면, 부모의 주식별자가 자식의 주식별자 안으로 계속 내려와 C의 키는 고객번호·주문번호·주문상세번호 세 열이 된다. 자손이 조상의 열쇠를 들고 있으니 C에서 A로 곧장 조인할 수 있어 경로는 짧아지지만, 키가 길어진 만큼 인덱스·입력·조인 조건이 무거워져 SQL은 오히려 복잡해진다. 그래서 중간 고리를 비식별자 관계로 끊어 키를 줄인다. 네 보기를 하나씩 검산한다.</description>
+  </item>
+  <item>
+    <title>브라우저는 시키지 않은 송금도 대신 보낸다 — CSRF와 토큰·SameSite 쿠키</title>
+    <link>https://biblepark.github.io/posts/2027-01-01-csrf-token-samesite/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2027-01-01-csrf-token-samesite/</guid>
+    <pubDate>Fri, 01 Jan 2027 00:00:00 +0900</pubDate>
+    <category>정보보안기사</category>
+    <description>CSRF는 사용자가 이미 로그인된 사이트(예: 쇼핑몰)로 가는 요청을, 사용자 브라우저가 공격자가 준비한 대로 몰래 보내게 만드는 공격이다. 브라우저는 목적지 주소만 보고 세션 쿠키를 자동으로 붙이고, 서버는 유효한 쿠키가 있으니 정상 요청으로 처리한다. 공격자는 쿠키 값도 비밀번호도 몰라도 된다 — 인증을 뚫는 것이 아니라 사용자의 권한을 빌리는 것이다. 쿠키 탈취(XSS)·서버가 내부로 요청(SSRF)·쿼리 조작(SQL 인젝션)과 가르고, CSRF 토큰·SameSite 쿠키가 무엇을 막는지 네 보기를 검산한다.</description>
+  </item>
+  <item>
     <title>입력칸의 따옴표 하나가 조건절을 바꾼다 — SQL 인젝션과 준비된 구문</title>
     <link>https://biblepark.github.io/posts/2026-12-31-sql-injection-prepared-statement/</link>
     <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-31-sql-injection-prepared-statement/</guid>
@@ -141,30 +165,6 @@
     <pubDate>Sat, 26 Dec 2026 00:00:00 +0900</pubDate>
     <category>정보보안기사</category>
     <description>ARP는 &#x27;이 IP는 어느 MAC인가&#x27;를 인증 없이 묻고 답한다. 공격자는 위조 ARP 응답으로 피해자와 게이트웨이의 ARP 캐시를 동시에 바꿔, 두 호스트 사이의 모든 프레임이 자기 MAC으로 흐르게 만든다 — ARP 스푸핑이 중간자 공격으로 이어지는 구조다. 스위치 환경에서도 같은 서브넷이면 성립하는 이유와, TTL 조작 같은 별개 개념과의 경계, DAI·정적 ARP 같은 대응까지 정리한다.</description>
-  </item>
-  <item>
-    <title>분석 담당자를 어디에 두는가 — 집중형·분산형·혼합형 분석 조직</title>
-    <link>https://biblepark.github.io/posts/2026-12-26-analysis-org-structure/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-26-analysis-org-structure/</guid>
-    <pubDate>Sat, 26 Dec 2026 00:00:00 +0900</pubDate>
-    <category>ADsP</category>
-    <description>같은 분석 인력이라도 어디에 앉히느냐에 따라 조직은 집중형·분산형·혼합형으로 갈린다. 전담 조직을 두지 않고 각 현업 부서가 직접 분석하는 구조가 분산형 — 현업 이해도는 높지만 중복 투자와 역량 편차를 낳는다. 세 구조를 평면도로 나란히 놓고, 장단점·판별 문장·거버넌스와의 경계까지 정리한다.</description>
-  </item>
-  <item>
-    <title>여러 서브타입을 한 상자에 — Single Type 변환과 세 가지 방법</title>
-    <link>https://biblepark.github.io/posts/2026-12-25-supertype-subtype-single-type/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-25-supertype-subtype-single-type/</guid>
-    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
-    <category>SQLD</category>
-    <description>논리 모델의 사원·정규직·계약직·인턴을 관계형 DBMS 테이블로 옮겨야 한다. 상속이 없는 DBMS에서 슈퍼타입과 서브타입을 접는 방법은 세 가지 — OneToOne·Plus·Single Type이다. 슈퍼타입과 모든 서브타입을 하나의 테이블로 합치고 구분 컬럼을 두는 Single Type을 중심으로, 세 방식의 테이블 수·조인·NULL·유리한 트랜잭션과 NULL 비율 계산까지 검산한다.</description>
-  </item>
-  <item>
-    <title>방화벽이 기억하는 것 — 상태 기반(Stateful) 검사와 연결 상태 테이블</title>
-    <link>https://biblepark.github.io/posts/2026-12-25-stateful-inspection-firewall/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-25-stateful-inspection-firewall/</guid>
-    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
-    <category>정보보안기사</category>
-    <description>패킷을 한 통씩 따로 보는 필터는 돌아오는 응답 패킷도 따로 허용해야 한다. 상태 기반(Stateful) 방화벽은 내부에서 시작된 연결을 상태 테이블에 적어 두고, 그 표에 속한 응답은 정책을 다시 보지 않고 통과시킨다. SYN부터 ESTABLISHED·FIN까지의 상태 추적, UDP의 의사 상태, 패킷이 지나는 빠른 경로와 느린 경로, 그리고 상태 테이블 고갈까지 검산한다.</description>
   </item>
 </channel>
 </rss>

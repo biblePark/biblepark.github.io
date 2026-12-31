@@ -44,9 +44,21 @@
     <p class="eyebrow"><span class="dot"></span>매일 1문제 · SQLD</p>
     <h1>SQLD</h1>
     <p class="page-lede">SQL 기본·활용, 데이터 모델링의 이해. 조인, 집합 연산, 서브쿼리, 윈도우 함수, 실행 순서, 정규화와 식별자까지 — SQLD 1·2과목을 도해로 정리한다.</p>
-    <p class="cat-count-line">정리한 문제 <b>17</b>개</p>
+    <p class="cat-count-line">정리한 문제 <b>18</b>개</p>
   </header>
-  <div class="card-grid"><a class="card" href="/posts/2026-12-31-active-entity-ledger/" style="--accent:#58c4dd">
+  <div class="card-grid"><a class="card" href="/posts/2027-01-01-cumulative-identifying-relationship/" style="--accent:#58c4dd">
+  <div class="card-top">
+    <span class="chip" style="--accent:#58c4dd">SQLD</span>
+    <time datetime="2027-01-01">2027-01-01</time>
+    <span class="chip chip-ghost">상</span>
+  </div>
+  <h3 class="card-title">조인은 줄고 열쇠는 길어진다 — 식별자 관계를 A→B→C로 이어 붙이면</h3>
+  <p class="card-summary">고객 A → 주문 B → 주문상세 C가 모두 1:N 식별자 관계로 이어지면, 부모의 주식별자가 자식의 주식별자 안으로 계속 내려와 C의 키는 고객번호·주문번호·주문상세번호 세 열이 된다. 자손이 조상의 열쇠를 들고 있으니 C에서 A로 곧장 조인할 수 있어 경로는 짧아지지만, 키가 길어진 만큼 인덱스·입력·조인 조건이 무거워져 SQL은 오히려 복잡해진다. 그래서 중간 고리를 비식별자 관계로 끊어 키를 줄인다. 네 보기를 하나씩 검산한다.</p>
+  <div class="card-bottom">
+    <div class="card-tags"><span class="tag">식별자 관계</span><span class="tag">누적 식별자 관계</span><span class="tag">주식별자</span></div>
+    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+  </div>
+</a><a class="card" href="/posts/2026-12-31-active-entity-ledger/" style="--accent:#58c4dd">
   <div class="card-top">
     <span class="chip" style="--accent:#58c4dd">SQLD</span>
     <time datetime="2026-12-31">2026-12-31</time>
