@@ -44,9 +44,21 @@
     <p class="eyebrow"><span class="dot"></span>매일 1문제 · 정보보안기사</p>
     <h1>정보보안기사</h1>
     <p class="page-lede">정보보안기사 필기·실기. 네트워크, 시스템, 애플리케이션, 법규까지 — 출제 포인트를 그림과 표로 압축한다.</p>
-    <p class="cat-count-line">정리한 문제 <b>18</b>개</p>
+    <p class="cat-count-line">정리한 문제 <b>19</b>개</p>
   </header>
-  <div class="card-grid"><a class="card" href="/posts/2027-01-01-csrf-token-samesite/" style="--accent:#fc6255">
+  <div class="card-grid"><a class="card" href="/posts/2027-01-02-directory-traversal/" style="--accent:#fc6255">
+  <div class="card-top">
+    <span class="chip" style="--accent:#fc6255">정보보안기사</span>
+    <time datetime="2027-01-02">2027-01-02</time>
+    <span class="chip chip-ghost">중</span>
+  </div>
+  <h3 class="card-title">파일 이름 하나에 울타리가 뚫린다 — 디렉터리 트래버설과 경로 정규화</h3>
+  <p class="card-summary">디렉터리 트래버설(경로 조작)은 파일 이름을 받는 파라미터에 ../ 같은 상위 경로 표기를 넣어, 허용된 폴더 밖의 파일을 읽어 가는 공격이다. img/shirt.jpg 대신 img/../../WEB-INF/web.xml 이 들어오면 서버는 문자열을 그대로 해석해 기준 폴더를 벗어난다. 막는 핵심은 URL 디코딩 뒤 경로를 정규화하고 기준 폴더 안인지 확인하는 것, 그리고 파일 이름을 허용 목록으로 검증하는 것이다. 캐시 오염·세션 하이재킹·SQL 인젝션과 갈라 네 보기를 검산한다.</p>
+  <div class="card-bottom">
+    <div class="card-tags"><span class="tag">디렉터리 트래버설</span><span class="tag">경로 조작</span><span class="tag">Path Traversal</span></div>
+    <span class="card-more">읽기 <span aria-hidden="true">→</span></span>
+  </div>
+</a><a class="card" href="/posts/2027-01-01-csrf-token-samesite/" style="--accent:#fc6255">
   <div class="card-top">
     <span class="chip" style="--accent:#fc6255">정보보안기사</span>
     <time datetime="2027-01-01">2027-01-01</time>

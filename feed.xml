@@ -7,6 +7,30 @@
   <language>ko</language>
   <atom:link href="https://biblepark.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>층마다 따로 뽑는다 — 이질적인 모집단을 동질적인 층으로 나누는 층화추출</title>
+    <link>https://biblepark.github.io/posts/2027-01-02-stratified-sampling/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2027-01-02-stratified-sampling/</guid>
+    <pubDate>Sat, 02 Jan 2027 00:00:00 +0900</pubDate>
+    <category>ADsP</category>
+    <description>모집단을 서로 다른 성질을 가진 여러 소집단(층)으로 나눈 뒤 각 층에서 필요한 수의 표본을 무작위로 뽑는 방법이 층화추출이다. 층 안은 동질적, 층 사이는 이질적이도록 나누고 보통 모집단 크기에 비례해 표본을 배분한다(n_h = n × N_h/N). 단순임의추출·계통추출·군집추출과 무엇이 다른지 네 보기를 검산한다.</description>
+  </item>
+  <item>
+    <title>밑줄 하나가 아무 글자나 삼킨다 — LIKE 와일드카드와 ESCAPE 한 글자</title>
+    <link>https://biblepark.github.io/posts/2027-01-02-like-escape-wildcards/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2027-01-02-like-escape-wildcards/</guid>
+    <pubDate>Sat, 02 Jan 2027 00:00:00 +0900</pubDate>
+    <category>SQLD</category>
+    <description>LIKE의 %는 여러 글자, _는 한 글자를 뜻하는 와일드카드다. 상품코드에 밑줄이 든 행만 찾으려고 LIKE &#x27;%_%&#x27;를 쓰면 &#x27;한 글자 이상 있는 모든 값&#x27;이 걸린다. 패턴 안의 _를 보통 글자로 굳히려면 ESCAPE로 이스케이프 문자를 지정해 LIKE &#x27;%\_%&#x27; ESCAPE &#x27;\&#x27;처럼 쓴다. ESCAPE가 없는 &#x27;%#_%&#x27;나 패턴이 아닌 &#x27;=&#x27;와 비교하며 네 보기를 검산한다.</description>
+  </item>
+  <item>
+    <title>파일 이름 하나에 울타리가 뚫린다 — 디렉터리 트래버설과 경로 정규화</title>
+    <link>https://biblepark.github.io/posts/2027-01-02-directory-traversal/</link>
+    <guid isPermaLink="true">https://biblepark.github.io/posts/2027-01-02-directory-traversal/</guid>
+    <pubDate>Sat, 02 Jan 2027 00:00:00 +0900</pubDate>
+    <category>정보보안기사</category>
+    <description>디렉터리 트래버설(경로 조작)은 파일 이름을 받는 파라미터에 ../ 같은 상위 경로 표기를 넣어, 허용된 폴더 밖의 파일을 읽어 가는 공격이다. img/shirt.jpg 대신 img/../../WEB-INF/web.xml 이 들어오면 서버는 문자열을 그대로 해석해 기준 폴더를 벗어난다. 막는 핵심은 URL 디코딩 뒤 경로를 정규화하고 기준 폴더 안인지 확인하는 것, 그리고 파일 이름을 허용 목록으로 검증하는 것이다. 캐시 오염·세션 하이재킹·SQL 인젝션과 갈라 네 보기를 검산한다.</description>
+  </item>
+  <item>
     <title>얼마나 올랐는지는 묻지 않는다 — 부호검정, +와 −의 개수만 세는 비모수 검정</title>
     <link>https://biblepark.github.io/posts/2027-01-01-sign-test/</link>
     <guid isPermaLink="true">https://biblepark.github.io/posts/2027-01-01-sign-test/</guid>
@@ -141,30 +165,6 @@
     <pubDate>Sun, 27 Dec 2026 00:00:00 +0900</pubDate>
     <category>ADsP</category>
     <description>부서마다 날짜 형식이 제각각이면 같은 날이 세 가지 값으로 쌓인다. 데이터 거버넌스는 원칙·조직·프로세스 세 부품으로 전사 데이터의 표준·품질·보안을 하나의 기준으로 묶는 체계다. 통제를 없애는 일이 아니라 기준을 통일하고 책임을 명확히 하는 일이라는 점, 관리 대상 세 가지를 도해와 함께 정리한다.</description>
-  </item>
-  <item>
-    <title>값이 설 자리를 미리 정해 둔다 — 속성과 도메인(Domain)</title>
-    <link>https://biblepark.github.io/posts/2026-12-27-attribute-domain/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-27-attribute-domain/</guid>
-    <pubDate>Sun, 27 Dec 2026 00:00:00 +0900</pubDate>
-    <category>SQLD</category>
-    <description>속성 하나가 가질 수 있는 값의 범위를 미리 정해 둔 것이 도메인이다. 데이터 타입·길이·허용 값 목록이 울타리를 만들고, 그 밖의 값은 컬럼에 들어오지 못한다. 인스턴스·카디널리티·옵셔널리티와 무엇이 다른지, 관계의 차수까지 나란히 놓고 구분한다.</description>
-  </item>
-  <item>
-    <title>신청번호 → 강사번호 → 강사명 — 사슬을 끊는 제3정규형</title>
-    <link>https://biblepark.github.io/posts/2026-12-26-transitive-dependency-3nf/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-26-transitive-dependency-3nf/</guid>
-    <pubDate>Sat, 26 Dec 2026 00:00:00 +0900</pubDate>
-    <category>SQLD</category>
-    <description>수강신청 테이블에서 신청번호는 강사번호를 정하고, 강사번호는 다시 강사명·연락처를 정한다. 두 고리를 건너 결정하는 이행적 함수 종속은 기본키가 아닌 속성이 다른 일반 속성을 결정하는 상태로, 제3정규형이 끊는 대상이다. 제1~4정규형 사다리 위에서 이 사슬이 어디에 걸리는지, 강사 테이블로 떼어 낼 때 무손실 분해와 이상 현상이 어떻게 정리되는지 검산한다.</description>
-  </item>
-  <item>
-    <title>IP는 그대로, MAC만 바꾼다 — ARP 스푸핑과 중간자 공격</title>
-    <link>https://biblepark.github.io/posts/2026-12-26-arp-spoofing-mitm/</link>
-    <guid isPermaLink="true">https://biblepark.github.io/posts/2026-12-26-arp-spoofing-mitm/</guid>
-    <pubDate>Sat, 26 Dec 2026 00:00:00 +0900</pubDate>
-    <category>정보보안기사</category>
-    <description>ARP는 &#x27;이 IP는 어느 MAC인가&#x27;를 인증 없이 묻고 답한다. 공격자는 위조 ARP 응답으로 피해자와 게이트웨이의 ARP 캐시를 동시에 바꿔, 두 호스트 사이의 모든 프레임이 자기 MAC으로 흐르게 만든다 — ARP 스푸핑이 중간자 공격으로 이어지는 구조다. 스위치 환경에서도 같은 서브넷이면 성립하는 이유와, TTL 조작 같은 별개 개념과의 경계, DAI·정적 ARP 같은 대응까지 정리한다.</description>
   </item>
 </channel>
 </rss>
